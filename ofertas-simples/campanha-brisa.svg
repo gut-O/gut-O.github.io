@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Campanha demonstrativa Brisa Botânica</title>
+  <desc id="descricao">Arte quadrada para uma marca fictícia de infusões, com folhas e uma xícara ilustradas.</desc>
+  <rect width="1080" height="1080" fill="#f5f0e4"/>
+  <circle cx="807" cy="311" r="269" fill="#dce6d5"/>
+  <path d="M130 780c155-273 431-382 747-440" fill="none" stroke="#a8c7a0" stroke-width="17" stroke-linecap="round"/>
+  <g fill="#567461"><ellipse cx="405" cy="590" rx="54" ry="137" transform="rotate(-38 405 590)"/><ellipse cx="550" cy="471" rx="48" ry="125" transform="rotate(41 550 471)"/><ellipse cx="698" cy="407" rx="42" ry="110" transform="rotate(-42 698 407)"/></g>
+  <g transform="translate(620 510)"><ellipse cx="171" cy="300" rx="181" ry="30" fill="#b4c3af" opacity=".4"/><path d="M35 123h290l-31 154c-10 50-54 73-114 73h-1c-60 0-104-23-114-73z" fill="#244638"/><path d="M326 154c91-11 101 108-5 105" fill="none" stroke="#244638" stroke-width="26"/><ellipse cx="180" cy="124" rx="145" ry="25" fill="#e6b957"/><path d="M115 74c-21-31 18-54 0-79M183 74c-20-31 17-54 0-79" fill="none" stroke="#567461" stroke-width="10" stroke-linecap="round"/></g>
+  <text x="88" y="105" fill="#244638" font-family="Georgia,serif" font-size="46">brisa botânica</text>
+  <text x="88" y="294" fill="#244638" font-family="Georgia,serif" font-size="92" font-weight="bold"><tspan x="88">Pausa boa</tspan><tspan x="88" dy="101">tem sabor.</tspan></text>
+  <text x="88" y="965" fill="#244638" font-family="Arial,sans-serif" font-size="31">Infusões para desacelerar o dia.</text>
+  <text x="88" y="1022" fill="#567461" font-family="Arial,sans-serif" font-size="21">CONCEITO DEMONSTRATIVO · MARCA FICTÍCIA</text>
+</svg>

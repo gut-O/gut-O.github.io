@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">Brisa Botânica — símbolo</title>
+  <desc id="desc">Folha estilizada, linha de crescimento e sol em tons botânicos.</desc>
+  <circle cx="90" cy="90" r="78" fill="#F5F0E4"/>
+  <g fill="none" stroke="#315B49" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M61 131c-7-47 13-79 58-98 4 49-15 81-58 98Z" fill="#A8C7A0"/>
+    <path d="M63 129c14-24 30-43 49-59"/>
+    <path d="M48 143c24-10 49-12 78-6"/>
+    <circle cx="129" cy="49" r="12" fill="#E6B957" stroke="none"/>
+  </g>
+</svg>
