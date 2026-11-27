@@ -39,6 +39,7 @@ section{padding-top:90px}
 .janela::before{content:'';display:block;height:28px;border-bottom:1px solid var(--linha);background:radial-gradient(circle at 16px 14px,#ff6b5e 5px,transparent 6px),radial-gradient(circle at 34px 14px,#ffc233 5px,transparent 6px),radial-gradient(circle at 52px 14px,#31c553 5px,transparent 6px)}
 .janela img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top}
 .item:hover .janela{transform:translateY(-6px);box-shadow:0 22px 44px #0f14301f}
+.marca-img{border-radius:14px;overflow:hidden;transition:transform .25s}.marca-img img{width:100%;aspect-ratio:4/3;object-fit:cover}.item:hover .marca-img{transform:translateY(-6px)}
 .item h3{font-size:23px;margin:16px 0 4px}.item p{color:var(--cinza);font-size:15px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 .quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -59,7 +60,7 @@ footer{background:var(--noite);color:#8e95bb;font-size:14px;padding-bottom:34px;
 @media(max-width:480px){.servicos{grid-template-columns:1fr}header strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style></head><body>
-<header><div class="w"><strong>Augusto Meinen</strong><nav><a href="#sistemas">Sistemas</a><a href="#sites">Sites</a><a href="#artes">Artes e vídeo</a><a href="#planilhas">Planilhas</a><a class="btn" href="https://www.99freelas.com.br/user/gutomarchezan">Falar comigo</a></nav></div></header>
+<header><div class="w"><strong>Augusto Meinen</strong><nav><a href="#sistemas">Sistemas</a><a href="#sites">Sites</a><a href="#artes">Artes e vídeo</a><a href="#marcas">Marcas</a><a href="#planilhas">Planilhas</a><a class="btn" href="https://www.99freelas.com.br/user/gutomarchezan">Falar comigo</a></nav></div></header>
 <main>
 <div class="w topo"><div><h1>Você explica o problema. Eu entrego <mark>funcionando</mark>.</h1>
 <p>Sou engenheiro de software. Faço sites, sistemas, automações e também as peças que o seu negócio publica.</p>
@@ -74,7 +75,8 @@ footer{background:var(--noite);color:#8e95bb;font-size:14px;padding-bottom:34px;
 <figure><img loading="lazy" src="amostras/foto-original.jpg" alt="Foto de uma casa, antes da peça"><figcaption>A foto que o cliente envia.</figcaption></figure>
 <figure><img loading="lazy" src="amostras/anuncio-imovel.webp" alt="A mesma foto transformada em anúncio"><figcaption>A mesma foto como anúncio.</figcaption></figure>
 <figure><video controls muted loop playsinline preload="none" poster="amostras/video-estudio.webp" src="amostras/video-estudio.mp4"></video><figcaption>Vídeo vertical de 7 segundos.</figcaption></figure></div>
-<div class="midia"><figure><img loading="lazy" src="ofertas-simples/logo-principal.svg" alt="Logotipo Brisa Botânica" style="background:#fff;padding:28px"><figcaption>Logotipo com versões e símbolo. <a href="ofertas-simples/">Ver os arquivos</a></figcaption></figure></div></section>
+</section>
+<section id="marcas" class="w"><div class="cab"><span class="demo">Marcas fictícias</span><h2>Logotipos e identidade</h2><p>Cada marca com símbolo, cores e aplicações próprias. Clique para ampliar.</p></div><div class="grade"><a class="item" href="amostras/marcas/fresta.webp"><div class="marca-img"><img loading="lazy" src="amostras/marcas/fresta.webp" alt="Identidade da marca Fresta"></div><h3>Fresta</h3><p>Cafeteria</p></a><a class="item" href="amostras/marcas/montenegro-vilaca.webp"><div class="marca-img"><img loading="lazy" src="amostras/marcas/montenegro-vilaca.webp" alt="Identidade da marca Montenegro Vilaça"></div><h3>Montenegro Vilaça</h3><p>Advocacia empresarial</p></a><a class="item" href="amostras/marcas/rampa.webp"><div class="marca-img"><img loading="lazy" src="amostras/marcas/rampa.webp" alt="Identidade da marca Rampa"></div><h3>Rampa</h3><p>Academia de força</p></a><a class="item" href="amostras/marcas/nacar.webp"><div class="marca-img"><img loading="lazy" src="amostras/marcas/nacar.webp" alt="Identidade da marca Nácar"></div><h3>Nácar</h3><p>Estética e cuidados com a pele</p></a><a class="item" href="amostras/marcas/malha.webp"><div class="marca-img"><img loading="lazy" src="amostras/marcas/malha.webp" alt="Identidade da marca Malha"></div><h3>Malha</h3><p>Tecnologia e integração de sistemas</p></a><a class="item" href="amostras/marcas/boi-zarolho.webp"><div class="marca-img"><img loading="lazy" src="amostras/marcas/boi-zarolho.webp" alt="Identidade da marca Boi Zarolho"></div><h3>Boi Zarolho</h3><p>Hamburgueria</p></a></div></section>
 <section id="planilhas" class="w"><div class="cab"><span class="demo">Dados demonstrativos</span><h2>Planilhas e relatórios</h2><p>As contas se atualizam sozinhas, e o resultado aparece em uma tela.</p></div>
 <div class="duas"><figure><img loading="lazy" src="amostras/painel-resultado.webp" alt="Painel com receita, custo e margem por mês"><figcaption>Painel de resultado do semestre.</figcaption></figure>
 <div><h3 style="font-size:28px">Baixe e confira</h3><p style="color:var(--cinza);margin:12px 0 24px">A planilha tem os mesmos números do painel, com fórmulas de lucro e margem. Mude um valor e veja o total mudar.</p><a class="btn vazio" href="amostras/controle-resultado.xlsx" download>Baixar planilha (.xlsx)</a></div></div></section>

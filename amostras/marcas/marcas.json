@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "fresta",
+    "nome": "Fresta",
+    "ramo": "Cafeteria"
+  },
+  {
+    "slug": "montenegro-vilaca",
+    "nome": "Montenegro Vilaça",
+    "ramo": "Advocacia empresarial"
+  },
+  {
+    "slug": "rampa",
+    "nome": "Rampa",
+    "ramo": "Academia de força"
+  },
+  {
+    "slug": "nacar",
+    "nome": "Nácar",
+    "ramo": "Estética e cuidados com a pele"
+  },
+  {
+    "slug": "malha",
+    "nome": "Malha",
+    "ramo": "Tecnologia e integração de sistemas"
+  },
+  {
+    "slug": "boi-zarolho",
+    "nome": "Boi Zarolho",
+    "ramo": "Hamburgueria"
+  }
+]
