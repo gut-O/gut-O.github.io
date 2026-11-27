@@ -1,0 +1,10 @@
+# Fotos (Openverse, domínio público ou CC0)
+
+- `capa.webp`: https://www.rawpixel.com/image/6040959/brewery-boiler-free-public-domain-cc0-photo (cc0, None)
+- `cobre.webp`: https://www.rawpixel.com/image/6040961/brewery-boiler-free-public-domain-cc0-photo (cc0, None)
+- `gin.webp`: https://www.rawpixel.com/image/5926919/photo-image-background-public-domain-plant (cc0, None)
+- `mule.webp`: https://www.flickr.com/photos/91387891@N07/9248683968 (pdm, Dious)
+- `caipirinha.webp`: https://www.flickr.com/photos/31027007@N08/35441594065 (pdm, Wine Dharma)
+- `spritz.webp`: https://www.flickr.com/photos/7633518@N08/54007977913 (cc0, sarahstierch)
+- `balcao.webp`: https://www.flickr.com/photos/11234074@N05/13687958574 (cc0, Philippe Vieux-Jeanton)
+- `adega.webp`: https://www.flickr.com/photos/75714412@N00/29816534325 (pdm, Thomas Cizauskas)

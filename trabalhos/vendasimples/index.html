@@ -4,106 +4,105 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vértice · Operação de fábrica de drinks</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--fundo:#0b0c0e;--painel:#121417;--painel2:#181b1f;--linha:#262a30;--texto:#f3efe7;--fraco:#8f9298;--ouro:#d9b779;--ouro2:#f0d8a8;--verde:#8fcf9f;--alerta:#f08a75}
+:root{--noite:#0d0c0a;--creme:#f2ede3;--tinta:#171410;--cobre:#c47a45;--cobre2:#e2a671;--cinza:#7d756a;--risco:#d8d0c1;--risco-n:#ffffff24;--alerta:#c8472f}
 *{box-sizing:border-box;margin:0}
-body{background:radial-gradient(1100px 600px at 80% -20%,#d9b77917,transparent 60%),var(--fundo);color:var(--texto);font:14px/1.55 Manrope,system-ui,sans-serif;min-height:100vh;font-variant-numeric:tabular-nums}
-h1,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.015em}
+body{background:var(--creme);color:var(--tinta);font:300 15px/1.6 Jost,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Bodoni Moda',Didot,serif;font-weight:400}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
-header{display:flex;align-items:center;gap:36px;padding:0 40px;height:78px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:#0b0c0ee6;backdrop-filter:blur(14px);z-index:4}
-.marca{font:500 24px Fraunces,serif;display:flex;align-items:center;gap:12px}
-.marca i{width:11px;height:11px;border:1.5px solid var(--ouro);transform:rotate(45deg)}
-nav{display:flex;gap:30px;margin-right:auto;height:100%}
-nav button{color:var(--fraco);font-weight:500;border-bottom:1.5px solid transparent;white-space:nowrap;transition:color .2s}
-nav button:hover{color:var(--texto)}nav button.on{color:var(--ouro2);border-color:var(--ouro)}
-.ouro{background:linear-gradient(135deg,var(--ouro2),var(--ouro));color:#1a1408;font-weight:700;border-radius:4px;padding:11px 20px;white-space:nowrap}
-.ouro:hover{filter:brightness(1.08)}
-.fio{border:1px solid var(--linha);border-radius:4px;padding:7px 14px;font-weight:500;font-size:13px;white-space:nowrap;transition:.2s}
-.fio:hover{border-color:var(--ouro);color:var(--ouro2)}
-main{max-width:1280px;margin:auto;padding:44px 40px 80px;animation:entra .45s ease}
-@keyframes entra{from{opacity:0;transform:translateY(8px)}}
-.titulo{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
-h1{font-size:44px;line-height:1.08}.titulo p{color:var(--fraco);margin-top:8px}
-.nota{color:var(--fraco);font-size:12px}
-.rotulo{color:var(--fraco);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.painel{background:linear-gradient(180deg,var(--painel2),var(--painel));border:1px solid var(--linha);border-radius:10px;min-width:0}
-.pad{padding:28px}
-/* visão geral */
-.destaque{display:grid;grid-template-columns:320px 1fr;margin-bottom:18px}
-.destaque>div:first-child{padding:30px;border-right:1px solid var(--linha);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.grande{font:400 52px/1 Fraunces,serif;color:var(--ouro2);margin-top:10px}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--linha);padding-top:18px}
-.mini b{display:block;font:400 26px Fraunces,serif}.mini span{font-size:11px;color:var(--fraco)}
+:focus-visible{outline:2px solid var(--cobre);outline-offset:3px}
+.caps{font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+header{position:absolute;inset:0 0 auto;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:26px 48px;color:var(--creme);border-bottom:1px solid var(--risco-n)}
+.marca{font:500 25px 'Bodoni Moda',serif;letter-spacing:.34em;text-transform:uppercase;justify-self:center}
+nav{display:flex;gap:30px}
+nav button{padding:6px 0;opacity:.7;border-bottom:1px solid transparent;white-space:nowrap}nav button:hover{opacity:1}nav button.on{opacity:1;border-color:var(--cobre2)}
+header .linha-btn{justify-self:end}
+.linha-btn{border:1px solid currentColor;padding:12px 26px;transition:background .3s,color .3s,border-color .3s;white-space:nowrap}
+.linha-btn:hover{background:var(--cobre);border-color:var(--cobre);color:#fff}
+.texto-btn{border-bottom:1px solid var(--cobre);padding:2px 0 4px;white-space:nowrap}.texto-btn:hover{color:var(--cobre)}
+.capa{position:relative;min-height:420px;color:var(--creme);display:flex;align-items:flex-end;background:var(--noite) var(--foto) center/cover;padding:140px 48px 48px}
+.capa.alta{min-height:max(640px,100svh)}
+.capa::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0d0c0ab8 0,#0d0c0a55 40%,#0d0c0af2 100%)}
+.capa>div{position:relative;width:100%;max-width:1320px;margin:auto auto 0;animation:sobe 1s cubic-bezier(.2,.7,.2,1)}
+@keyframes sobe{from{opacity:0;transform:translateY(26px)}}
+.capa h1{font-size:clamp(46px,7.4vw,112px);line-height:.98;letter-spacing:-.02em;max-width:900px;margin-top:18px}
+.capa h1 em{color:var(--cobre2)}
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--risco-n);margin-top:54px}
+.numeros div{padding:24px 24px 0 0}.numeros .serif{font-size:clamp(28px,3.4vw,48px);display:block;line-height:1.2}.numeros .caps{opacity:.65}
+.faixa{max-width:1416px;margin:auto;padding:104px 48px}
+.faixa.curta{padding-top:64px}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:50px}
+.cab h2{font-size:clamp(34px,4.2vw,60px);line-height:1.05;margin-top:10px}.cab .caps{color:var(--cobre)}
+.garrafeira{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.rotulo-drink{position:relative;aspect-ratio:3/4.3;overflow:hidden;color:var(--creme);background:var(--noite);display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.rotulo-drink img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rotulo-drink:hover img{transform:scale(1.06)}
+.rotulo-drink::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#0d0c0aef 100%)}
+.rotulo-drink>*:not(img){position:relative;z-index:1}
+.rotulo-drink h3{font-size:30px;line-height:1.1}
+.nivel{height:1px;background:var(--risco-n);margin:18px 0 12px}.nivel i{display:block;height:2px;margin-top:-.5px;background:var(--cobre2);transition:width .8s}
+.entre{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.escuro{background:var(--noite);color:var(--creme)}
+.escuro .cinza{color:#a79e90}.cinza{color:var(--cinza)}
+.grafico{display:flex;align-items:flex-end;gap:clamp(8px,2.4vw,34px);height:300px;border-bottom:1px solid var(--risco-n)}
+.grafico div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:12px}
+.grafico i{width:100%;max-width:64px;background:linear-gradient(180deg,var(--cobre2),#c47a4522)}
+.eixo{display:flex;gap:clamp(8px,2.4vw,34px);margin-top:14px}.eixo span{flex:1;text-align:center}
+.seg{display:flex;gap:26px;flex-wrap:wrap}.seg button{opacity:.55;border-bottom:1px solid transparent;padding-bottom:4px}.seg button.on{opacity:1;border-color:var(--cobre)}
+.lote{display:grid;grid-template-columns:1.1fr 1fr;min-height:380px;background:var(--noite);color:var(--creme)}
+.lote:nth-child(even) .foto{order:2}
+.lote .foto{background:var(--foto) center/cover;min-height:260px}
+.lote .info{padding:clamp(28px,4.5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.lote h3{font-size:clamp(32px,3.6vw,52px);line-height:1.05}
+.pct{font:400 clamp(60px,7vw,104px)/1 'Bodoni Moda',serif;color:var(--cobre2)}
+.etapas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.etapas span{border-top:1px solid var(--risco-n);padding-top:10px;font-size:10px;opacity:.4;letter-spacing:.16em}.etapas span.ok{border-color:var(--cobre2);opacity:1}
+.lote .linha-btn{align-self:flex-start}
+.vitrine{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--risco)}
+.produto{text-align:center;padding:34px 20px;border-left:1px solid var(--risco)}.produto:first-child{border:0}
+.produto img{width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 24px}
+.produto h3{font-size:24px}.produto .serif{display:block;font-size:64px;line-height:1.15}
 .alerta{color:var(--alerta)}
-.grafico{padding:26px;min-width:0}.topo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.seg{display:flex;gap:4px;flex-wrap:wrap}.seg button{padding:5px 12px;border-radius:3px;color:var(--fraco);font-size:12px}.seg button.on{background:#d9b77922;color:var(--ouro2)}
-svg{display:block;width:100%;overflow:visible}
-.eixo{display:flex;justify-content:space-between;color:var(--fraco);font-size:11px;margin-top:10px}.eixo b{display:block;color:var(--texto);font-weight:500;text-align:center}.eixo span{text-align:center}
-.baixo2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.item{display:flex;align-items:center;gap:16px;padding:15px 0;border-top:1px solid var(--linha)}.item:first-of-type{border:0}
-.item .cresce{flex:1;min-width:0}.item small{display:block;color:var(--fraco)}
-.ponto{width:8px;height:8px;border-radius:50%;background:var(--cor);box-shadow:0 0 14px var(--cor);flex:none}
-.barra{height:3px;background:var(--linha);margin-top:8px}.barra i{display:block;height:100%;background:var(--cor)}
-/* produção */
-.tanques{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tanque{padding:26px 22px;text-align:center}
-.vidro{width:100px;height:230px;margin:0 auto 20px;border-radius:50px 50px 30px 30px;border:1px solid #ffffff2b;background:linear-gradient(90deg,#ffffff08,#ffffff02 40%,#ffffff12);position:relative;overflow:hidden}
-.liquido{position:absolute;inset:auto 0 0;background:linear-gradient(180deg,var(--cor),#0000 220%);transition:height .9s}
-.liquido::before{content:'';position:absolute;top:-4px;left:-30%;width:160%;height:8px;border-radius:50%;background:var(--cor);animation:onda 4s ease-in-out infinite alternate}
-@keyframes onda{to{transform:translateX(14%) scaleY(.4)}}
-.vidro::after{content:'';position:absolute;left:14px;top:30px;bottom:30px;width:7px;border-radius:9px;background:linear-gradient(#ffffff40,#ffffff08)}
-.tanque h3{font-size:22px}.tanque .pct{font:400 34px Fraunces,serif;color:var(--ouro2)}
-.etapas{display:flex;gap:4px;margin:14px 0 6px}.etapas i{flex:1;height:2px;background:var(--linha)}.etapas i.ok{background:var(--ouro)}
-.tanque small{display:block;color:var(--fraco);margin-bottom:16px}
-/* estoque */
-.garrafas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px}
-.garrafa{display:flex;gap:18px;padding:24px;align-items:flex-end}
-.garrafa svg{width:46px;flex:none;filter:drop-shadow(0 10px 18px #0008)}
-.garrafa b{display:block;font:400 36px/1 Fraunces,serif;margin:8px 0 4px}
-.insumo{display:grid;grid-template-columns:1.4fr 2fr 110px 90px;gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--linha)}
-/* pedidos */
-.quadro{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
-.coluna{padding:18px}.coluna>.topo{border-bottom:1px solid var(--linha);padding-bottom:12px}
-.ficha{background:var(--fundo);border:1px solid var(--linha);border-left:2px solid var(--cor);border-radius:6px;padding:16px;margin-top:12px;animation:entra .35s ease}
-.ficha h3{font-size:18px}.ficha p{color:var(--fraco)}.ficha .topo{margin:14px 0 0;align-items:center}
-.busca{background:var(--painel);border:1px solid var(--linha);border-radius:4px;padding:10px 14px;min-width:260px}
-.vazio{color:var(--fraco);text-align:center;padding:26px 8px}
-/* clientes */
-.clientes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.cliente{padding:28px;display:grid;grid-template-columns:62px 1fr;gap:20px}
-.monograma{width:62px;height:62px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;font:400 22px Fraunces,serif;color:var(--ouro2)}
-.cliente h3{font-size:24px}.cliente .mini{grid-column:1/-1}
-.cliente .fio{grid-column:1/-1;justify-self:start}
-dialog{background:var(--painel);color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:30px;width:min(440px,92vw);margin:auto}
-dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
-dialog h3{font-size:28px;margin-bottom:20px}
-label{display:block;color:var(--fraco);font-size:12px;margin-bottom:14px}
-label select,label input{display:block;width:100%;margin-top:6px;background:var(--fundo);border:1px solid var(--linha);border-radius:4px;padding:11px;color:var(--texto);font-size:14px}
-.erro{color:var(--alerta);font-size:13px;min-height:22px}.linha{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
-#aviso{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);visibility:hidden;background:var(--ouro2);color:#1a1408;font-weight:700;border-radius:4px;padding:12px 22px;z-index:9;width:max-content;max-width:92vw;text-align:center}
+.insumo{display:grid;grid-template-columns:1.3fr 2fr 150px 90px;gap:28px;align-items:center;padding:24px 0;border-bottom:1px solid var(--risco)}
+.insumo .nome{font:400 22px 'Bodoni Moda',serif}.regua{height:1px;background:var(--risco)}.regua i{display:block;height:3px;margin-top:-1px;background:var(--tinta)}
+button:disabled{opacity:.3;cursor:default}
+.quadro{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;align-items:start}
+.coluna>.entre{border-bottom:1px solid var(--tinta);padding-bottom:14px}
+.ficha{padding:26px 0;border-bottom:1px solid var(--risco)}
+.ficha h3{font-size:27px;line-height:1.15;margin:8px 0 2px}.ficha .entre{margin-top:18px}
+.vazio{padding:30px 0;color:var(--cinza)}
+.busca{background:none;border:0;border-bottom:1px solid var(--tinta);padding:10px 0;min-width:280px;border-radius:0}
+.cliente{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:24px;align-items:center;padding:34px 0;border-bottom:1px solid var(--risco)}
+.cliente h3{font-size:clamp(28px,3vw,42px);line-height:1.1}.cliente .serif{font-size:28px;display:block}
+footer{padding:36px 48px;text-align:center;border-top:1px solid var(--risco);color:var(--cinza)}
+dialog{background:var(--creme);color:var(--tinta);border:0;padding:44px;width:min(480px,94vw);margin:auto;box-shadow:0 40px 100px #0008}
+dialog::backdrop{background:#0d0c0acc}
+dialog h3{font-size:36px;margin-bottom:26px}
+label{display:block;margin-bottom:22px}label select,label input{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--tinta);border-radius:0;padding:9px 0;font-size:17px}
+.erro{color:var(--alerta);min-height:24px}.botoes{display:flex;justify-content:flex-end;align-items:center;gap:26px;margin-top:12px}
+#aviso{position:fixed;right:28px;bottom:28px;visibility:hidden;background:var(--noite);color:var(--creme);border-left:2px solid var(--cobre2);padding:18px 26px;z-index:9;max-width:calc(100vw - 56px)}
 #aviso.on{visibility:visible}
-@media(max-width:1050px){.destaque{grid-template-columns:1fr}.destaque>div:first-child{border-right:0;border-bottom:1px solid var(--linha)}.tanques,.garrafas{grid-template-columns:1fr 1fr}.quadro,.baixo2{grid-template-columns:1fr}}
-@media(max-width:760px){header{flex-wrap:wrap;height:auto;padding:14px 16px 0;gap:10px;justify-content:space-between}nav{order:3;width:100%;gap:20px;overflow-x:auto;height:44px;margin:0}main{padding:26px 16px 60px}h1{font-size:30px}.grande{font-size:42px}.clientes{grid-template-columns:1fr}.pad,.grafico{padding:20px}.tanque{padding:20px 12px}.vidro{width:76px;height:170px}.garrafa{padding:16px;gap:12px}.garrafa svg{width:30px}.garrafa b{font-size:28px}.insumo{grid-template-columns:1fr auto;gap:8px}.insumo .barra{grid-column:1/-1;order:3}.insumo span:nth-child(3){order:4}.busca{min-width:0;width:100%}.eixo{font-size:10px}}
+@media(max-width:1100px){header{grid-template-columns:1fr auto;padding:18px 20px;row-gap:14px}.marca{justify-self:start;grid-row:1;grid-column:1}header .linha-btn{grid-row:1;grid-column:2;padding:9px 16px}nav{grid-column:1/-1;gap:22px;overflow-x:auto}.garrafeira,.vitrine{grid-template-columns:1fr 1fr}.produto:nth-child(3){border:0}.quadro{grid-template-columns:1fr;gap:36px}}
+@media(max-width:760px){.capa{padding:150px 20px 32px}.numeros{grid-template-columns:1fr 1fr;margin-top:34px}.faixa{padding:64px 20px}.lote{grid-template-columns:1fr}.lote:nth-child(even) .foto{order:0}.insumo{grid-template-columns:1fr auto;gap:10px}.insumo .regua{grid-column:1/-1;order:3}.cliente{grid-template-columns:1fr 1fr}.cliente>div:first-child{grid-column:1/-1}.busca{min-width:0;width:100%}.garrafeira{gap:12px}.rotulo-drink{padding:14px}.rotulo-drink h3{font-size:21px}.rotulo-drink .caps{letter-spacing:.14em}.rotulo-drink .entre{flex-direction:column;align-items:flex-start;gap:8px}.produto img{width:96px;height:96px}.produto .serif{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <div class="marca"><i></i>Vértice</div>
-  <nav id="abas" aria-label="Seções"></nav>
-  <button class="ouro" id="novo">Novo pedido</button>
+  <nav class="caps" id="abas" aria-label="Seções"></nav>
+  <div class="marca">Vértice</div>
+  <button class="linha-btn caps" id="novo">Novo pedido</button>
 </header>
 <main id="tela"></main>
+<footer class="caps">Demonstração com marca e dados fictícios</footer>
 <dialog id="janela">
   <form id="formulario" novalidate>
     <h3>Novo pedido</h3>
-    <label>Cliente<select name="cliente"></select></label>
-    <label>Bebida<select name="sabor"></select></label>
-    <label>Caixas<input name="caixas" type="number" min="1" step="1" value="10"></label>
+    <label><span class="caps">Cliente</span><select name="cliente"></select></label>
+    <label><span class="caps">Bebida</span><select name="sabor"></select></label>
+    <label><span class="caps">Caixas</span><input name="caixas" type="number" min="1" step="1" value="10"></label>
     <p class="erro" id="erro" role="alert"></p>
-    <div class="linha"><button type="button" class="fio" id="cancelar">Cancelar</button><button class="ouro">Criar pedido</button></div>
+    <div class="botoes"><button type="button" class="texto-btn caps" id="cancelar">Cancelar</button><button class="linha-btn caps" id="criar">Criar pedido</button></div>
   </form>
 </dialog>
 <div id="aviso" role="status"></div>
@@ -111,10 +110,10 @@ label select,label input{display:block;width:100%;margin-top:6px;background:var(
 (() => {
   const PRECO = 96;
   const sabores = [
-    {nome:'Gin tônica', cor:'#6fb6d9', estoque:420, nivel:72, litros:1500},
-    {nome:'Moscow mule', cor:'#e0924f', estoque:310, nivel:46, litros:1500},
-    {nome:'Caipirinha', cor:'#a9c45a', estoque:96, nivel:100, litros:1000},
-    {nome:'Spritz', cor:'#e4707f', estoque:188, nivel:0, litros:1000}
+    {nome:'Gin tônica', foto:'gin', estoque:420, nivel:72, litros:1500, nota:'Zimbro, limão siciliano e tônica seca.'},
+    {nome:'Moscow mule', foto:'mule', estoque:310, nivel:46, litros:1500, nota:'Vodca, gengibre fresco e hortelã.'},
+    {nome:'Caipirinha', foto:'caipirinha', estoque:96, nivel:100, litros:1000, nota:'Cachaça, limão taiti e açúcar demerara.'},
+    {nome:'Spritz', foto:'spritz', estoque:188, nivel:0, litros:1000, nota:'Aperitivo de laranja e espumante.'}
   ];
   const insumos = [
     {nome:'Garrafas 275 ml', tem:3200, meta:8000, un:'un'},
@@ -138,84 +137,66 @@ label select,label input{display:block;width:100%;margin-top:6px;background:var(
                   '6 meses':[['jun',820],['jul',910],['ago',870],['set',1120],['out',1260],['nov',1480]]};
   const ABAS = ['Visão geral','Produção','Estoque','Pedidos','Clientes'];
   const STATUS = ['Novo','Separando','Entregue'];
-  let aba = ABAS[0], periodo = '7 dias', busca = '', relogio;
+  const FASES = ['Mistura','Maturação','Filtragem','Pronto'];
+  let aba = ABAS[0], periodo = '6 meses', busca = '', relogio;
   const $ = s => document.querySelector(s);
   const limpar = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const dinheiro = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
   const numero = v => v.toLocaleString('pt-BR');
-  const sabor = nome => sabores.find(s => s.nome === nome);
   const soma = (lista, f) => lista.reduce((t,x) => t + f(x), 0);
+  const sabor = nome => sabores.find(s => s.nome === nome);
 
   function avisar(texto){
     const a = $('#aviso'); a.textContent = texto; a.classList.add('on');
     clearTimeout(relogio); relogio = setTimeout(() => a.classList.remove('on'), 2800);
   }
-  const cabecalho = (titulo, texto, extra) => `<div class="titulo"><div><h1>${titulo}</h1><p>${texto}</p></div>${extra || '<span class="nota">Demonstração com dados fictícios</span>'}</div>`;
+  const capa = (foto, olho, titulo, extra, alta) => `<section class="capa${alta?' alta':''}" style="--foto:url(img/${foto}.webp)"><div><p class="caps">${olho}</p><h1>${titulo}</h1>${extra||''}</div></section>`;
+  const cab = (olho, titulo, extra) => `<div class="cab"><div><p class="caps">${olho}</p><h2>${titulo}</h2></div>${extra||''}</div>`;
+  const botaoLote = (s,i) => `<button class="linha-btn caps" data-tanque="${i}">${s.nivel === 0 ? 'Iniciar lote' : s.nivel === 100 ? 'Envasar' : 'Avançar'}</button>`;
+  const fases = s => s.nivel === 0 ? 0 : s.nivel === 100 ? 4 : Math.ceil(s.nivel/34);
 
-  function grafico(){
-    const dados = vendas[periodo], maior = Math.max(...dados.map(d => d[1])) * 1.1;
-    const pontos = dados.map((d,i) => [i/(dados.length-1)*600, 190 - d[1]/maior*180]);
-    const curva = pontos.map((p,i) => i ? `C${(pontos[i-1][0]+p[0])/2} ${pontos[i-1][1]} ${(pontos[i-1][0]+p[0])/2} ${p[1]} ${p[0]} ${p[1]}` : `M${p[0]} ${p[1]}`).join(' ');
-    return `<div class="grafico"><div class="topo"><span class="rotulo">Caixas vendidas</span><span class="seg">${Object.keys(vendas).map(p => `<button data-periodo="${p}" class="${p===periodo?'on':''}">${p}</button>`).join('')}</span></div>
-      <svg viewBox="0 0 600 200" height="200" preserveAspectRatio="none" role="img" aria-label="Evolução das caixas vendidas">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b779" stop-opacity=".35"/><stop offset="1" stop-color="#d9b779" stop-opacity="0"/></linearGradient></defs>
-        ${[50,100,150].map(y => `<line x1="0" x2="600" y1="${y}" y2="${y}" stroke="#262a30" vector-effect="non-scaling-stroke"/>`).join('')}
-        <path d="${curva} L600 200 L0 200Z" fill="url(#g)"/><path d="${curva}" fill="none" stroke="#e8cb92" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-      <div class="eixo">${dados.map(d => `<span><b>${numero(d[1])}</b>${d[0]}</span>`).join('')}</div></div>`;
-  }
-  const garrafa = s => {
-    const altura = Math.min(1, s.estoque/500) * 92, id = 'c' + sabores.indexOf(s);
-    const forma = 'M17 2h12v24c0 8 12 14 12 28v74c0 6-4 9-9 9H14c-5 0-9-3-9-9V54c0-14 12-20 12-28z';
-    return `<svg viewBox="0 0 46 140" aria-hidden="true"><clipPath id="${id}"><path d="${forma}"/></clipPath><rect clip-path="url(#${id})" x="0" y="${137-altura}" width="46" height="${altura}" fill="${s.cor}" opacity=".85"/><path d="${forma}" fill="none" stroke="#ffffff55"/><rect x="11" y="62" width="3" height="62" rx="2" fill="#ffffff30"/></svg>`;
-  };
   const filtrados = () => pedidos.filter(p => (p.cliente + ' ' + p.sabor + ' ' + p.id).toLowerCase().includes(busca.toLowerCase()));
   const quadro = () => `<div class="quadro">${STATUS.map(st => {
     const lista = filtrados().filter(p => p.status === st);
-    return `<div class="painel coluna" data-coluna="${st}"><div class="topo"><span class="rotulo">${st}</span><span class="rotulo">${lista.length}</span></div>${lista.map(p => `<article class="ficha" style="--cor:${sabor(p.sabor).cor}">
-      <span class="rotulo">#${p.id}</span><h3>${limpar(p.cliente)}</h3><p>${p.caixas} caixas de ${p.sabor}</p>
-      <div class="topo"><span class="serif" style="font-size:19px">${dinheiro(p.caixas*PRECO)}</span>${st === 'Entregue' ? '<span style="color:var(--verde)">Concluído</span>' : `<button class="fio" data-pedido="${p.id}">${st === 'Novo' ? 'Separar' : 'Entregar'}</button>`}</div></article>`).join('') || '<p class="vazio">Nada aqui</p>'}</div>`;
+    return `<div class="coluna" data-coluna="${st}"><div class="entre"><span class="caps">${st}</span><span class="serif">${lista.length}</span></div>${lista.map(p => `<article class="ficha">
+      <span class="caps cinza">Pedido ${p.id}</span><h3>${limpar(p.cliente)}</h3><p class="cinza">${p.caixas} caixas de ${p.sabor}</p>
+      <div class="entre"><span class="serif" style="font-size:22px">${dinheiro(p.caixas*PRECO)}</span>${st === 'Entregue' ? '<span class="caps cinza">Concluído</span>' : `<button class="texto-btn caps" data-pedido="${p.id}">${st === 'Novo' ? 'Separar' : 'Entregar'}</button>`}</div></article>`).join('') || '<p class="vazio">Nenhum pedido.</p>'}</div>`;
   }).join('')}</div>`;
 
   const telas = {
     'Visão geral': () => {
       const abertos = pedidos.filter(p => p.status !== 'Entregue');
-      const baixos = sabores.filter(s => s.estoque < 150).length;
-      return cabecalho('Operação de hoje','Produção, estoque e vendas da fábrica em um só lugar.') +
-        `<div class="painel destaque"><div><div><span class="rotulo">A faturar</span><div class="grande">${dinheiro(soma(abertos, p => p.caixas*PRECO))}</div></div>
-          <div class="mini"><div><b>${abertos.length}</b><span>pedidos abertos</span></div><div><b>${numero(soma(sabores, s => s.estoque))}</b><span>caixas em estoque</span></div><div><b class="${baixos?'alerta':''}">${baixos}</b><span>item acabando</span></div></div></div>${grafico()}</div>
-        <div class="baixo2"><div class="painel pad"><div class="topo"><span class="rotulo">Tanques agora</span><button class="fio" data-aba="Produção">Abrir produção</button></div>${sabores.map(s => `<div class="item" style="--cor:${s.cor}"><i class="ponto"></i><div class="cresce">${s.nome}<div class="barra"><i style="width:${s.nivel}%"></i></div></div><span class="serif" style="font-size:20px">${s.nivel}%</span></div>`).join('')}</div>
-        <div class="painel pad"><div class="topo"><span class="rotulo">Últimos pedidos</span><button class="fio" data-aba="Pedidos">Ver todos</button></div>${pedidos.slice(0,4).map(p => `<div class="item" style="--cor:${sabor(p.sabor).cor}"><i class="ponto"></i><div class="cresce">${limpar(p.cliente)}<small>#${p.id} · ${p.status}</small></div><span class="serif" style="font-size:18px">${dinheiro(p.caixas*PRECO)}</span></div>`).join('')}</div></div>`;
+      const dados = vendas[periodo], maior = Math.max(...dados.map(d => d[1]));
+      return capa('capa','Fábrica · operação de hoje','Cada lote,<br><em>sob controle.</em>',
+        `<div class="numeros"><div><span class="caps">A faturar</span><span class="serif">${dinheiro(soma(abertos, p => p.caixas*PRECO))}</span></div>
+          <div><span class="caps">Pedidos abertos</span><span class="serif">${abertos.length}</span></div>
+          <div><span class="caps">Caixas em estoque</span><span class="serif">${numero(soma(sabores, s => s.estoque))}</span></div>
+          <div><span class="caps">Itens acabando</span><span class="serif">${sabores.filter(s => s.estoque < 150).length}</span></div></div>`, true) +
+        `<section class="faixa">${cab('A linha','Nos tanques agora','<button class="texto-btn caps" data-aba="Produção">Abrir produção</button>')}
+          <div class="garrafeira">${sabores.map((s,i) => `<article class="rotulo-drink"><img src="img/${s.foto}.webp" alt="${s.nome}"><h3>${s.nome}</h3><div class="nivel"><i style="width:${s.nivel}%"></i></div><div class="entre"><span class="caps">${s.nivel}% do lote</span><button class="texto-btn caps" data-aba="Produção">Ver</button></div></article>`).join('')}</div></section>
+        <section class="escuro"><div class="faixa">${cab('Desempenho','Caixas vendidas',`<div class="seg caps">${Object.keys(vendas).map(p => `<button data-periodo="${p}" class="${p===periodo?'on':''}">${p}</button>`).join('')}</div>`)}
+          <div class="grafico">${dados.map(d => `<div><span class="serif">${numero(d[1])}</span><i style="height:${d[1]/maior*80}%"></i></div>`).join('')}</div><div class="eixo caps cinza">${dados.map(d => `<span>${d[0]}</span>`).join('')}</div></div></section>`;
     },
-    'Produção': () => cabecalho('Sala de tanques','Acompanhe cada lote. Ao envasar, as caixas entram no estoque.') +
-      `<div class="tanques">${sabores.map((s,i) => {
-        const feitas = s.nivel === 0 ? 0 : s.nivel === 100 ? 4 : Math.ceil(s.nivel/34);
-        const fase = ['Tanque vazio','Mistura','Maturação','Filtragem','Pronto para envasar'][feitas];
-        return `<div class="painel tanque" style="--cor:${s.cor}"><div class="vidro"><div class="liquido" style="height:${s.nivel}%"></div></div><h3>${s.nome}</h3><div class="pct">${s.nivel}%</div>
-          <div class="etapas">${[1,2,3,4].map(n => `<i class="${n<=feitas?'ok':''}"></i>`).join('')}</div><small>${fase} · ${numero(s.litros)} L</small>
-          <button class="${s.nivel===100?'ouro':'fio'}" data-tanque="${i}">${s.nivel === 0 ? 'Iniciar lote' : s.nivel === 100 ? 'Envasar' : 'Avançar etapa'}</button></div>`;
-      }).join('')}</div>`,
-    'Estoque': () => cabecalho('Adega','Produto acabado e insumos. O que está abaixo do mínimo aparece em destaque.') +
-      `<div class="garrafas">${sabores.map(s => `<div class="painel garrafa">${garrafa(s)}<div><span class="rotulo">${s.nome}</span><b>${s.estoque}</b><span class="${s.estoque<150?'alerta':'nota'}">${s.estoque<150?'caixas · produzir logo':'caixas'}</span></div></div>`).join('')}</div>
-       <div class="painel pad"><div class="topo"><span class="rotulo">Insumos</span></div>${insumos.map((x,i) => {
-         const pct = x.tem/x.meta, baixo = pct < .5;
-         return `<div class="insumo" style="--cor:${baixo?'var(--alerta)':'var(--ouro)'}"><span>${x.nome}</span><div class="barra"><i style="width:${pct*100}%"></i></div><span class="${baixo?'alerta':'nota'}">${numero(x.tem)} / ${numero(x.meta)} ${x.un}</span><button class="fio" data-repor="${i}" ${pct>=1?'disabled style="opacity:.35"':''}>Repor</button></div>`;
-       }).join('')}</div>`,
-    'Pedidos': () => cabecalho('Pedidos','Cada pedido anda da entrada até a entrega.',
-      `<input class="busca" id="busca" placeholder="Buscar cliente, bebida ou número" aria-label="Buscar pedido" value="${limpar(busca)}">`) + `<div id="lista">${quadro()}</div>`,
-    'Clientes': () => cabecalho('Clientes','Quem compra, quanto e o que prefere.') +
-      `<div class="clientes">${clientes.map(c => {
+    'Produção': () => capa('cobre','Sala de produção','Do tanque <em>à garrafa.</em>') +
+      sabores.map((s,i) => `<article class="lote"><div class="foto" style="--foto:url(img/${s.foto}.webp)" role="img" aria-label="${s.nome}"></div><div class="info">
+        <p class="caps cinza">Tanque ${i+1} · ${numero(s.litros)} litros</p><h3>${s.nome}</h3><p class="cinza">${s.nota}</p><div class="pct">${s.nivel}%</div>
+        <div class="etapas">${FASES.map((f,n) => `<span class="caps ${n < fases(s) ? 'ok' : ''}">${f}</span>`).join('')}</div>${botaoLote(s,i)}</div></article>`).join(''),
+    'Estoque': () => capa('adega','Adega','O que está <em>pronto para sair.</em>') +
+      `<section class="faixa curta">${cab('Produto acabado','Em estoque')}<div class="vitrine">${sabores.map(s => `<div class="produto"><img src="img/${s.foto}.webp" alt=""><h3>${s.nome}</h3><span class="serif ${s.estoque<150?'alerta':''}">${s.estoque}</span><p class="caps ${s.estoque<150?'alerta':'cinza'}">${s.estoque<150?'produzir logo':'caixas'}</p></div>`).join('')}</div></section>
+       <section class="faixa curta">${cab('Matéria-prima','Insumos')}${insumos.map((x,i) => `<div class="insumo"><span class="nome">${x.nome}</span><div class="regua"><i style="width:${x.tem/x.meta*100}%;${x.tem/x.meta<.5?'background:var(--alerta)':''}"></i></div><span class="${x.tem/x.meta<.5?'alerta':'cinza'}">${numero(x.tem)} de ${numero(x.meta)} ${x.un}</span><button class="texto-btn caps" data-repor="${i}" ${x.tem>=x.meta?'disabled':''}>Repor</button></div>`).join('')}</section>`,
+    'Pedidos': () => capa('balcao','Expedição','Do pedido <em>ao balcão.</em>') +
+      `<section class="faixa curta">${cab('Acompanhamento','Pedidos',`<input class="busca" id="busca" placeholder="Buscar cliente, bebida ou número" aria-label="Buscar pedido" value="${limpar(busca)}">`)}<div id="lista">${quadro()}</div></section>`,
+    'Clientes': () => capa('spritz','Carteira','Quem serve <em>a nossa linha.</em>') +
+      `<section class="faixa curta">${clientes.map(c => {
         const meus = pedidos.filter(p => p.cliente === c.nome);
-        return `<article class="painel cliente"><div class="monograma">${c.nome.split(' ').map(x => x[0]).slice(0,2).join('')}</div><div><h3>${c.nome}</h3><span class="nota">${c.cidade} · cliente desde ${c.desde}</span></div>
-          <div class="mini"><div><b>${dinheiro(soma(meus, p => p.caixas*PRECO))}</b><span>total pedido</span></div><div><b>${meus.length}</b><span>pedidos</span></div><div><b style="font-size:19px">${c.favorito}</b><span>preferido</span></div></div>
-          <button class="fio" data-cliente="${c.nome}">Fazer pedido</button></article>`;
-      }).join('')}</div>`
+        return `<article class="cliente"><div><p class="caps cinza">${c.cidade} · desde ${c.desde}</p><h3>${c.nome}</h3></div><div><span class="caps cinza">Total pedido</span><span class="serif">${dinheiro(soma(meus, p => p.caixas*PRECO))}</span></div><div><span class="caps cinza">Preferido</span><span class="serif">${c.favorito}</span></div><button class="linha-btn caps" data-cliente="${c.nome}">Fazer pedido</button></article>`;
+      }).join('')}</section>`
   };
   function desenhar(mudouDeTela){
     $('#abas').innerHTML = ABAS.map(a => `<button data-aba="${a}" class="${a===aba?'on':''}">${a}</button>`).join('');
-    const t = $('#tela');
-    t.style.animation = mudouDeTela ? '' : 'none';
-    t.innerHTML = telas[aba]();
-    if(mudouDeTela){ t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; scrollTo(0,0); }
+    const y = scrollY;
+    $('#tela').innerHTML = telas[aba]();
+    if(mudouDeTela) scrollTo(0,0); else { scrollTo(0,y); const h = $('.capa>div'); if(h) h.style.animation = 'none'; }
   }
   function abrirPedido(cliente){
     const f = $('#formulario'); f.reset(); $('#erro').textContent = '';
@@ -242,7 +223,7 @@ label select,label input{display:block;width:100%;margin-top:6px;background:var(
     } else if(d.pedido){
       const p = pedidos.find(x => x.id === Number(d.pedido));
       p.status = STATUS[STATUS.indexOf(p.status) + 1];
-      avisar(`Pedido #${p.id}: ${p.status}`);
+      avisar(`Pedido ${p.id}: ${p.status}`);
     } else return;
     desenhar(false);
   });
@@ -258,7 +239,7 @@ label select,label input{display:block;width:100%;margin-top:6px;background:var(
     s.estoque -= caixas;
     pedidos.unshift({id: Math.max(...pedidos.map(p => p.id)) + 1, cliente: f.cliente.value, sabor: s.nome, caixas, status:'Novo'});
     $('#janela').close(); aba = 'Pedidos'; busca = ''; desenhar(true);
-    avisar(`Pedido #${pedidos[0].id} criado e estoque atualizado`);
+    avisar(`Pedido ${pedidos[0].id} criado e estoque atualizado`);
   });
   desenhar(true);
 })();
