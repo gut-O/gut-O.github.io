@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vértice · Operação de fábrica de drinks</title>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--noite:#0d0c0a;--creme:#f2ede3;--tinta:#171410;--cobre:#c47a45;--cobre2:#e2a671;--cinza:#7d756a;--risco:#d8d0c1;--risco-n:#ffffff24;--alerta:#c8472f}
+:root{--noite:#0d0c0a;--creme:#f2ede3;--tinta:#171410;--cobre:#c47a45;--cobre2:#e2a671;--cinza:#554e45;--risco:#d8d0c1;--risco-n:#ffffff24;--alerta:#c8472f}
 *{box-sizing:border-box;margin:0}
-body{background:var(--creme);color:var(--tinta);font:300 15px/1.6 Jost,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
+body{background:var(--creme);color:var(--tinta);font:400 15px/1.6 Jost,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.serif{font-family:'Bodoni Moda',Didot,serif;font-weight:400}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--cobre);outline-offset:3px}
@@ -44,7 +44,7 @@ header .linha-btn{justify-self:end}
 .nivel{height:1px;background:var(--risco-n);margin:18px 0 12px}.nivel i{display:block;height:2px;margin-top:-.5px;background:var(--cobre2);transition:width .8s}
 .entre{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .escuro{background:var(--noite);color:var(--creme)}
-.escuro .cinza{color:#a79e90}.cinza{color:var(--cinza)}
+.escuro .cinza{color:#cfc7b9}.cinza{color:var(--cinza)}
 .grafico{display:flex;align-items:flex-end;gap:clamp(8px,2.4vw,34px);height:300px;border-bottom:1px solid var(--risco-n)}
 .grafico div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:12px}
 .grafico i{width:100%;max-width:64px;background:linear-gradient(180deg,var(--cobre2),#c47a4522)}
@@ -117,6 +117,8 @@ dialog{border-radius:18px}
 @media(max-width:1100px){header{padding:14px 18px}header #novo{grid-row:1;grid-column:2}.cartoes{grid-template-columns:1fr 1fr}.quadro{grid-template-columns:1fr}}
 @media(max-width:760px){header #novo{padding:9px 16px;font-size:14px}nav{gap:2px}nav button{padding:7px 11px}.capa{padding:24px 18px;min-height:300px}.numeros{grid-template-columns:1fr 1fr 1fr;gap:8px}.numeros div{padding-right:0}.faixa{padding:32px 16px}.cartoes{gap:10px}.cartao>div{padding:12px}.cartao h3{font-size:18px}.cartao .botao{padding:10px;font-size:14px}.tarefa{flex-direction:column;align-items:stretch;gap:12px}.cliente{grid-template-columns:1fr}.insumo{grid-template-columns:1fr auto}}
 header #novo{justify-self:end}.cartao .serif,.numeros .serif,.ficha .serif{font-family:Jost,sans-serif!important;font-weight:300}
+.ficha h3,.cartao h3,.cliente h3,.faixa h2,.rotulo-drink h3{font-weight:500}.cartao .serif,.numeros .serif,.ficha .serif{font-weight:400!important}.tarefa b{font-weight:600}.caps{font-weight:600}.numeros span:last-child{opacity:.92}
+.capa h1,.capa .numeros{text-shadow:0 2px 18px #000c}
 </style>
 </head>
 <body>
