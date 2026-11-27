@@ -85,13 +85,45 @@ label{display:block;margin-bottom:22px}label select,label input{display:block;wi
 @media(max-width:1100px){header{grid-template-columns:1fr auto;padding:18px 20px;row-gap:14px}.marca{justify-self:start;grid-row:1;grid-column:1}header .linha-btn{grid-row:1;grid-column:2;padding:9px 16px}nav{grid-column:1/-1;gap:22px;overflow-x:auto}.garrafeira,.vitrine{grid-template-columns:1fr 1fr}.produto:nth-child(3){border:0}.quadro{grid-template-columns:1fr;gap:36px}}
 @media(max-width:760px){.capa{padding:150px 20px 32px}.numeros{grid-template-columns:1fr 1fr;margin-top:34px}.faixa{padding:64px 20px}.lote{grid-template-columns:1fr}.lote:nth-child(even) .foto{order:0}.insumo{grid-template-columns:1fr auto;gap:10px}.insumo .regua{grid-column:1/-1;order:3}.cliente{grid-template-columns:1fr 1fr}.cliente>div:first-child{grid-column:1/-1}.busca{min-width:0;width:100%}.garrafeira{gap:12px}.rotulo-drink{padding:14px}.rotulo-drink h3{font-size:21px}.rotulo-drink .caps{letter-spacing:.14em}.rotulo-drink .entre{flex-direction:column;align-items:flex-start;gap:8px}.produto img{width:96px;height:96px}.produto .serif{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;inset:auto;background:var(--noite);border:0;padding:16px 40px}
+.marca{font-size:20px}
+nav{font-size:15px;letter-spacing:0;text-transform:none;font-weight:400;gap:6px}
+nav button{padding:8px 16px;border:0;border-radius:99px}nav button.on{background:var(--creme);color:var(--tinta)}
+.botao{background:var(--cobre);color:#fff;border-radius:99px;padding:12px 24px;font-size:15px;font-weight:500;white-space:nowrap}
+.botao:hover{background:#a9622f}
+.botao.leve{background:none;color:inherit;box-shadow:inset 0 0 0 1px #8885}
+.botao.leve:hover{box-shadow:inset 0 0 0 1px var(--cobre);color:var(--cobre)}
+.capa{min-height:340px;padding:40px}.capa h1{font-size:clamp(34px,4.4vw,60px);margin:0;max-width:none}
+.numeros{grid-template-columns:repeat(3,1fr);margin-top:30px;max-width:760px}.numeros span:last-child{font-size:14px;opacity:.75}
+.numeros .serif{font-size:clamp(24px,3vw,40px)}
+.faixa{padding:48px 40px;max-width:1200px}
+.faixa h2{font-size:30px;margin-bottom:6px}.sub{color:var(--cinza);margin-bottom:26px}
+.topo{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.tarefa{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;border-radius:14px;padding:18px 22px;margin-bottom:10px}
+.tarefa b{display:block;font-weight:500;font-size:17px}.tarefa span{color:var(--cinza)}
+.cartoes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cartao{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cartao img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cartao>div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cartao h3{font-size:23px}.cartao .serif{font-size:36px;line-height:1.1}.cartao .botao{margin-top:auto}
+.progresso{height:6px;border-radius:9px;background:var(--risco);overflow:hidden}.progresso i{display:block;height:100%;background:var(--cobre)}
+.insumo{grid-template-columns:1.3fr 2fr 150px auto}.insumo .nome{font:400 17px Jost,sans-serif}
+.quadro{gap:16px}.coluna{background:#e9e2d5;border-radius:16px;padding:16px}.coluna>.entre{border:0;padding:0 4px 8px;font-weight:500}
+.ficha{background:#fff;border:0;border-radius:12px;padding:16px;margin-top:10px}.ficha h3{font-size:20px}
+.busca{border:1px solid var(--risco);background:#fff;border-radius:99px;padding:12px 20px;margin-bottom:26px}
+.cliente{grid-template-columns:1fr auto;background:#fff;border:0;border-radius:14px;padding:20px 24px;margin-bottom:10px}.cliente h3{font-size:24px}
+dialog{border-radius:18px}
+@media(max-width:1100px){header{padding:14px 18px}header #novo{grid-row:1;grid-column:2}.cartoes{grid-template-columns:1fr 1fr}.quadro{grid-template-columns:1fr}}
+@media(max-width:760px){header #novo{padding:9px 16px;font-size:14px}nav{gap:2px}nav button{padding:7px 11px}.capa{padding:24px 18px;min-height:300px}.numeros{grid-template-columns:1fr 1fr 1fr;gap:8px}.numeros div{padding-right:0}.faixa{padding:32px 16px}.cartoes{gap:10px}.cartao>div{padding:12px}.cartao h3{font-size:18px}.cartao .botao{padding:10px;font-size:14px}.tarefa{flex-direction:column;align-items:stretch;gap:12px}.cliente{grid-template-columns:1fr}.insumo{grid-template-columns:1fr auto}}
+header #novo{justify-self:end}.cartao .serif,.numeros .serif,.ficha .serif{font-family:Jost,sans-serif!important;font-weight:300}
 </style>
 </head>
 <body>
 <header>
-  <nav class="caps" id="abas" aria-label="Seções"></nav>
+  <nav id="abas" aria-label="Seções"></nav>
   <div class="marca">Vértice</div>
-  <button class="linha-btn caps" id="novo">Novo pedido</button>
+  <button class="botao" id="novo">Novo pedido</button>
 </header>
 <main id="tela"></main>
 <footer class="caps">Demonstração com marca e dados fictícios</footer>
@@ -102,7 +134,7 @@ label{display:block;margin-bottom:22px}label select,label input{display:block;wi
     <label><span class="caps">Bebida</span><select name="sabor"></select></label>
     <label><span class="caps">Caixas</span><input name="caixas" type="number" min="1" step="1" value="10"></label>
     <p class="erro" id="erro" role="alert"></p>
-    <div class="botoes"><button type="button" class="texto-btn caps" id="cancelar">Cancelar</button><button class="linha-btn caps" id="criar">Criar pedido</button></div>
+    <div class="botoes"><button type="button" class="botao leve" id="cancelar">Cancelar</button><button class="botao" id="criar">Criar pedido</button></div>
   </form>
 </dialog>
 <div id="aviso" role="status"></div>
@@ -150,47 +182,41 @@ label{display:block;margin-bottom:22px}label select,label input{display:block;wi
     const a = $('#aviso'); a.textContent = texto; a.classList.add('on');
     clearTimeout(relogio); relogio = setTimeout(() => a.classList.remove('on'), 2800);
   }
-  const capa = (foto, olho, titulo, extra, alta) => `<section class="capa${alta?' alta':''}" style="--foto:url(img/${foto}.webp)"><div><p class="caps">${olho}</p><h1>${titulo}</h1>${extra||''}</div></section>`;
-  const cab = (olho, titulo, extra) => `<div class="cab"><div><p class="caps">${olho}</p><h2>${titulo}</h2></div>${extra||''}</div>`;
-  const botaoLote = (s,i) => `<button class="linha-btn caps" data-tanque="${i}">${s.nivel === 0 ? 'Iniciar lote' : s.nivel === 100 ? 'Envasar' : 'Avançar'}</button>`;
-  const fases = s => s.nivel === 0 ? 0 : s.nivel === 100 ? 4 : Math.ceil(s.nivel/34);
+  const secao = (titulo, texto, corpo, extra) => `<section class="faixa"><div class="topo"><div><h2>${titulo}</h2><p class="sub">${texto}</p></div>${extra||''}</div>${corpo}</section>`;
+  const rotuloLote = s => s.nivel === 0 ? 'Iniciar lote' : s.nivel === 100 ? 'Envasar' : 'Avançar etapa';
+  const faseDe = s => ['Tanque vazio','Misturando','Maturando','Filtrando','Pronto para envasar'][s.nivel === 0 ? 0 : s.nivel === 100 ? 4 : Math.ceil(s.nivel/34)];
 
   const filtrados = () => pedidos.filter(p => (p.cliente + ' ' + p.sabor + ' ' + p.id).toLowerCase().includes(busca.toLowerCase()));
   const quadro = () => `<div class="quadro">${STATUS.map(st => {
     const lista = filtrados().filter(p => p.status === st);
     return `<div class="coluna" data-coluna="${st}"><div class="entre"><span class="caps">${st}</span><span class="serif">${lista.length}</span></div>${lista.map(p => `<article class="ficha">
       <span class="caps cinza">Pedido ${p.id}</span><h3>${limpar(p.cliente)}</h3><p class="cinza">${p.caixas} caixas de ${p.sabor}</p>
-      <div class="entre"><span class="serif" style="font-size:22px">${dinheiro(p.caixas*PRECO)}</span>${st === 'Entregue' ? '<span class="caps cinza">Concluído</span>' : `<button class="texto-btn caps" data-pedido="${p.id}">${st === 'Novo' ? 'Separar' : 'Entregar'}</button>`}</div></article>`).join('') || '<p class="vazio">Nenhum pedido.</p>'}</div>`;
+      <div class="entre"><span class="serif" style="font-size:22px">${dinheiro(p.caixas*PRECO)}</span>${st === 'Entregue' ? '<span class="caps cinza">Concluído</span>' : `<button class="botao" data-pedido="${p.id}">${st === 'Novo' ? 'Separar' : 'Entregar'}</button>`}</div></article>`).join('') || '<p class="vazio">Nenhum pedido.</p>'}</div>`;
   }).join('')}</div>`;
 
   const telas = {
     'Visão geral': () => {
       const abertos = pedidos.filter(p => p.status !== 'Entregue');
-      const dados = vendas[periodo], maior = Math.max(...dados.map(d => d[1]));
-      return capa('capa','Fábrica · operação de hoje','Cada lote,<br><em>sob controle.</em>',
-        `<div class="numeros"><div><span class="caps">A faturar</span><span class="serif">${dinheiro(soma(abertos, p => p.caixas*PRECO))}</span></div>
-          <div><span class="caps">Pedidos abertos</span><span class="serif">${abertos.length}</span></div>
-          <div><span class="caps">Caixas em estoque</span><span class="serif">${numero(soma(sabores, s => s.estoque))}</span></div>
-          <div><span class="caps">Itens acabando</span><span class="serif">${sabores.filter(s => s.estoque < 150).length}</span></div></div>`, true) +
-        `<section class="faixa">${cab('A linha','Nos tanques agora','<button class="texto-btn caps" data-aba="Produção">Abrir produção</button>')}
-          <div class="garrafeira">${sabores.map((s,i) => `<article class="rotulo-drink"><img src="img/${s.foto}.webp" alt="${s.nome}"><h3>${s.nome}</h3><div class="nivel"><i style="width:${s.nivel}%"></i></div><div class="entre"><span class="caps">${s.nivel}% do lote</span><button class="texto-btn caps" data-aba="Produção">Ver</button></div></article>`).join('')}</div></section>
-        <section class="escuro"><div class="faixa">${cab('Desempenho','Caixas vendidas',`<div class="seg caps">${Object.keys(vendas).map(p => `<button data-periodo="${p}" class="${p===periodo?'on':''}">${p}</button>`).join('')}</div>`)}
-          <div class="grafico">${dados.map(d => `<div><span class="serif">${numero(d[1])}</span><i style="height:${d[1]/maior*80}%"></i></div>`).join('')}</div><div class="eixo caps cinza">${dados.map(d => `<span>${d[0]}</span>`).join('')}</div></div></section>`;
+      const tarefas = [
+        ...sabores.map((s,i) => s.nivel === 100 && [`Envasar ${s.nome}`, 'O lote está pronto no tanque.', `<button class="botao" data-tanque="${i}">Envasar</button>`]),
+        ...abertos.filter(p => p.status === 'Novo').map(p => [`Separar o pedido de ${limpar(p.cliente)}`, `${p.caixas} caixas de ${p.sabor}`, `<button class="botao" data-pedido="${p.id}">Separar</button>`]),
+        ...insumos.map((x,i) => x.tem/x.meta < .5 && [`Repor ${x.nome.toLowerCase()}`, `${numero(x.tem)} de ${numero(x.meta)} ${x.un}`, `<button class="botao" data-repor="${i}">Repor</button>`])
+      ].filter(Boolean);
+      return `<section class="capa" style="--foto:url(img/capa.webp)"><div><h1>Sua fábrica <em>hoje.</em></h1>
+        <div class="numeros"><div><span class="serif">${dinheiro(soma(abertos, p => p.caixas*PRECO))}</span><span>a faturar</span></div>
+        <div><span class="serif">${abertos.length}</span><span>pedidos abertos</span></div>
+        <div><span class="serif">${numero(soma(sabores, s => s.estoque))}</span><span>caixas em estoque</span></div></div></div></section>` +
+        secao('Para fazer agora', 'Um toque resolve cada item.', tarefas.map(x => `<div class="tarefa"><div><b>${x[0]}</b><span>${x[1]}</span></div>${x[2]}</div>`).join('') || '<p class="vazio">Tudo em dia.</p>');
     },
-    'Produção': () => capa('cobre','Sala de produção','Do tanque <em>à garrafa.</em>') +
-      sabores.map((s,i) => `<article class="lote"><div class="foto" style="--foto:url(img/${s.foto}.webp)" role="img" aria-label="${s.nome}"></div><div class="info">
-        <p class="caps cinza">Tanque ${i+1} · ${numero(s.litros)} litros</p><h3>${s.nome}</h3><p class="cinza">${s.nota}</p><div class="pct">${s.nivel}%</div>
-        <div class="etapas">${FASES.map((f,n) => `<span class="caps ${n < fases(s) ? 'ok' : ''}">${f}</span>`).join('')}</div>${botaoLote(s,i)}</div></article>`).join(''),
-    'Estoque': () => capa('adega','Adega','O que está <em>pronto para sair.</em>') +
-      `<section class="faixa curta">${cab('Produto acabado','Em estoque')}<div class="vitrine">${sabores.map(s => `<div class="produto"><img src="img/${s.foto}.webp" alt=""><h3>${s.nome}</h3><span class="serif ${s.estoque<150?'alerta':''}">${s.estoque}</span><p class="caps ${s.estoque<150?'alerta':'cinza'}">${s.estoque<150?'produzir logo':'caixas'}</p></div>`).join('')}</div></section>
-       <section class="faixa curta">${cab('Matéria-prima','Insumos')}${insumos.map((x,i) => `<div class="insumo"><span class="nome">${x.nome}</span><div class="regua"><i style="width:${x.tem/x.meta*100}%;${x.tem/x.meta<.5?'background:var(--alerta)':''}"></i></div><span class="${x.tem/x.meta<.5?'alerta':'cinza'}">${numero(x.tem)} de ${numero(x.meta)} ${x.un}</span><button class="texto-btn caps" data-repor="${i}" ${x.tem>=x.meta?'disabled':''}>Repor</button></div>`).join('')}</section>`,
-    'Pedidos': () => capa('balcao','Expedição','Do pedido <em>ao balcão.</em>') +
-      `<section class="faixa curta">${cab('Acompanhamento','Pedidos',`<input class="busca" id="busca" placeholder="Buscar cliente, bebida ou número" aria-label="Buscar pedido" value="${limpar(busca)}">`)}<div id="lista">${quadro()}</div></section>`,
-    'Clientes': () => capa('spritz','Carteira','Quem serve <em>a nossa linha.</em>') +
-      `<section class="faixa curta">${clientes.map(c => {
-        const meus = pedidos.filter(p => p.cliente === c.nome);
-        return `<article class="cliente"><div><p class="caps cinza">${c.cidade} · desde ${c.desde}</p><h3>${c.nome}</h3></div><div><span class="caps cinza">Total pedido</span><span class="serif">${dinheiro(soma(meus, p => p.caixas*PRECO))}</span></div><div><span class="caps cinza">Preferido</span><span class="serif">${c.favorito}</span></div><button class="linha-btn caps" data-cliente="${c.nome}">Fazer pedido</button></article>`;
-      }).join('')}</section>`
+    'Produção': () => secao('Produção', 'Avance cada lote até envasar.', `<div class="cartoes">${sabores.map((s,i) => `<article class="cartao"><img src="img/${s.foto}.webp" alt="${s.nome}"><div><h3>${s.nome}</h3><span class="serif">${s.nivel}%</span><div class="progresso"><i style="width:${s.nivel}%"></i></div><span class="cinza">${faseDe(s)}</span><button class="botao${s.nivel===100?'':' leve'}" data-tanque="${i}">${rotuloLote(s)}</button></div></article>`).join('')}</div>`),
+    'Estoque': () => secao('Estoque', 'Caixas prontas para sair.', `<div class="cartoes">${sabores.map(s => `<article class="cartao"><img src="img/${s.foto}.webp" alt="${s.nome}"><div><h3>${s.nome}</h3><span class="serif ${s.estoque<150?'alerta':''}">${s.estoque}</span><span class="${s.estoque<150?'alerta':'cinza'}">${s.estoque<150?'Produzir logo':'caixas'}</span></div></article>`).join('')}</div>`) +
+      secao('Insumos', 'O que está em vermelho precisa de reposição.', insumos.map((x,i) => `<div class="insumo"><span class="nome">${x.nome}</span><div class="regua"><i style="width:${x.tem/x.meta*100}%;${x.tem/x.meta<.5?'background:var(--alerta)':''}"></i></div><span class="${x.tem/x.meta<.5?'alerta':'cinza'}">${numero(x.tem)} de ${numero(x.meta)} ${x.un}</span><button class="botao leve" data-repor="${i}" ${x.tem>=x.meta?'disabled':''}>Repor</button></div>`).join('')),
+    'Pedidos': () => secao('Pedidos', 'Do novo até o entregue.', `<div id="lista">${quadro()}</div>`,
+      `<input class="busca" id="busca" placeholder="Buscar pedido" aria-label="Buscar pedido" value="${limpar(busca)}">`),
+    'Clientes': () => secao('Clientes', 'O pedido já abre com a bebida preferida.', clientes.map(c => {
+      const meus = pedidos.filter(p => p.cliente === c.nome);
+      return `<article class="cliente"><div><h3>${c.nome}</h3><span class="cinza">${c.cidade} · ${dinheiro(soma(meus, p => p.caixas*PRECO))} em pedidos · prefere ${c.favorito}</span></div><button class="botao leve" data-cliente="${c.nome}">Fazer pedido</button></article>`;
+    }).join(''))
   };
   function desenhar(mudouDeTela){
     $('#abas').innerHTML = ABAS.map(a => `<button data-aba="${a}" class="${a===aba?'on':''}">${a}</button>`).join('');
