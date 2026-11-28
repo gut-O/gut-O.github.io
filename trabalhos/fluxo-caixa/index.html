@@ -84,7 +84,8 @@ dialog .fim{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 @media(max-width:640px){
 header{padding:14px 16px;gap:12px}header .sub{display:none}
 .placar{padding:2px 16px 0;gap:6px}.placar strong{font-size:50px}.leitura{font-size:15px;padding:0}
-.app{grid-template-rows:auto auto 360px auto}
+.app{grid-template-rows:auto auto 460px auto}
+.ponto circle.corpo{stroke-width:2}
 .livro-topo{padding:14px 16px 4px;gap:8px}.livro-topo h2{flex-basis:100%}
 .fita{display:block;padding:0 16px 16px}
 .fita li{display:grid;grid-template-columns:minmax(0,1fr) 118px;column-gap:10px;border-right:0;border-bottom:1px solid var(--fio);margin:0;padding:10px 0}
@@ -187,9 +188,10 @@ function serie(lista){
   return mov.map(m => s += m);
 }
 
-const X = d => 36 + d/(N-1) * (W-72);
+const margem = () => W < 640 ? 14 : 36;
+const X = d => margem() + d/(N-1) * (W-2*margem());
 const Y = v => 18 + (escala[1]-v)/(escala[1]-escala[0]) * (H-52);
-const dX = px => Math.round((px-36)/(W-72)*(N-1));
+const dX = px => Math.round((px-margem())/(W-2*margem())*(N-1));
 
 function mede(s){
   const todos = [...s, ...plano, minimo, 0];
@@ -212,7 +214,7 @@ function desenha(congela){
   itens.forEach(x => datas(x).forEach((d,k) => {
     if(!x.on) return;
     const n = ocupados[d] = (ocupados[d] || 0) + 1;
-    const raio = (5 + Math.min(1,Math.abs(x.v)/18000)*6) * (W < 640 ? .7 : 1);
+    const raio = (5 + Math.min(1,Math.abs(x.v)/18000)*6) * (W < 640 ? .6 : 1);
     pontos += `<g class="ponto${sel===x.id?' sel':''}" data-id="${x.id}" data-k="${k}" transform="translate(${X(d).toFixed(1)} ${(Y(s[d]) - (n-1)*18).toFixed(1)})"${k===0?` tabindex="0" role="slider" aria-label="${esc(x.nome)}" aria-valuenow="${x.v}" aria-valuetext="${sinal(x.v)} em ${data(d)}"`:''}><circle class="alvo" r="17"/><circle class="corpo" r="${raio.toFixed(1)}" fill="${x.v<0?'var(--queda)':'var(--luz)'}"/></g>`;
   }));
   svg.innerHTML = `
@@ -283,7 +285,7 @@ svg.addEventListener('pointermove', e => {
     return;
   }
   if(arrasto.min){ minimo = Math.max(0, Math.round((escala[1] - (py-18)/(H-52)*(escala[1]-escala[0]))/500)*500); desenha(true); return; }
-  const a = arrasto, dias = Math.round((px-a.px)/(W-72)*(N-1)), valor = (a.py-py)*120;
+  const a = arrasto, dias = Math.round((px-a.px)/(W-2*margem())*(N-1)), valor = (a.py-py)*120;
   if(Math.abs(px-a.px) > 3 || Math.abs(py-a.py) > 3) a.mexeu = true;
   if(!a.mexeu) return;
   a.x.d = Math.max(0, Math.min(a.x.rec?40:N-1, a.d0+dias));
