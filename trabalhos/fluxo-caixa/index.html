@@ -1,78 +1,352 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#111827" />
-  <title>Orbe — Fluxo de caixa</title>
-  <style>
-    :root{--ink:#152033;--muted:#637083;--line:#e8edf2;--soft:#f6f8fb;--card:#fff;--navy:#151d31;--blue:#4f46e5;--cyan:#14b8a6;--red:#ef5b63;--amber:#e99d1a;--shadow:0 18px 50px rgba(26,40,63,.09)}
-    *{box-sizing:border-box} body{margin:0;background:var(--soft);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,input,select{font:inherit} button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
-    .sidebar{background:var(--navy);color:#d5dced;padding:25px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:10px;padding:0 10px 28px;color:white;font-size:19px;font-weight:750;letter-spacing:-.5px}.mark{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,#a5b4fc,#6366f1 52%,#2dd4bf);position:relative}.mark:after{content:"";position:absolute;inset:7px;border:2px solid #fff;border-radius:7px}.workspace{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:#8290ae;padding:0 11px 10px}.nav{display:grid;gap:4px}.nav button{display:flex;align-items:center;gap:11px;width:100%;border-radius:9px;padding:10px 11px;text-align:left;color:#aebbd3;background:transparent}.nav button:hover,.nav button.active{color:#fff;background:#27324b}.nav svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none}.side-bottom{margin-top:auto;border-top:1px solid #303c56;padding:17px 8px 0}.profile{display:flex;gap:9px;align-items:center}.avatar{width:31px;height:31px;border-radius:50%;background:linear-gradient(145deg,#f7b267,#b85c38);display:grid;place-items:center;color:#fff;font-weight:700;font-size:11px}.profile span{display:block;font-size:12px}.profile small{color:#8390a8;font-size:11px}
-    main{min-width:0}.topbar{height:73px;padding:0 38px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.crumb{font-size:13px;color:var(--muted)}.crumb strong{color:var(--ink)}.top-actions{display:flex;gap:10px;align-items:center}.iconbtn{width:35px;height:35px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#647084;display:grid;place-items:center}.iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}.date-pill{border:1px solid var(--line);padding:8px 11px;border-radius:8px;color:#526075;font-size:12px;display:flex;gap:7px;align-items:center}
-    .content{padding:34px 38px 54px;max-width:1560px;margin:auto}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:27px}.eyebrow{color:var(--cyan);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:5px}h1{letter-spacing:-1.1px;font-size:30px;line-height:1.1;margin:0}h2{font-size:16px;letter-spacing:-.3px;margin:0}.sub{margin:7px 0 0;color:var(--muted);font-size:13px}.primary{background:var(--blue);color:white;border-radius:9px;padding:11px 15px;font-weight:650;box-shadow:0 7px 15px rgba(79,70,229,.2)}.primary:hover{background:#4338ca}.primary b{font-size:18px;line-height:10px;margin-right:6px}.summary{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;margin-bottom:25px}.metric{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:19px;min-height:124px;box-shadow:0 2px 6px rgba(17,24,39,.015)}.metric-label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.metric .amount{font-size:25px;letter-spacing:-1px;font-weight:730;margin:11px 0 8px}.delta{font-size:11px;font-weight:650}.up{color:#0f9b86}.down{color:var(--red)}.bar{height:5px;border-radius:9px;background:#edf1f5;margin-top:13px;overflow:hidden}.bar i{height:100%;display:block;border-radius:9px;background:var(--cyan)}
-    .dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.78fr);gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 7px rgba(17,24,39,.015)}.panel-head{padding:19px 20px 13px;display:flex;align-items:flex-start;justify-content:space-between}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.tabs{display:flex;background:#f3f5f8;padding:3px;border-radius:8px;gap:2px}.tabs button{border-radius:6px;padding:5px 8px;background:transparent;color:#778297;font-size:11px}.tabs button.active{background:#fff;color:#29354c;box-shadow:0 1px 3px rgba(0,0,0,.08)}.chart-box{height:266px;padding:0 16px 11px;position:relative}.chart-box svg{width:100%;height:100%;overflow:visible}.chart-labels{display:flex;justify-content:space-around;color:#8994a7;font-size:10px;padding-left:43px}.legend{padding:0 20px 20px;display:flex;gap:16px;font-size:11px;color:var(--muted)}.legend i{height:8px;width:8px;border-radius:50%;display:inline-block;margin-right:5px}.cash-flow{display:grid;gap:12px;padding:0 20px 20px}.cash-flow article{padding:13px;border-radius:10px;background:#f7f9fb;display:flex;align-items:center;gap:11px}.cash-flow .mini-icon{width:31px;height:31px;border-radius:8px;background:#e1f5f2;color:#0d9b87;display:grid;place-items:center}.cash-flow .mini-icon.out{background:#fff0f1;color:var(--red)}.cash-flow strong,.cash-flow span{display:block}.cash-flow span{font-size:11px;color:var(--muted)}.cash-flow b{margin-left:auto;font-size:13px}.cash-flow b.green{color:#0b9c83}.cash-flow b.red{color:var(--red)}
-    .finance-visual{position:relative;isolation:isolate;min-height:235px;margin:0 0 22px;overflow:hidden;border-radius:15px;background:#162438;color:#fff;box-shadow:var(--shadow)}.finance-visual img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 48%}.finance-visual:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,25,42,.91) 0%,rgba(13,25,42,.72) 42%,rgba(13,25,42,.13) 100%)}.finance-visual-copy{max-width:590px;padding:29px 32px}.finance-visual-kicker{margin:0 0 8px;color:#9de3d7;font-size:10px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}.finance-visual h2{font-size:22px;letter-spacing:-.5px;line-height:1.2}.finance-visual-copy>p:last-child{max-width:470px;margin:8px 0 0;color:rgba(255,255,255,.78);font-size:12px;line-height:1.6}
-    .wide{margin-top:18px}.filters{display:flex;gap:9px;align-items:center}.filters select{border:1px solid var(--line);color:#5a6678;background:#fff;border-radius:7px;padding:7px 25px 7px 9px;font-size:11px}.table-wrap{overflow:auto}.transactions{width:100%;border-collapse:collapse;min-width:730px}.transactions th{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#8a95a6;text-align:left;padding:11px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:650}.transactions td{padding:13px 20px;border-bottom:1px solid #f0f2f5;font-size:12px}.transactions tr:last-child td{border:0}.transactions tr:hover td{background:#fafbfc}.when{color:#788497}.contact{display:flex;align-items:center;gap:9px;font-weight:640}.initial{height:25px;width:25px;border-radius:8px;display:grid;place-items:center;font-size:10px;color:#fff;background:#7183a8}.tag{font-size:10px;padding:4px 7px;border-radius:12px;background:#f0f3f6;color:#68758a}.status{font-size:10px;font-weight:650}.status.done{color:#079475}.status.pending{color:#c77900}.value.in{color:#079475;font-weight:690}.value.out{color:#df4b56;font-weight:690}.empty-note{padding:14px 20px;border-top:1px solid var(--line);color:#7c8797;font-size:11px;display:flex;justify-content:space-between}.link-button{background:transparent;color:var(--blue);font-size:11px;font-weight:650}
-    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(14,22,37,.54);z-index:5;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:#fff;width:min(520px,100%);border-radius:15px;box-shadow:0 25px 80px rgba(0,0,0,.24);overflow:hidden;animation:rise .2s ease}.modal header{padding:20px 23px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal header h2{font-size:18px}.close{background:#f1f3f6;color:#5c687b;width:30px;height:30px;border-radius:8px;font-size:20px;line-height:20px}.modal form{padding:20px 23px 23px}.field{display:grid;gap:6px;margin-bottom:14px}.field label{font-size:12px;font-weight:650;color:#475368}.field input,.field select{width:100%;border:1px solid #dce2ea;border-radius:8px;padding:10px 11px;color:#263248;outline:none;background:#fff}.field input:focus,.field select:focus{border-color:#746ee9;box-shadow:0 0 0 3px #eeedff}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.type-toggle{display:flex;gap:8px}.type-toggle button{flex:1;border:1px solid #dfe4eb;background:#fff;padding:9px;border-radius:8px;color:#667287;font-size:12px}.type-toggle button.selected.incoming{border-color:#52c5b5;color:#078d7a;background:#f0fbf9}.type-toggle button.selected.outgoing{border-color:#f4a0a5;color:#d94e59;background:#fff5f5}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px}.secondary{padding:10px 13px;border-radius:8px;background:#f2f4f7;color:#556174;font-weight:600}
-    .toast{position:fixed;right:24px;bottom:24px;z-index:8;background:#1c2941;color:#fff;padding:12px 15px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(15px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}.mobile-menu{display:none}
-    @keyframes rise{from{transform:translateY(12px);opacity:.5}to{transform:none;opacity:1}}@media(max-width:1050px){.summary{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.sidebar{width:210px}.app{grid-template-columns:210px 1fr}}@media(max-width:720px){.app{display:block}.sidebar{display:none}.topbar{height:58px;padding:0 16px}.mobile-menu{display:block}.date-pill{display:none}.content{padding:23px 16px 40px}.page-heading{align-items:flex-start;gap:15px}.page-heading .primary{font-size:0;padding:11px}.page-heading .primary b{font-size:20px;margin:0}.summary{grid-template-columns:1fr 1fr;gap:10px}.metric{padding:13px;min-height:105px}.metric .amount{font-size:19px}.panel-head{padding:16px}.filters{margin-top:8px}.wide .panel-head{display:block}.row{grid-template-columns:1fr}.top-actions .iconbtn{display:none}h1{font-size:24px}.chart-box{height:225px}.finance-visual{min-height:205px;margin-bottom:17px}.finance-visual img{object-position:62% center}.finance-visual:after{background:linear-gradient(90deg,rgba(13,25,42,.88),rgba(13,25,42,.55) 68%,rgba(13,25,42,.25))}.finance-visual-copy{padding:23px 20px}.finance-visual h2{font-size:19px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbe · Mexa no futuro do caixa</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#06070b;--painel:#0f1119;--fio:#232735;--texto:#f1f3f8;--fraco:#99a0b4;--luz:#62f5b4;--queda:#ff7262}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--noite);color:var(--texto);font:14px/1.45 Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--luz);outline-offset:3px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.app{min-height:100vh;min-height:100dvh;display:grid;grid-template:auto auto minmax(340px,1fr) auto/minmax(0,1fr)}
+header{display:flex;align-items:center;gap:18px;padding:18px 36px}
+.marca{font-size:24px;font-weight:600;letter-spacing:-.05em;display:flex;align-items:center;gap:9px}
+.marca i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9ffee,var(--luz) 45%,#0b6b48);box-shadow:0 0 22px #62f5b466}
+header .sub{color:var(--fraco);font-size:13px}
+.cenarios{margin-left:auto;display:flex;gap:4px;background:var(--painel);padding:4px;border-radius:99px;overflow-x:auto;scrollbar-width:none}
+.cenarios button{padding:7px 15px;border-radius:99px;color:var(--fraco);white-space:nowrap;font-weight:500}
+.cenarios button:hover{color:var(--texto)}
+.cenarios button[aria-pressed=true]{background:var(--texto);color:var(--noite)}
+
+.placar{display:flex;align-items:flex-end;gap:48px;padding:8px 36px 0;flex-wrap:wrap}
+.placar .quando{color:var(--fraco);font-size:15px}
+.placar strong{display:block;font-size:clamp(48px,7.4vw,104px);line-height:1;font-weight:300;letter-spacing:-.055em;white-space:nowrap}
+.placar strong.ruim{color:var(--queda)}
+.placar strong small{font-size:.36em;letter-spacing:0;color:var(--fraco);margin-right:10px;vertical-align:.95em}
+.leitura{padding-bottom:10px;max-width:420px;font-size:16px}
+.leitura p+p{color:var(--fraco);font-size:14px;margin-top:4px}
+.leitura b{font-weight:600}.sobe{color:var(--luz)}.desce{color:var(--queda)}
+
+.area{position:relative;min-height:0;margin-top:10px}
+#grafico{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#grafico text{font:12px Geist,sans-serif;fill:var(--fraco)}
+.linha{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.plano{fill:none;stroke:#727a92;stroke-width:1.5;stroke-dasharray:2 5}
+.minimo{cursor:ns-resize;touch-action:none}
+.minimo .pega{stroke:transparent;stroke-width:22}
+.minimo .traco{stroke:var(--queda);stroke-width:1;stroke-dasharray:7 6;opacity:.8}
+.minimo rect{fill:var(--noite);stroke:var(--queda)}
+.minimo text{fill:#ffb3aa!important}
+.ponto{cursor:grab;touch-action:none;outline:0}
+.ponto circle.corpo{stroke:var(--noite);stroke-width:3;transition:r .15s}
+.ponto circle.alvo{fill:transparent}
+.ponto:hover circle.corpo,.ponto.sel circle.corpo{stroke:var(--texto)}
+.ponto:focus-visible circle.corpo{stroke:#fff;stroke-width:5}
+.balao{position:absolute;pointer-events:none;background:var(--texto);color:var(--noite);border-radius:10px;padding:8px 12px;white-space:nowrap;transform:translate(-50%,calc(-100% - 18px));font-size:13px;line-height:1.35;z-index:3}
+.balao b{display:block;font-size:15px}
+.balao[hidden]{display:none}
+.dica{position:absolute;right:36px;top:0;color:var(--fraco);font-size:13px;pointer-events:none;text-align:right}
+
+.livro{border-top:1px solid var(--fio);background:var(--painel);min-width:0}
+.livro-topo{display:flex;align-items:center;gap:12px;padding:12px 36px 4px;flex-wrap:wrap}
+.livro-topo h2{font-size:15px;font-weight:500;margin-right:auto}
+.bt{padding:6px 14px;border-radius:99px;border:1px solid #3a4054;font-weight:500;font-size:13px}
+.bt:hover{border-color:var(--texto)}
+.bt.cheio{background:var(--luz);border-color:var(--luz);color:#04150e}
+.fita{display:flex;overflow-x:auto;padding:4px 36px 14px;scrollbar-width:thin;scrollbar-color:#3a4054 transparent;list-style:none}
+.fita li{flex:0 0 184px;padding:10px 16px 8px 0;margin-right:16px;border-right:1px solid var(--fio);position:relative}
+.fita li.sel{box-shadow:inset 0 2px 0 var(--luz)}
+.fita li.fora .nome,.fita li.fora .valor,.fita li.fora .data{opacity:.38}
+.fita .data{color:var(--fraco);font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.fita .nome{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.fita .valor{display:flex;align-items:center;gap:4px;font-size:19px;letter-spacing:-.02em}
+.fita .valor input{width:100%;min-width:0;background:none;border:0;border-bottom:1px solid transparent;padding:0}
+.fita .valor input:hover,.fita .valor input:focus{border-color:#3a4054}
+.chave{width:30px;height:18px;border-radius:99px;background:#333949;position:relative;flex:none}
+.chave::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.chave[aria-checked=true]{background:#1d9e6e}.chave[aria-checked=true]::after{left:15px}
+
+dialog{margin:auto;width:min(380px,calc(100% - 24px));background:var(--painel);color:var(--texto);border:1px solid #3a4054;border-radius:18px;padding:24px}
+dialog::backdrop{background:#000b}
+dialog h3{font-size:20px;font-weight:500}
+dialog label{display:block;color:var(--fraco);margin-top:14px;font-size:13px}
+dialog input,dialog select{display:block;width:100%;margin-top:5px;background:var(--noite);border:1px solid #3a4054;border-radius:10px;padding:10px 12px;color:var(--texto);color-scheme:dark}
+dialog .fim{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+@media(max-width:900px){.dica{display:none}.cenarios{order:3;margin-left:0;max-width:100%}header{flex-wrap:wrap}}
+@media(max-width:640px){
+header{padding:14px 16px;gap:12px}header .sub{display:none}
+.placar{padding:2px 16px 0;gap:6px}.placar strong{font-size:50px}.leitura{font-size:15px;padding:0}
+.app{grid-template-rows:auto auto 360px auto}
+.livro-topo{padding:14px 16px 4px;gap:8px}.livro-topo h2{flex-basis:100%}
+.fita{display:block;padding:0 16px 16px}
+.fita li{display:grid;grid-template-columns:minmax(0,1fr) 118px;column-gap:10px;border-right:0;border-bottom:1px solid var(--fio);margin:0;padding:10px 0}
+.fita .data{grid-column:1/-1}
+.fita .valor{font-size:17px}.fita .nome{align-self:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="brand"><span class="mark"></span>orbe</div>
-      <div class="workspace">Espaço de trabalho</div>
-      <nav class="nav">
-        <button class="active"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Visão geral</button>
-        <button><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h4"/></svg>Lançamentos</button>
-        <button><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/></svg>Relatórios</button>
-        <button><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2"/></svg>Contas a receber</button>
-        <button><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg>Fornecedores</button>
-      </nav>
-      <div class="side-bottom"><div class="profile"><div class="avatar">AM</div><div><span>Conta operacional</span><small>Plano profissional</small></div></div></div>
-    </aside>
-    <main>
-      <header class="topbar"><div class="crumb"><button class="iconbtn mobile-menu">☰</button> <strong>Financeiro</strong> <span> / Visão geral</span></div><div class="top-actions"><button class="iconbtn" aria-label="Notificações"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><span class="date-pill">▣ &nbsp; 01 — 30 jun, 2026</span></div></header>
-      <section class="content">
-        <div class="page-heading"><div><div class="eyebrow">Visão financeira</div><h1>Fluxo de caixa</h1><p class="sub">Acompanhe entradas, saídas e o saldo projetado da operação.</p></div><button class="primary" id="openModal"><b>＋</b> Novo lançamento</button></div>
-        <section class="finance-visual" aria-label="Operação financeira em contexto"><img src="../../assets/operacoes-hero-v1.png" alt="Ambiente de trabalho de uma operação financeira" /><div class="finance-visual-copy"><p class="finance-visual-kicker">Visão do negócio</p><h2>Decisões melhores começam com clareza de caixa.</h2><p>Entradas, compromissos e projeções reunidos para orientar o próximo passo da operação.</p></div></section>
-        <section class="summary">
-          <article class="metric"><div class="metric-label">Saldo em conta <span>•••</span></div><div class="amount" id="balance">R$ 48.620,40</div><span class="delta up">↑ 12,8% <em>vs. mês anterior</em></span><div class="bar"><i style="width:76%"></i></div></article>
-          <article class="metric"><div class="metric-label">Entradas do mês <span style="color:#0f9b86">↗</span></div><div class="amount" id="income">R$ 36.840,00</div><span class="delta up">↑ 8,4% <em>vs. maio</em></span><div class="bar"><i style="width:68%"></i></div></article>
-          <article class="metric"><div class="metric-label">Saídas do mês <span style="color:var(--red)">↘</span></div><div class="amount" id="expenses">R$ 19.486,30</div><span class="delta down">↑ 3,1% <em>vs. maio</em></span><div class="bar"><i style="width:43%;background:#ef8b92"></i></div></article>
-          <article class="metric"><div class="metric-label">A receber <span>◷</span></div><div class="amount" id="receivable">R$ 12.500,00</div><span class="delta" style="color:#c47e08">3 cobranças pendentes</span><div class="bar"><i style="width:31%;background:#efb148"></i></div></article>
-        </section>
-        <section class="dashboard-grid">
-          <article class="panel"><div class="panel-head"><div><h2>Movimentação financeira</h2><p>Entradas e saídas consolidadas por semana</p></div><div class="tabs"><button class="active">6 meses</button><button>12 meses</button></div></div><div class="chart-box"><svg viewBox="0 0 720 266" preserveAspectRatio="none" aria-label="Gráfico de entradas e saídas"><defs><linearGradient id="fillIn" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#5eead4" stop-opacity=".34"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></linearGradient></defs><g stroke="#ecf0f3" stroke-width="1"><path d="M42 30H715M42 78H715M42 126H715M42 174H715M42 222H715"/></g><g fill="#96a0b0" font-size="10"><text x="0" y="33">40k</text><text x="0" y="81">30k</text><text x="0" y="129">20k</text><text x="0" y="177">10k</text><text x="13" y="225">0</text></g><path d="M44 210 C75 200,88 146,115 163 S162 130,190 142 S235 91,265 104 S311 119,340 94 S389 47,415 74 S466 60,490 79 S538 33,565 46 S614 66,642 38 S683 45,714 21 L714 222 L44 222Z" fill="url(#fillIn)"/><path d="M44 210 C75 200,88 146,115 163 S162 130,190 142 S235 91,265 104 S311 119,340 94 S389 47,415 74 S466 60,490 79 S538 33,565 46 S614 66,642 38 S683 45,714 21" fill="none" stroke="#14b8a6" stroke-width="3"/><path d="M44 201 C73 190,87 198,115 181 S158 191,190 171 S238 181,265 162 S314 177,340 151 S386 164,415 141 S462 158,490 131 S535 149,565 121 S614 148,642 115 S680 126,714 103" fill="none" stroke="#f09a43" stroke-width="2.3" stroke-dasharray="5 5"/><circle cx="714" cy="21" r="5" fill="#14b8a6" stroke="#fff" stroke-width="3"/></svg><div class="chart-labels"><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span></div></div><div class="legend"><span><i style="background:#14b8a6"></i>Entradas</span><span><i style="background:#f09a43"></i>Saídas</span></div></article>
-          <article class="panel"><div class="panel-head"><div><h2>Resumo de hoje</h2><p>Atualizado agora</p></div><button class="link-button">Ver agenda</button></div><div class="cash-flow"><article><div class="mini-icon">↙</div><div><strong>Recebimentos</strong><span>2 lançamentos previstos</span></div><b class="green">R$ 4.850,00</b></article><article><div class="mini-icon out">↗</div><div><strong>Pagamentos</strong><span>1 lançamento previsto</span></div><b class="red">R$ 980,00</b></article><article><div class="mini-icon" style="background:#efedff;color:#5d55cf">◎</div><div><strong>Saldo projetado</strong><span>Após as movimentações</span></div><b>R$ 52.490,40</b></article></div></article>
-        </section>
-        <section class="panel wide"><div class="panel-head"><div><h2>Últimos lançamentos</h2><p>Movimentações registradas neste período</p></div><div class="filters"><select id="typeFilter"><option value="all">Todos os tipos</option><option value="in">Entradas</option><option value="out">Saídas</option></select><select id="statusFilter"><option value="all">Todos os status</option><option value="done">Confirmados</option><option value="pending">Pendentes</option></select></div></div><div class="table-wrap"><table class="transactions"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Status</th><th style="text-align:right">Valor</th></tr></thead><tbody id="transactionsBody"></tbody></table></div><div class="empty-note"><span id="countText">Mostrando lançamentos recentes</span><button class="link-button" id="clearFilters">Limpar filtros</button></div></section>
-      </section>
-    </main>
+<main class="app">
+  <header>
+    <a class="marca" href="../../" title="Voltar ao portfólio"><i></i>orbe</a>
+    <span class="sub">Estúdio Cais · dados fictícios</span>
+    <div class="cenarios" role="group" aria-label="Cenários" id="cenarios">
+      <button data-c="base" aria-pressed="true">Como está</button>
+      <button data-c="atraso" aria-pressed="false">Maior cliente atrasa</button>
+      <button data-c="contrata" aria-pressed="false">Contratar alguém</button>
+      <button data-c="corta" aria-pressed="false">Cortar custos</button>
+    </div>
+  </header>
+  <section class="placar">
+    <div><span class="quando" id="quando"></span><strong id="saldo"></strong></div>
+    <div class="leitura" aria-live="polite"><p id="alerta"></p><p id="comparo"></p></div>
+  </section>
+  <div class="area" id="area">
+    <svg id="grafico" role="group" aria-label="Saldo previsto para os próximos 120 dias. Cada ponto é um lançamento que pode ser movido."></svg>
+    <div class="balao" id="balao" hidden></div>
+    <span class="dica">Arraste os pontos: para os lados muda a data, para cima ou para baixo muda o valor.</span>
   </div>
-  <div class="modal-backdrop" id="modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><div><h2 id="modalTitle">Novo lançamento</h2><p style="margin:4px 0 0;color:var(--muted);font-size:12px">Registre uma entrada ou saída no seu fluxo.</p></div><button class="close" id="closeModal" aria-label="Fechar">×</button></header><form id="entryForm"><div class="field"><label>Tipo de lançamento</label><div class="type-toggle"><button type="button" class="selected incoming" data-type="in">Entrada</button><button type="button" data-type="out">Saída</button></div></div><div class="field"><label for="description">Descrição</label><input id="description" required placeholder="Ex.: Recebimento de serviço" maxlength="48" /></div><div class="row"><div class="field"><label for="entryValue">Valor</label><input id="entryValue" required inputmode="decimal" placeholder="0,00" /></div><div class="field"><label for="category">Categoria</label><select id="category"><option>Vendas</option><option>Serviços</option><option>Operacional</option><option>Marketing</option><option>Fornecedores</option><option>Impostos</option></select></div></div><div class="field"><label for="entryDate">Data prevista</label><input id="entryDate" type="date" required /></div><div class="form-actions"><button type="button" class="secondary" id="cancel">Cancelar</button><button class="primary" type="submit">Adicionar lançamento</button></div></form></section></div>
-  <div class="toast" id="toast">Lançamento adicionado ao fluxo de caixa.</div>
-  <script>
-    const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n);
-    let rows=[
-      {date:'30 jun',name:'Horizonte Arquitetura',initial:'HA',cat:'Serviços',status:'done',type:'in',value:4850},
-      {date:'30 jun',name:'Nuvem Digital',initial:'ND',cat:'Vendas',status:'pending',type:'in',value:3200},
-      {date:'29 jun',name:'Aluguel do escritório',initial:'AE',cat:'Operacional',status:'done',type:'out',value:2800},
-      {date:'28 jun',name:'Mídia patrocinada',initial:'MP',cat:'Marketing',status:'done',type:'out',value:1240},
-      {date:'27 jun',name:'Estúdio Norte',initial:'EN',cat:'Serviços',status:'pending',type:'in',value:4450},
-      {date:'26 jun',name:'Infraestrutura cloud',initial:'IC',cat:'Fornecedores',status:'done',type:'out',value:986.30}
-    ];
-    const body=document.querySelector('#transactionsBody'),typeFilter=document.querySelector('#typeFilter'),statusFilter=document.querySelector('#statusFilter');
-    function render(){let filtered=rows.filter(r=>(typeFilter.value==='all'||r.type===typeFilter.value)&&(statusFilter.value==='all'||r.status===statusFilter.value));body.innerHTML=filtered.map(r=>`<tr><td class="when">${r.date}</td><td><div class="contact"><span class="initial">${r.initial}</span>${r.name}</div></td><td><span class="tag">${r.cat}</span></td><td><span class="status ${r.status}">${r.status==='done'?'● Confirmado':'● Pendente'}</span></td><td class="value ${r.type==='in'?'in':'out'}" style="text-align:right">${r.type==='in'?'+':'−'} ${money(r.value)}</td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;padding:32px;color:#7c8797">Nenhum lançamento encontrado para estes filtros.</td></tr>';document.querySelector('#countText').textContent=`${filtered.length} lançamento${filtered.length===1?'':'s'} exibido${filtered.length===1?'':'s'}`}
-    typeFilter.onchange=statusFilter.onchange=render;document.querySelector('#clearFilters').onclick=()=>{typeFilter.value=statusFilter.value='all';render()};render();
-    const modal=document.querySelector('#modal'),form=document.querySelector('#entryForm'),toast=document.querySelector('#toast');let selectedType='in';
-    const open=()=>{modal.classList.add('show');document.querySelector('#description').focus()},close=()=>modal.classList.remove('show');document.querySelector('#openModal').onclick=open;document.querySelector('#closeModal').onclick=document.querySelector('#cancel').onclick=close;modal.onclick=e=>{if(e.target===modal)close()};
-    document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{selectedType=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.className='');b.className=`selected ${selectedType==='in'?'incoming':'outgoing'}`});
-    form.onsubmit=e=>{e.preventDefault();const description=document.querySelector('#description').value.trim(),raw=document.querySelector('#entryValue').value.replace(/\./g,'').replace(',','.');const value=Number(raw);if(!value||value<=0)return;const d=new Date(document.querySelector('#entryDate').value+'T12:00:00');const date=isNaN(d)?'Hoje':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','');rows.unshift({date,name:description,initial:description.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase(),cat:document.querySelector('#category').value,status:'pending',type:selectedType,value});if(selectedType==='in'){const old=Number(document.querySelector('#income').textContent.replace(/[^\d,]/g,'').replace('.','').replace(',','.'));document.querySelector('#income').textContent=money(old+value)}else{const old=Number(document.querySelector('#expenses').textContent.replace(/[^\d,]/g,'').replace('.','').replace(',','.'));document.querySelector('#expenses').textContent=money(old+value)}render();close();form.reset();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3200)};
-    document.querySelector('#entryDate').value=new Date().toISOString().slice(0,10);
-    const financeMain=document.querySelector('.content'),financeAlt=document.createElement('section');financeAlt.className='content';financeAlt.hidden=true;financeMain.after(financeAlt);const financeNav=[...document.querySelectorAll('.sidebar .nav button')];const financeViews=['Visão geral','Lançamentos','Relatórios','Contas a receber','Fornecedores'];function financeView(index){financeNav.forEach((b,i)=>b.classList.toggle('active',i===index));document.querySelector('.crumb span').textContent=' / '+financeViews[index];financeMain.hidden=index!==0;financeAlt.hidden=index===0;if(index===0)return;const blocks=[`<div class="page-heading"><div><div class="eyebrow">Operação financeira</div><h1>Lançamentos</h1><p class="sub">Revise, filtre e registre as movimentações da operação.</p></div><button class="primary" id="quickEntry">＋ Novo lançamento</button></div><section class="panel wide"><div class="panel-head"><div><h2>Conciliação do período</h2><p>12 movimentações aguardam revisão.</p></div><button class="link-button" id="markReviewed">Marcar lote como revisado</button></div><div class="cash-flow"><article><div class="mini-icon">↙</div><div><strong>Recebimento · NF 1942</strong><span>Cliente Horizonte · vence hoje</span></div><b class="green">R$ 4.850,00</b></article><article><div class="mini-icon out">↗</div><div><strong>Fornecimento · materiais</strong><span>Pagamento programado para amanhã</span></div><b class="red">R$ 980,00</b></article></div></section>`,`<div class="page-heading"><div><div class="eyebrow">Análise</div><h1>Relatórios</h1><p class="sub">Leituras para orientar caixa, margem e próximos compromissos.</p></div><button class="primary" id="exportReport">Exportar resumo</button></div><section class="summary"><article class="metric"><div class="metric-label">Margem operacional</div><div class="amount">31,6%</div><span class="delta up">↑ 2,4 p.p. no período</span></article><article class="metric"><div class="metric-label">Prazo médio de recebimento</div><div class="amount">18 dias</div><span class="delta up">↓ 3 dias vs. mês anterior</span></article><article class="metric"><div class="metric-label">Compromissos próximos</div><div class="amount">R$ 8.420</div><span class="delta down">7 dias</span></article><article class="metric"><div class="metric-label">Reserva projetada</div><div class="amount">R$ 61.100</div><span class="delta up">Fim do mês</span></article></section><section class="panel wide"><div class="panel-head"><div><h2>Decisões recomendadas</h2><p>Três pontos para acompanhar esta semana.</p></div></div><div class="cash-flow"><article><div class="mini-icon">◎</div><div><strong>Antecipar cobrança de duas faturas</strong><span>Reduz exposição de caixa na próxima semana.</span></div><button class="link-button" data-finance-action="Cobranças priorizadas">Priorizar</button></article><article><div class="mini-icon out">↗</div><div><strong>Revisar custo de fornecedores</strong><span>Categoria cresceu 8% no comparativo mensal.</span></div><button class="link-button" data-finance-action="Revisão adicionada">Abrir análise</button></article></div></section>`,`<div class="page-heading"><div><div class="eyebrow">Cobrança</div><h1>Contas a receber</h1><p class="sub">Acompanhe vencimentos e priorize o que precisa de ação.</p></div><button class="primary" id="newCharge">＋ Nova cobrança</button></div><section class="panel wide"><div class="cash-flow"><article><div class="mini-icon">↙</div><div><strong>Casa Nativa · R$ 6.200,00</strong><span>Vence em 2 dias · boleto enviado</span></div><button class="link-button" data-finance-action="Lembrete enviado">Enviar lembrete</button></article><article><div class="mini-icon">↙</div><div><strong>Mercado São Bento · R$ 4.100,00</strong><span>Vence hoje · aguardando confirmação</span></div><button class="link-button" data-finance-action="Cobrança registrada">Registrar contato</button></article><article><div class="mini-icon">↙</div><div><strong>Ateliê Mosaico · R$ 2.200,00</strong><span>Vence em 5 dias</span></div><button class="link-button" data-finance-action="Fatura aberta">Abrir fatura</button></article></div></section>`,`<div class="page-heading"><div><div class="eyebrow">Base de pagamentos</div><h1>Fornecedores</h1><p class="sub">Condições, próximos pagamentos e relacionamento operacional.</p></div><button class="primary" id="newSupplier">＋ Adicionar fornecedor</button></div><section class="panel wide"><div class="cash-flow"><article><div class="mini-icon out">↗</div><div><strong>Estúdio Norte</strong><span>Prazo médio 30 dias · próximo pagamento R$ 2.400</span></div><button class="link-button" data-finance-action="Fornecedor aberto">Ver histórico</button></article><article><div class="mini-icon out">↗</div><div><strong>Gráfica Canto</strong><span>Prazo médio 15 dias · pagamento em 6 dias</span></div><button class="link-button" data-finance-action="Condição atualizada">Negociar condição</button></article></div></section>`];financeAlt.innerHTML=blocks[index-1];financeAlt.querySelectorAll('[data-finance-action]').forEach(b=>b.onclick=()=>{toast.textContent=b.dataset.financeAction;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)});financeAlt.querySelector('#quickEntry')?.addEventListener('click',open);financeAlt.querySelector('#newCharge')?.addEventListener('click',()=>{toast.textContent='Nova cobrança iniciada.';toast.classList.add('show')});financeAlt.querySelector('#newSupplier')?.addEventListener('click',()=>{toast.textContent='Cadastro de fornecedor iniciado.';toast.classList.add('show')});financeAlt.querySelector('#exportReport')?.addEventListener('click',()=>{toast.textContent='Resumo preparado para exportação.';toast.classList.add('show')});financeAlt.querySelector('#markReviewed')?.addEventListener('click',()=>{toast.textContent='Lote marcado como revisado.';toast.classList.add('show')})}financeNav.forEach((b,i)=>b.addEventListener('click',()=>financeView(i)));
-  </script>
+  <section class="livro" aria-label="Lançamentos">
+    <div class="livro-topo"><h2>O que entra e sai</h2><button class="bt" id="volta">Voltar ao original</button><button class="bt cheio" id="novo">Novo lançamento</button></div>
+    <ul class="fita" id="fita"></ul>
+  </section>
+</main>
+
+<dialog id="dNovo" aria-labelledby="tNovo">
+  <form method="dialog" id="fNovo">
+    <h3 id="tNovo">Novo lançamento</h3>
+    <label>Nome<input name="nome" required maxlength="30" autocomplete="off"></label>
+    <label>Tipo<select name="tipo"><option value="-1">Saída</option><option value="1">Entrada</option></select></label>
+    <label>Valor em reais<input name="valor" type="number" min="1" max="999999" required inputmode="numeric"></label>
+    <label>Data<input name="data" type="date" required></label>
+    <label>Repete<select name="rec"><option value="">Uma vez</option><option value="1">Todo mês</option></select></label>
+    <div class="fim"><button type="button" class="bt" id="cancela">Cancelar</button><button class="bt cheio">Colocar no gráfico</button></div>
+  </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const INICIO = Date.UTC(2026,10,27), DIA = 864e5, N = 121, SALDO = 62264;
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dt = d => new Date(INICIO + d*DIA);
+const data = (d,op={day:'numeric',month:'short'}) => { const t = new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',...op}).format(dt(d)).replace(/\./g,''); return op.month === 'long' ? t : t.replace(' de ',' '); };
+const num = v => Math.round(v).toLocaleString('pt-BR');
+const brl = v => (v < 0 ? '−' : '') + 'R$ ' + num(Math.abs(v));
+const sinal = v => (v < 0 ? '−' : '+') + ' R$ ' + num(Math.abs(v));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const ORIGINAL = [
+  {id:1,nome:'Mercado São Bento',d:4,v:4100},
+  {id:2,nome:'Folha de pagamento',d:8,v:-18400,rec:true},
+  {id:3,nome:'Casa Nativa, mensal',d:15,v:14800,rec:true},
+  {id:4,nome:'Aluguel e condomínio',d:13,v:-5200,rec:true},
+  {id:5,nome:'13º salário',d:22,v:-16500},
+  {id:6,nome:'Impostos',d:23,v:-4300,rec:true},
+  {id:7,nome:'Ateliê Mosaico',d:27,v:6200,rec:true},
+  {id:8,nome:'Notebooks da equipe',d:42,v:-13800},
+  {id:9,nome:'Instituto Norte, entrega',d:57,v:17500},
+  {id:10,nome:'Licenças anuais',d:66,v:-7600},
+  {id:11,nome:'Pousada Serra Clara',d:90,v:12400}
+];
+const clona = l => l.map(x => ({on:true, ...x}));
+const CENARIOS = {
+  base: l => l,
+  atraso: l => l.map(x => x.id === 3 ? {...x, d:x.d+24} : x),
+  contrata: l => [...l, {id:90,nome:'Nova contratação',d:38,v:-6800,rec:true,on:true}],
+  corta: l => l.map(x => x.v < 0 && x.rec && x.id !== 2 ? {...x, v:Math.round(x.v*.75)} : x).concat({id:91,nome:'Assinaturas canceladas',d:11,v:1900,rec:true,on:true})
+};
+let itens = clona(ORIGINAL), cenario = 'base', minimo = 15000, cursor = null, sel = null, escala = null, W = 0, H = 0, proximoId = 100;
+const plano = serie(clona(ORIGINAL));
+
+/** Datas em que um lançamento acontece dentro do período. */
+function datas(x){
+  if(!x.rec) return x.d < N ? [x.d] : [];
+  const l = [], base = dt(x.d);
+  for(let k = 0; k < 6; k++){
+    const quando = Math.round((Date.UTC(base.getUTCFullYear(), base.getUTCMonth()+k, Math.min(28,base.getUTCDate())) - INICIO)/DIA);
+    const d = k ? quando : x.d;
+    if(d < N) l.push(d);
+  }
+  return l;
+}
+
+/** Saldo dia a dia a partir de uma lista de lançamentos. */
+function serie(lista){
+  const mov = Array(N).fill(0);
+  lista.filter(x => x.on).forEach(x => datas(x).forEach(d => mov[d] += x.v));
+  let s = SALDO;
+  return mov.map(m => s += m);
+}
+
+const X = d => 36 + d/(N-1) * (W-72);
+const Y = v => 18 + (escala[1]-v)/(escala[1]-escala[0]) * (H-52);
+const dX = px => Math.round((px-36)/(W-72)*(N-1));
+
+function mede(s){
+  const todos = [...s, ...plano, minimo, 0];
+  const a = Math.min(...todos), b = Math.max(...todos), f = (b-a)*.12;
+  escala = [a - (a < 0 ? f : 0), b + f];
+}
+
+const caminho = s => s.map((v,i) => i ? `H${X(i).toFixed(1)}V${Y(v).toFixed(1)}` : `M${X(0)} ${Y(v).toFixed(1)}`).join('');
+
+function desenha(congela){
+  const s = serie(itens);
+  const r = $('area').getBoundingClientRect(); W = r.width; H = r.height;
+  if(!congela || !escala) mede(s);
+  const svg = $('grafico'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const corte = Math.max(0, Math.min(1, Y(minimo)/H));
+  let meses = '';
+  for(let d = 0; d < N; d++) if(dt(d).getUTCDate() === 1) meses += `<line x1="${X(d)}" x2="${X(d)}" y1="0" y2="${H-26}" stroke="#171a25"/><text x="${X(d)+6}" y="${H-10}">${data(d,{month:'short'})}${dt(d).getUTCMonth()===0?' 2027':''}</text>`;
+  const ocupados = {};
+  let pontos = '';
+  itens.forEach(x => datas(x).forEach((d,k) => {
+    if(!x.on) return;
+    const n = ocupados[d] = (ocupados[d] || 0) + 1;
+    const raio = (5 + Math.min(1,Math.abs(x.v)/18000)*6) * (W < 640 ? .7 : 1);
+    pontos += `<g class="ponto${sel===x.id?' sel':''}" data-id="${x.id}" data-k="${k}" transform="translate(${X(d).toFixed(1)} ${(Y(s[d]) - (n-1)*18).toFixed(1)})"${k===0?` tabindex="0" role="slider" aria-label="${esc(x.nome)}" aria-valuenow="${x.v}" aria-valuetext="${sinal(x.v)} em ${data(d)}"`:''}><circle class="alvo" r="17"/><circle class="corpo" r="${raio.toFixed(1)}" fill="${x.v<0?'var(--queda)':'var(--luz)'}"/></g>`;
+  }));
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="corte" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop offset="${corte}" stop-color="#62f5b4"/><stop offset="${corte}" stop-color="#ff7262"/></linearGradient>
+      <linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62f5b4" stop-opacity=".22"/><stop offset="1" stop-color="#62f5b4" stop-opacity="0"/></linearGradient>
+    </defs>
+    ${meses}
+    <path d="${caminho(s)}V${H-26}H${X(0)}Z" fill="url(#brilho)"/>
+    <path class="plano" d="${caminho(plano)}"/>
+    <path class="linha" d="${caminho(s)}" stroke="url(#corte)"/>
+    <g class="minimo" id="gMin" tabindex="0" role="slider" aria-label="Caixa mínimo" aria-valuenow="${minimo}" aria-valuetext="${brl(minimo)}">
+      <line class="pega" x1="0" x2="${W}" y1="${Y(minimo)}" y2="${Y(minimo)}"/><line class="traco" x1="0" x2="${W}" y1="${Y(minimo)}" y2="${Y(minimo)}"/>
+      <rect x="${W<640?10:36}" y="${Y(minimo)-11}" width="134" height="22" rx="11"/><text x="${(W<640?10:36)+12}" y="${Y(minimo)+4}">mínimo ${brl(minimo)}</text>
+    </g>
+    ${cursor===null?'':`<line x1="${X(cursor)}" x2="${X(cursor)}" y1="0" y2="${H-26}" stroke="#f1f3f866"/><circle cx="${X(cursor)}" cy="${Y(s[cursor])}" r="4" fill="#fff"/>`}
+    ${pontos}`;
+  placar(s);
+}
+
+function placar(s){
+  const d = cursor ?? N-1, v = s[d];
+  $('quando').textContent = (cursor === null ? 'Você chega em ' : 'Saldo em ') + data(d,{day:'numeric',month:'long'});
+  $('saldo').innerHTML = `<small>${v<0?'−R$':'R$'}</small>${num(Math.abs(v))}`;
+  $('saldo').className = v < minimo ? 'ruim' : '';
+  const pior = Math.min(...s), qp = s.indexOf(pior), primeiro = s.findIndex(x => x < minimo);
+  $('alerta').innerHTML = primeiro < 0
+    ? `<b class="sobe">O caixa não fura o mínimo.</b> O ponto mais baixo é ${brl(pior)}, em ${data(qp)}.`
+    : `<b class="desce">Em ${data(primeiro)} o caixa fica abaixo do mínimo.</b> Chega a ${brl(pior)} em ${data(qp)}.`;
+  const dif = s[N-1] - plano[N-1];
+  $('comparo').innerHTML = dif ? `${data(N-1,{day:'numeric',month:'long'})}: <span class="${dif>0?'sobe':'desce'}">${sinal(dif)}</span> em relação ao plano original, a linha pontilhada.` : 'Igual ao plano original. Arraste um ponto e compare.';
+}
+
+function fita(){
+  const rolagem = $('fita').scrollLeft;
+  $('fita').innerHTML = [...itens].sort((a,b) => a.d-b.d).map(x => `<li data-id="${x.id}" class="${x.on?'':'fora'}${sel===x.id?' sel':''}">
+    <div class="data"><span>${data(x.d)}${x.rec?' · todo mês':''}</span><button class="chave" role="switch" aria-checked="${x.on}" aria-label="Considerar ${esc(x.nome)}" data-liga="${x.id}"></button></div>
+    <span class="nome">${esc(x.nome)}</span>
+    <label class="valor" style="color:var(--${x.v<0?'queda':'luz'})">${x.v<0?'−':'+'}<span class="so-leitor">Valor de ${esc(x.nome)}</span><input inputmode="numeric" value="${num(Math.abs(x.v))}" data-valor="${x.id}"></label></li>`).join('');
+  $('fita').scrollLeft = rolagem;
+}
+
+const tudo = () => { desenha(); fita(); };
+const por = id => itens.find(x => x.id === +id);
+
+function balao(x, d){
+  const b = $('balao'), s = serie(itens);
+  b.hidden = false; b.innerHTML = `<b>${sinal(x.v)}</b>${esc(x.nome)} · ${data(d)}`;
+  const meia = b.offsetWidth/2 + 8;
+  b.style.left = Math.max(meia, Math.min(W-meia, X(d)))+'px';
+  b.style.top = Math.max(b.offsetHeight+18, Y(s[d]))+'px';
+}
+
+const svg = $('grafico');
+let arrasto = null;
+const local = e => { const r = svg.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+svg.addEventListener('pointerdown', e => {
+  const [px,py] = local(e), p = e.target.closest('.ponto'), m = e.target.closest('.minimo');
+  if(p){ const x = por(p.dataset.id), d = datas(x)[+p.dataset.k]; sel = x.id; cursor = null; arrasto = {x, px, py, d0:x.d, v0:x.v, dk:d, mexeu:false}; desenha(true); balao(x,d); }
+  else if(m){ arrasto = {min:true}; }
+  else { cursor = Math.max(0,Math.min(N-1,dX(px))); sel = null; $('balao').hidden = true; desenha(); return; }
+  svg.setPointerCapture(e.pointerId); e.preventDefault();
+});
+svg.addEventListener('pointermove', e => {
+  const [px,py] = local(e);
+  if(!arrasto){
+    if(e.pointerType === 'mouse' && !e.target.closest('.ponto')){ cursor = Math.max(0,Math.min(N-1,dX(px))); desenha(); $('balao').hidden = true; }
+    return;
+  }
+  if(arrasto.min){ minimo = Math.max(0, Math.round((escala[1] - (py-18)/(H-52)*(escala[1]-escala[0]))/500)*500); desenha(true); return; }
+  const a = arrasto, dias = Math.round((px-a.px)/(W-72)*(N-1)), valor = (a.py-py)*120;
+  if(Math.abs(px-a.px) > 3 || Math.abs(py-a.py) > 3) a.mexeu = true;
+  if(!a.mexeu) return;
+  a.x.d = Math.max(0, Math.min(a.x.rec?40:N-1, a.d0+dias));
+  /* arrastar para cima aumenta a entrada ou diminui a saída, sem trocar o sinal */
+  const novo = Math.round((a.v0+valor)/100)*100;
+  a.x.v = a.v0 > 0 ? Math.max(100,novo) : Math.min(-100,novo);
+  if(Math.abs(py-a.py) < 8) a.x.v = a.v0;
+  desenha(true);
+  balao(a.x, Math.max(0,Math.min(N-1,a.dk + a.x.d - a.d0)));
+});
+function solta(){
+  if(!arrasto) return;
+  const a = arrasto; arrasto = null;
+  tudo();
+  if(!a.min){
+    const li = $('fita').querySelector(`li[data-id="${a.x.id}"]`);
+    if(innerWidth > 640) $('fita').scrollTo({left:li.offsetLeft - $('fita').clientWidth/2 + li.offsetWidth/2, behavior:calmo?'auto':'smooth'});
+    if(a.mexeu) $('balao').hidden = true;
+  }
+}
+svg.addEventListener('pointerup', solta); svg.addEventListener('pointercancel', solta);
+svg.addEventListener('pointerleave', e => { if(!arrasto && e.pointerType === 'mouse'){ cursor = null; $('balao').hidden = true; desenha(); } });
+svg.addEventListener('keydown', e => {
+  const seta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key]; if(!seta) return;
+  const m = e.target.closest('.minimo'), p = e.target.closest('.ponto'); if(!m && !p) return;
+  e.preventDefault();
+  if(m){ minimo = Math.max(0, minimo + (seta[1]||seta[0])*1000); desenha(); $('gMin').focus(); return; }
+  const x = por(p.dataset.id);
+  x.d = Math.max(0,Math.min(x.rec?40:N-1,x.d+seta[0]));
+  if(seta[1]) x.v = x.v > 0 ? Math.max(100,x.v+seta[1]*500) : Math.min(-100,x.v+seta[1]*500);
+  sel = x.id; tudo();
+  svg.querySelector(`.ponto[data-id="${x.id}"][data-k="0"]`)?.focus(); balao(x,x.d);
+});
+svg.addEventListener('focusout', () => { if(!arrasto) $('balao').hidden = true; });
+
+$('fita').addEventListener('click', e => {
+  const b = e.target.closest('[data-liga]');
+  if(b){ const x = por(b.dataset.liga); x.on = !x.on; tudo(); $('fita').querySelector(`[data-liga="${x.id}"]`).focus({preventScroll:true}); return; }
+  if(e.target.matches('input')) return;
+  const li = e.target.closest('li'); if(li){ sel = +li.dataset.id; tudo(); const x = por(sel); if(x.on && datas(x).length) balao(x,x.d); }
+});
+$('fita').addEventListener('input', e => {
+  const x = por(e.target.dataset.valor), v = Math.min(999999,+e.target.value.replace(/\D/g,'') || 0);
+  x.v = x.v < 0 || Object.is(x.v,-0) ? -v : v; sel = x.id; desenha();
+});
+$('fita').addEventListener('focusout', e => { const x = e.target.dataset.valor && por(e.target.dataset.valor); if(x) e.target.value = num(Math.abs(x.v)); });
+
+function aplica(c){
+  cenario = c; itens = CENARIOS[c](clona(ORIGINAL)); sel = null; cursor = null; $('balao').hidden = true; escala = null;
+  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+  tudo();
+}
+$('cenarios').onclick = e => { const b = e.target.closest('[data-c]'); if(b) aplica(b.dataset.c); };
+$('volta').onclick = () => { minimo = 15000; aplica('base'); };
+$('novo').onclick = () => { const f = $('fNovo'); f.reset(); f.data.min = dt(0).toISOString().slice(0,10); f.data.max = dt(N-1).toISOString().slice(0,10); f.data.value = dt(30).toISOString().slice(0,10); $('dNovo').showModal(); };
+$('cancela').onclick = () => $('dNovo').close();
+$('fNovo').onsubmit = e => {
+  const f = e.target, d = Math.round((Date.parse(f.data.value)-INICIO)/DIA);
+  const x = {id:proximoId++, nome:f.nome.value.trim() || 'Sem nome', d:Math.max(0,Math.min(N-1,d)), v:+f.valor.value * +f.tipo.value, rec:!!f.rec.value, on:true};
+  itens.push(x); sel = x.id; tudo();
+};
+new ResizeObserver(() => { escala = null; desenha(); }).observe($('area'));
+fita();
+</script>
 </body>
 </html>

@@ -1,42 +1,434 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Acordo — operação comercial</title>
-  <style>
-    :root{--ink:#211c1a;--muted:#756d67;--paper:#f2eee8;--card:#fffdf9;--line:#ded7cf;--red:#b7472a;--wine:#541d1f;--blush:#f7dfd5;--gold:#d69b48;--green:#2d6b53}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.app{min-height:100vh;display:grid;grid-template-columns:285px 1fr}.rail{background:var(--wine);color:#fff;padding:31px 23px;display:flex;flex-direction:column}.mark{font:700 34px/1 Georgia,serif;letter-spacing:-2px}.mark small{font:11px Inter,sans-serif;letter-spacing:2px;text-transform:uppercase;display:block;margin-top:12px;color:#f3c7bb}.nav{margin:48px 0;display:grid;gap:8px}.nav button{border:0;background:transparent;color:#ddbbb4;text-align:left;border-radius:8px;padding:13px 12px;display:flex;align-items:center;gap:12px;font-weight:650}.nav button span{width:24px;height:24px;border:1px solid #9f6661;border-radius:50%;display:grid;place-items:center;font:12px Georgia,serif}.nav button:hover,.nav button.active{background:#713037;color:#fff}.nav button.active span{background:var(--gold);border-color:var(--gold);color:#351113}.rail-note{margin-top:auto;border-top:1px solid #7b4144;padding-top:20px;color:#e0bab2;font-size:12px}.content{padding:36px clamp(20px,5vw,76px);max-width:1540px;width:100%}.topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--red)}.profile{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--wine);font-weight:800}.view{display:none}.view.active{display:block}.hero{margin:36px 0 26px;display:flex;justify-content:space-between;align-items:end;gap:20px}.hero h1{font:600 clamp(32px,5vw,56px)/.98 Georgia,serif;letter-spacing:-2.8px;margin:5px 0 11px}.hero p{margin:0;color:var(--muted);max-width:620px;font-size:15px}.action{border:0;border-radius:7px;background:var(--red);color:white;padding:13px 16px;font-weight:800;box-shadow:0 5px 0 #81301e}.action:active{transform:translateY(3px);box-shadow:0 2px 0 #81301e}.outline{background:transparent;border:1px solid var(--line);border-radius:7px;color:var(--ink);padding:11px 13px;font-weight:750}.outline:hover{background:#fff}.summary{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:12px;margin-bottom:27px}.metric{padding:17px;border:1px solid var(--line);background:var(--card);border-radius:11px}.metric b{display:block;font:600 26px Georgia,serif;letter-spacing:-1px}.metric span{color:var(--muted);font-size:12px}.metric.highlight{background:var(--wine);border-color:var(--wine);color:#fff}.metric.highlight span{color:#e7c5be}.deal-layout{display:grid;grid-template-columns:minmax(0,1.5fr) 330px;gap:20px}.paper{background:var(--card);border:1px solid var(--line);border-radius:12px}.paper-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.paper-head h2{margin:0;font:600 22px Georgia,serif;letter-spacing:-.6px}.tabs{display:flex;gap:18px;overflow:auto}.tabs button{background:transparent;border:0;border-bottom:2px solid transparent;padding:0 0 10px;color:var(--muted);white-space:nowrap}.tabs button.active{border-color:var(--red);color:var(--ink);font-weight:800}.tab{display:none;padding:20px}.tab.active{display:block}.proposal-list{display:grid;gap:10px}.proposal{width:100%;border:1px solid var(--line);border-left:4px solid #c9c0b9;background:#fff;text-align:left;padding:16px;border-radius:7px;display:grid;grid-template-columns:1fr auto;gap:10px;transition:.16s}.proposal:hover,.proposal.selected{border-color:#bc6a55;background:#fff8f3;transform:translateX(3px)}.proposal h3{margin:0 0 3px;font-size:15px}.proposal p{margin:0;color:var(--muted);font-size:12px}.proposal b{align-self:center;font:600 17px Georgia,serif}.tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;border-radius:99px;padding:4px 7px;display:inline-block}.neg{color:#8b4612;background:#fae7d3}.ok{color:#19563d;background:#dff1e8}.draft{color:#5a4f48;background:#ebe5df}.sidecard{padding:21px}.sidecard h3{margin:0;font:600 22px Georgia,serif}.sidecard>p{color:var(--muted);margin:5px 0 19px}.pulse{height:7px;background:#e9e2db;border-radius:20px;overflow:hidden;margin:10px 0 6px}.pulse i{display:block;height:100%;background:var(--gold);width:68%}.stage-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.next{margin-top:22px;padding:15px;background:var(--blush);border-radius:8px}.next strong{display:block;margin-bottom:3px}.next p{margin:0;color:#754c42;font-size:12px}.detail-title{display:flex;align-items:start;justify-content:space-between;gap:15px}.detail-title h2{margin:0;font:600 31px/1.03 Georgia,serif;letter-spacing:-1.2px}.detail-title p{margin:6px 0 0;color:var(--muted)}.subtabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-top:25px}.subtabs button{border:0;background:transparent;padding:0 0 10px;color:var(--muted)}.subtabs button.active{border-bottom:2px solid var(--red);color:var(--ink);font-weight:800}.section{display:none;padding-top:18px}.section.active{display:block}.scope-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee8e2}.scope-item:last-child{border:0}.check{width:23px;height:23px;border-radius:50%;background:#e4f0e8;color:var(--green);display:grid;place-items:center;font-weight:800;flex:none}.scope-item p{margin:2px 0 0;color:var(--muted);font-size:12px}.history{border-left:1px solid var(--line);margin:5px 0 0 7px;padding-left:19px}.event{position:relative;padding:0 0 19px}.event:before{content:"";position:absolute;left:-25px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--card)}.event b{font-size:12px}.event p{margin:3px 0 0;color:var(--muted);font-size:12px}.terms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.term{background:#f7f3ee;border-radius:7px;padding:14px}.term span{display:block;color:var(--muted);font-size:11px}.term b{font-size:15px;display:block;margin-top:3px}.table{width:100%;border-collapse:collapse}.table th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:0 10px 10px}.table td{padding:13px 10px;border-top:1px solid var(--line)}.table tr{cursor:pointer}.table tr:hover{background:#fff9f5}.client-name{font-weight:800}.template-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.template{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.template em{display:block;color:var(--red);font:600 19px Georgia,serif;font-style:normal}.template p{color:var(--muted);font-size:12px;min-height:38px}.report{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.bars{padding:20px}.bar{display:grid;grid-template-columns:90px 1fr 35px;gap:9px;align-items:center;margin:15px 0;font-size:12px}.bar i{height:10px;border-radius:10px;background:var(--blush);display:block;overflow:hidden}.bar i:after{content:"";display:block;height:100%;background:var(--red);width:var(--w)}.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:#fff;padding:13px 15px;border-radius:8px;box-shadow:0 12px 30px #211c1a33;transform:translateY(90px);opacity:0;transition:.25s;z-index:5}.toast.show{transform:none;opacity:1}@media(max-width:960px){.app{grid-template-columns:1fr}.rail{padding:17px}.mark{font-size:26px}.nav{display:flex;overflow:auto;margin:18px 0 0}.nav button{white-space:nowrap}.rail-note{display:none}.content{padding:25px 18px}.deal-layout,.report{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}.summary .highlight{grid-column:span 2}.template-grid{grid-template-columns:1fr}}@media(max-width:560px){.hero{display:block}.hero .action{margin-top:17px}.summary{grid-template-columns:1fr}.summary .highlight{grid-column:auto}.tabs{margin-top:12px}.proposal{grid-template-columns:1fr}.terms{grid-template-columns:1fr}}
-  </style>
-  <style>
-    #proposals .hero{position:relative;isolation:isolate;min-height:290px;padding:36px 38px;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,rgba(35,19,18,.94) 0%,rgba(59,29,25,.82) 48%,rgba(59,29,25,.2) 100%),url('../../assets/operacao-escritorio-publico-v1.jpg') center 46%/cover;color:#fff;align-items:center}
-    #proposals .hero .eyebrow{color:#ffd2ad}
-    #proposals .hero p{color:#f4e8df}
-    @media(max-width:560px){#proposals .hero{min-height:320px;padding:25px 22px;background-position:58% center}#proposals .hero h1 br{display:none}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acordo · A proposta se escreve aqui</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mesa:#c9c6bd;--papel:#fffdf8;--tinta:#1d1a16;--cinza:#655f55;--linha:#e4ded1;--vinho:#7c1f3c;--marca:#ffe58a;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mesa);color:var(--tinta);font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--vinho);outline-offset:3px}
+[hidden]{display:none!important}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.topo{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px 28px;background:var(--tinta);color:var(--papel)}
+.marca{font:italic 400 30px/1 var(--serif);letter-spacing:-.02em;justify-self:start}
+.doc-id{text-align:center;line-height:1.3;font-size:13px;color:#c9c3b6}
+.doc-id b{display:block;color:var(--papel);font-size:14px}
+.acoes{display:flex;gap:8px;justify-self:end;align-items:center}
+.bt{padding:9px 18px;border-radius:99px;font-weight:600;font-size:14px;border:1px solid transparent;white-space:nowrap}
+.bt.claro{background:var(--papel);color:var(--tinta)}
+.bt.fio{border-color:#ffffff55}.bt.fio:hover{border-color:#fff}
+.bt.vinho{background:var(--vinho);color:#fff}
+.bt.contorno{border-color:var(--tinta)}.bt.contorno:hover{background:var(--tinta);color:var(--papel)}
+.bt:disabled{opacity:.45;cursor:default}
+
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,800px) minmax(0,1fr);column-gap:28px;padding:22px 24px 150px;align-items:start}
+.versoes{grid-column:2;display:flex;gap:3px;padding-left:20px;overflow-x:auto;scrollbar-width:none}
+.versoes button{padding:8px 16px 7px;border-radius:9px 9px 0 0;background:#e4e1d8;font-size:13px;color:var(--cinza);white-space:nowrap;line-height:1.2}
+.versoes button b{display:block;color:var(--tinta);font-size:14px}
+.versoes button[aria-selected=true]{background:var(--papel)}
+.versoes .nova{background:transparent;color:var(--tinta);font-weight:700;align-self:center;border-radius:99px}
+.versoes .nova:hover{background:#ffffff80}
+.folha{grid-column:2;background:var(--papel);box-shadow:0 1px 2px #0002,0 30px 70px -20px #3a30205e;position:relative;font-family:var(--serif)}
+.aviso{grid-column:2;background:var(--marca);padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+
+[contenteditable]{border-radius:3px;transition:box-shadow .15s,background .15s;outline:0;caret-color:var(--vinho)}
+[contenteditable=plaintext-only]:hover,[contenteditable=true]:hover{box-shadow:0 0 0 5px #f4efe2;background:#f4efe2}
+[contenteditable]:focus{box-shadow:0 0 0 5px #fff4c2;background:#fff4c2}
+.capa{position:relative;height:290px;background:#8a7a66 center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 56px 34px}
+.capa::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17120cd9,#17120c1a 65%)}
+.capa>*{position:relative}
+.capa .de{position:absolute;top:26px;left:56px;font:600 14px "Hanken Grotesk",sans-serif}
+.capa h1{font-weight:300;font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.025em}
+.capa .para{font-size:20px;font-style:italic;margin-top:12px}
+.capa [contenteditable]:hover,.capa [contenteditable]:focus{background:#00000055;box-shadow:0 0 0 5px #00000055}
+.troca{position:absolute!important;top:20px;right:20px;background:#fffdf8e6;color:var(--tinta);font:600 13px "Hanken Grotesk",sans-serif;padding:7px 14px;border-radius:99px}
+.corpo{padding:48px 56px 56px}
+.abre{font-size:21px;line-height:1.55;font-weight:300}
+h2{font-weight:400;font-style:italic;font-size:28px;margin:46px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;padding:18px 0;border-top:1px solid var(--linha);align-items:start;position:relative}
+.ordem{display:flex;flex-direction:column;align-items:center;font:600 13px "Hanken Grotesk",sans-serif;color:var(--cinza);padding-top:3px}
+.ordem button{width:26px;height:20px;line-height:1;border-radius:5px;opacity:0}
+.ordem button:hover{background:var(--linha)}
+.item:hover .ordem button,.ordem button:focus-visible{opacity:1}
+.item h3{font-size:21px;font-weight:500;line-height:1.3}
+.item p{color:var(--cinza);font-size:16px;margin-top:3px}
+.preco{text-align:right;font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.preco span[contenteditable]{display:inline-block;min-width:3ch}
+.opcoes{display:flex;gap:14px;justify-content:flex-end;font:600 12px "Hanken Grotesk",sans-serif;color:var(--cinza);margin-top:6px}
+.opcoes button:hover{color:var(--vinho);text-decoration:underline}
+.item.fora h3,.item.fora p,.item.fora .preco>span{opacity:.4;text-decoration:line-through}
+.mais{width:100%;text-align:left;padding:14px 44px;border-top:1px dashed #bdb5a3;font:600 14px "Hanken Grotesk",sans-serif;color:var(--vinho)}
+.mais:hover{background:#faf5e8}
+.prazo-n{font-style:normal;font-size:28px}
+input[type=range]{width:100%;accent-color:var(--vinho);height:28px}
+.fases{display:flex;gap:3px;margin-top:6px}
+.fases div{border-top:6px solid var(--vinho);padding-top:8px;font:13px/1.35 "Hanken Grotesk",sans-serif;color:var(--cinza);min-width:0;transition:flex-grow .3s}
+.fases div:nth-child(2){border-color:#b4566f}.fases div:nth-child(3){border-color:#dca3b1}
+.fases b{display:block;color:var(--tinta)}
+.total{margin-top:46px;border-top:2px solid var(--tinta);padding-top:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.total .rotulo{font-style:italic;font-size:24px}
+.total .valor{font-size:clamp(46px,7vw,72px);font-weight:300;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.total .riscado{font-size:18px;color:var(--cinza);display:block;text-align:right}
+.condicoes{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font:14px "Hanken Grotesk",sans-serif;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--tinta);border-radius:99px;padding:2px;margin-left:8px}
+.seg button{padding:4px 12px;border-radius:99px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.condicoes input{width:56px;border:0;border-bottom:1px solid var(--tinta);background:none;text-align:center;margin-left:6px}
+.parcelas{list-style:none;margin-top:16px;font-size:17px}
+.parcelas li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted #bdb5a3;font-variant-numeric:tabular-nums}
+.validade{margin-top:28px;color:var(--cinza);font-size:15px;font-style:italic}
+.assinado{margin-top:34px;display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.assinado img{height:80px;max-width:100%;border-bottom:1px solid var(--tinta)}
+.carimbo{border:3px double var(--vinho);color:var(--vinho);padding:8px 20px;font:700 22px "Hanken Grotesk",sans-serif;transform:rotate(-5deg);animation:carimba .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes carimba{from{transform:scale(2.4) rotate(-14deg);opacity:0}}
+.mudou{background:linear-gradient(transparent 55%,var(--marca) 55%)}
+.nota-ficticia{font:12px "Hanken Grotesk",sans-serif;color:var(--cinza);margin-top:40px}
+
+.blocos{grid-column:1;grid-row:1/span 3;align-self:start;position:sticky;top:88px;justify-self:end;width:100%;max-width:230px;padding-top:62px}
+.blocos h2{font:italic 400 21px var(--serif);margin:0 0 10px;display:block}
+.blocos button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 0;border-top:1px solid #1d1a1633;font-weight:600;font-size:14px}
+.blocos button i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--tinta);display:grid;place-items:center;font-style:normal;flex:none}
+.blocos button i::before{content:"+"}
+.blocos button[aria-pressed=true] i{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.blocos button[aria-pressed=true] i::before{content:"\2713";font-size:13px}
+.extra{animation:entra .5s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.extra img{width:100%;height:260px;object-fit:cover;display:block}
+.extra figcaption{font-style:italic;color:var(--cinza);margin-top:8px;font-size:15px}
+.extra figure{margin-top:40px}
+.extra ol,.extra ul{padding-left:20px;font-size:17px;line-height:1.8}
+.margem{grid-column:3;grid-row:1/span 3;align-self:stretch;padding-top:430px;display:flex;flex-direction:column;gap:14px;font-size:14px;min-width:0}
+.comentario{background:var(--papel);padding:14px 16px;border-radius:4px 14px 14px 14px;box-shadow:0 8px 20px -10px #3a302066;max-width:280px}
+.comentario b{display:block}.comentario small{color:var(--cinza)}
+.comentario button{margin-top:8px;font-weight:700;color:var(--vinho);font-size:13px}
+.comentario.ok{opacity:.55}.comentario.ok p{text-decoration:line-through}
+.diferencas{background:var(--tinta);color:var(--papel);padding:14px 16px;border-radius:8px;max-width:280px}
+.diferencas li{margin:6px 0 0 16px}
+
+.barra{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;gap:22px;background:var(--tinta);color:var(--papel);padding:10px 10px 10px 24px;border-radius:99px;box-shadow:0 18px 40px -12px #0008;white-space:nowrap;max-width:calc(100% - 20px)}
+.barra div{line-height:1.2;font-size:12px;color:#c9c3b6}.barra div b{display:block;font:400 22px var(--serif);color:var(--papel)}
+
+body.cliente .blocos,body.cliente .editor,body.cliente .ordem button,body.cliente .opcoes,body.cliente .mais,body.cliente .troca,body.cliente .item.fora,body.cliente .margem,body.cliente .versoes{display:none!important}
+body.cliente .condicoes label,body.cliente input[type=range]{display:none}
+
+dialog{border:0;border-radius:18px;padding:28px;width:min(520px,calc(100% - 24px));margin:auto;background:var(--papel);color:var(--tinta)}
+dialog::backdrop{background:#1d1a16b3}
+dialog h3{font:400 30px/1.15 var(--serif)}dialog p{color:var(--cinza);margin-top:6px}
+dialog canvas{width:100%;height:170px;border:1px dashed #a89f8c;border-radius:10px;margin-top:18px;touch-action:none;cursor:crosshair;background:#fff}
+dialog input,dialog textarea{width:100%;border:1px solid #bdb5a3;border-radius:10px;padding:11px 14px;margin-top:12px;background:#fff}
+dialog textarea{min-height:110px;resize:vertical}
+dialog .fim{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.erro{color:var(--vinho)!important;font-weight:600;font-size:14px}
+.toast{position:fixed;z-index:20;left:50%;bottom:96px;transform:translateX(-50%);background:var(--vinho);color:#fff;padding:10px 20px;border-radius:99px;font-weight:600;font-size:14px;width:max-content;max-width:calc(100% - 30px);text-align:center}
+.toast:empty{display:none}
+
+@media(max-width:1180px){
+.mesa{grid-template-columns:minmax(0,800px);justify-content:center}
+.versoes,.folha,.aviso,.margem,.blocos{grid-column:1}
+.blocos{grid-row:auto;position:static;max-width:none;padding:0 0 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.blocos h2{display:none}
+.blocos button{width:auto;flex:none;border:1px solid #1d1a1655;border-radius:99px;padding:6px 7px 6px 14px;font-size:13px}
+.blocos button i{width:20px;height:20px}
+.margem{grid-row:auto;padding-top:22px}.comentario,.diferencas{max-width:none}
+}
+@media(max-width:640px){
+.topo{grid-template-columns:1fr auto;padding:10px 14px;gap:8px}.doc-id{display:none}.marca{font-size:26px}
+.bt{padding:8px 12px;font-size:13px}
+.mesa{padding:14px 0 130px}.blocos{padding:0 10px 12px}.versoes{padding-left:10px}.aviso{margin:0}
+.capa{height:300px;padding:0 22px 24px}.capa .de{left:22px;top:22px;max-width:150px}
+.corpo{padding:28px 22px 36px}.abre{font-size:19px}
+.item{grid-template-columns:26px minmax(0,1fr)}.preco{grid-column:2;text-align:left;margin-top:8px}.opcoes{justify-content:flex-start}
+.ordem button{opacity:1;width:24px}
+.mais{padding:14px 36px}.margem{padding:18px 14px 0}
+.barra{gap:10px;padding-left:18px;bottom:10px}.barra .bt{padding:9px 12px}
+.fases{font-size:12px}
+}
+@media(hover:none){.ordem button{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<div class="app"><aside class="rail"><div class="mark">acordo<small>operação comercial</small></div><nav class="nav" aria-label="Navegação principal"><button class="active" data-view="proposals"><span>01</span>Propostas</button><button data-view="clients"><span>02</span>Clientes</button><button data-view="templates"><span>03</span>Modelos</button><button data-view="reports"><span>04</span>Relatórios</button></nav><div class="rail-note">Negociações organizadas para que cada compromisso comercial comece com clareza.</div></aside><main class="content"><header class="topline"><span class="eyebrow" id="crumb">Visão comercial</span><div class="profile"><span class="avatar">AM</span> Operação ativa</div></header>
-<section class="view active" id="proposals"><div class="hero"><div><span class="eyebrow">propostas em andamento</span><h1>Acordos que não<br>se perdem no caminho.</h1><p>Da primeira conversa à aprovação, cada decisão, versão e condição fica no mesmo lugar.</p></div><button class="action" id="new-proposal">Criar proposta</button></div><div class="summary"><div class="metric highlight"><b id="forecast">R$ 51.700</b><span>previsão em negociação</span></div><div class="metric"><b>07</b><span>propostas abertas</span></div><div class="metric"><b>64%</b><span>conversão do mês</span></div><div class="metric"><b>4,2 d</b><span>tempo até resposta</span></div></div><div class="deal-layout"><section class="paper"><div class="paper-head"><h2>Negociações</h2><div class="tabs"><button class="active" data-filter="all">Todas</button><button data-filter="neg">Em negociação</button><button data-filter="ok">Aprovadas</button></div></div><div class="tab active"><div class="proposal-list" id="proposal-list"></div></div></section><aside class="paper sidecard"><h3>Próxima decisão</h3><p>O que precisa de atenção agora.</p><div class="pulse"><i></i></div><div class="stage-row"><span>Proposta revisada</span><strong>68%</strong></div><div class="next"><strong id="next-title">Casa Nativa Arquitetura</strong><p id="next-copy">Revisar o escopo de conteúdo antes da aprovação.</p></div><div style="margin-top:18px"><button class="outline" id="open-selected">Abrir negociação</button></div></aside></div></section>
-<section class="view" id="clients"><div class="hero"><div><span class="eyebrow">relacionamentos</span><h1>Clientes em<br>contexto.</h1><p>Histórico de conversas, oportunidades e próximos passos sem procurar em planilhas.</p></div><button class="action" id="add-client">Adicionar cliente</button></div><section class="paper" style="padding:20px"><table class="table"><thead><tr><th>Cliente</th><th>Oportunidade atual</th><th>Valor</th><th>Próximo passo</th></tr></thead><tbody id="client-table"></tbody></table></section></section>
-<section class="view" id="templates"><div class="hero"><div><span class="eyebrow">biblioteca comercial</span><h1>Comece com uma<br>boa estrutura.</h1><p>Modelos que preservam o essencial e deixam espaço para a conversa certa.</p></div><button class="action" id="new-template">Novo modelo</button></div><div class="template-grid" id="template-grid"></div></section>
-<section class="view" id="reports"><div class="hero"><div><span class="eyebrow">leitura da operação</span><h1>O que está<br>movendo receita.</h1><p>Uma visão direta para decidir onde insistir, ajustar e acelerar.</p></div><button class="outline" id="export-report">Exportar resumo</button></div><div class="report"><section class="paper bars"><h2 style="font:600 22px Georgia,serif;margin:0 0 18px">Origem das oportunidades</h2><div class="bar"><span>Indicação</span><i style="--w:82%"></i><b>82%</b></div><div class="bar"><span>Site</span><i style="--w:61%"></i><b>61%</b></div><div class="bar"><span>Parceria</span><i style="--w:44%"></i><b>44%</b></div><div class="bar"><span>Prospecção</span><i style="--w:29%"></i><b>29%</b></div></section><section class="paper sidecard"><h3>Leitura do período</h3><p>O maior volume está em projetos de presença digital e processos internos.</p><div class="metric" style="margin-top:17px"><b>R$ 78.900</b><span>valor aprovado no período</span></div><div class="metric" style="margin-top:10px"><b>3</b><span>negociações para acompanhar nesta semana</span></div></section></div></section>
-<section class="view" id="detail"><button class="outline" id="back">← Voltar para propostas</button><div class="hero" style="margin-bottom:21px"><div><span class="eyebrow" id="detail-number">proposta #082</span><h1 id="detail-title">—</h1><p id="detail-client">—</p></div><div><span class="tag neg" id="detail-status">em negociação</span></div></div><div class="deal-layout"><section class="paper"><div class="paper-head"><div><h2>Documento comercial</h2></div><button class="outline" id="version">Criar nova versão</button></div><div class="tab active"><div class="subtabs"><button class="active" data-section="scope">Escopo</button><button data-section="history">Histórico</button><button data-section="terms">Condições</button></div><div class="section active" id="scope"></div><div class="section" id="history"></div><div class="section" id="terms"></div></div></section><aside class="paper sidecard"><h3 id="detail-value">—</h3><p>investimento da proposta</p><button class="action" style="width:100%;margin-top:10px" id="approve">Registrar aprovação</button><button class="outline" style="width:100%;margin-top:10px" id="share">Copiar resumo</button><div class="next"><strong>Controle de alterações</strong><p id="version-note">Versão 2 enviada há 2 dias.</p></div></aside></div></section>
-</main></div><div class="toast" id="toast" role="status"></div>
+<header class="topo">
+  <a class="marca" href="../../" title="Voltar ao portfólio">Acordo</a>
+  <div class="doc-id"><b>Proposta 082 · Teles</b><span id="situacao" aria-live="polite"></span></div>
+  <div class="acoes">
+    <button class="bt fio" id="modo" aria-pressed="false">Ver como cliente</button>
+    <button class="bt claro editor" id="enviar">Enviar</button>
+  </div>
+</header>
+
+<main class="mesa">
+  <aside class="blocos" id="blocos" aria-label="Blocos da proposta">
+    <h2>Colocar na proposta</h2>
+    <button data-bloco="foto" aria-pressed="false">Foto de referência<i aria-hidden="true"></i></button>
+    <button data-bloco="metodo" aria-pressed="false">Como trabalhamos<i aria-hidden="true"></i></button>
+    <button data-bloco="fora" aria-pressed="false">O que não entra<i aria-hidden="true"></i></button>
+  </aside>
+  <div class="versoes" id="versoes" role="tablist" aria-label="Versões da proposta"></div>
+  <div class="aviso" id="aviso" hidden><span id="avisoTexto"></span><button class="bt contorno" id="restaurar">Usar como base</button></div>
+  <article class="folha" id="folha"></article>
+  <aside class="margem" id="margem" aria-label="Comentários"></aside>
+</main>
+
+<div class="barra">
+  <div>Total da proposta<b id="barraTotal"></b></div>
+  <button class="bt claro editor" id="salvar">Salvar versão</button>
+  <button class="bt fio so-cliente" id="ajuste" hidden>Pedir ajuste</button>
+  <button class="bt vinho so-cliente" id="aprovar" hidden>Aprovar</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dAssina" aria-labelledby="tAssina">
+  <h3 id="tAssina">Assine para aprovar</h3>
+  <p id="resumoAssina"></p>
+  <canvas id="tela" width="920" height="340" aria-label="Área para desenhar a assinatura"></canvas>
+  <label class="so-leitor" for="nomeAssina">Ou escreva seu nome</label>
+  <input id="nomeAssina" placeholder="Ou escreva seu nome completo" autocomplete="off">
+  <p class="erro" id="erroAssina" role="alert"></p>
+  <div class="fim"><button class="bt" id="limpar">Limpar</button><button class="bt contorno" data-fecha>Cancelar</button><button class="bt vinho" id="confirmar">Aprovar proposta</button></div>
+</dialog>
+<dialog id="dAjuste" aria-labelledby="tAjuste">
+  <h3 id="tAjuste">O que precisa mudar?</h3>
+  <p>O pedido aparece na margem da proposta, para o estúdio responder.</p>
+  <label class="so-leitor" for="textoAjuste">Pedido de ajuste</label>
+  <textarea id="textoAjuste" placeholder="Ex.: dá para tirar o acompanhamento de obra?"></textarea>
+  <div class="fim"><button class="bt contorno" data-fecha>Cancelar</button><button class="bt vinho" id="mandaAjuste">Mandar pedido</button></div>
+</dialog>
+
 <script>
-const deals=[
- {id:'082',name:'Presença digital e captação',client:'Casa Nativa Arquitetura',value:8900,status:'neg',label:'Em negociação',next:'Revisar o escopo de conteúdo antes da aprovação.',scope:[['Estratégia de presença','Arquitetura de páginas, prioridades e mensagem central.'],['Direção visual','Conceito visual e ajustes de linguagem.'],['Site responsivo','Páginas institucionais, captação e publicação.'],['Acompanhamento inicial','Orientação de uso após a entrega.']],history:[['Hoje, 09:20','Cliente abriu a versão atual da proposta.'],['14 ago, 16:10','Solicitada revisão no bloco de serviços.'],['12 ago, 11:30','Versão 2 enviada para avaliação.']],terms:[['Investimento','R$ 8.900'],['Prazo','30 dias corridos'],['Pagamento','50% no aceite · 50% na entrega'],['Validade','Até 26 de agosto']]},
- {id:'079',name:'Portal para revendedores',client:'Linha Clara Atacado',value:16400,status:'ok',label:'Aprovada',next:'Primeira etapa já pode ser organizada com o time.',scope:[['Catálogo comercial','Produtos, tabelas de preço e pedido mínimo.'],['Área do revendedor','Acesso, histórico e recompras.'],['Fluxo de pedido','Carrinho, conferência e envio à operação.'],['Gestão interna','Pedidos, produtos e acompanhamento.']],history:[['15 ago, 09:40','Aprovação registrada e início autorizado.'],['13 ago, 14:15','Prazo revisado com o cliente.'],['08 ago, 11:22','Proposta enviada.']],terms:[['Investimento','R$ 16.400'],['Prazo','45 dias corridos'],['Pagamento','40% · 30% · 30%'],['Validade','Aceita']]},
- {id:'073',name:'Área do aluno e trilhas',client:'Instituto Norte',value:12800,status:'neg',label:'Em negociação',next:'Aguardando decisão sobre o pacote de suporte mensal.',scope:[['Estrutura de cursos','Trilhas, módulos e acompanhamento.'],['Área do aluno','Aulas, materiais e progresso.'],['Avaliação','Exercícios e certificado.'],['Painel de gestão','Turmas, conteúdos e indicadores.']],history:[['14 ago, 15:50','Cliente avaliando suporte mensal.'],['10 ago, 17:30','Proposta enviada.']],terms:[['Investimento','R$ 12.800'],['Prazo','40 dias corridos'],['Pagamento','50% · 50%'],['Validade','Até 28 de agosto']]}
-];
-const clients=[['Casa Nativa Arquitetura','Presença digital e captação','R$ 8.900','Revisar escopo'],['Linha Clara Atacado','Portal para revendedores','R$ 16.400','Início do projeto'],['Instituto Norte','Área do aluno e trilhas','R$ 12.800','Retorno sobre suporte'],['Estúdio Horizonte','Automação de agenda','R$ 5.200','Agendar descoberta']];
-const templates=[['Proposta de presença digital','Estrutura para posicionamento, páginas e captação.','6 blocos'],['Produto sob medida','Escopo de descoberta, construção e entrega orientada.','8 blocos'],['Automação operacional','Processos, exceções e acompanhamento da rotina.','5 blocos']];
-let selected=deals[0],activeFilter='all';const $=s=>document.querySelector(s);const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('#'+id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('#crumb').textContent=id==='detail'?'Proposta '+selected.id:{proposals:'Visão comercial',clients:'Clientes',templates:'Modelos',reports:'Relatórios'}[id]||'Visão comercial';window.scrollTo({top:0,behavior:'smooth'})}
-function renderProposals(){let list=deals.filter(d=>activeFilter==='all'||d.status===activeFilter);$('#proposal-list').innerHTML=list.map(d=>`<button class="proposal ${d===selected?'selected':''}" data-id="${d.id}"><div><span class="tag ${d.status}">${d.label}</span><h3>${d.name}</h3><p>${d.client}</p></div><b>${money(d.value)}</b></button>`).join('');document.querySelectorAll('.proposal').forEach(b=>b.onclick=()=>{selected=deals.find(d=>d.id===b.dataset.id);renderProposals();showDetail()});$('#next-title').textContent=selected.client;$('#next-copy').textContent=selected.next}
-function showDetail(){const d=selected;$('#detail-number').textContent='proposta #'+d.id;$('#detail-title').textContent=d.name;$('#detail-client').textContent=d.client;$('#detail-value').textContent=money(d.value);$('#detail-status').textContent=d.label;$('#detail-status').className='tag '+d.status;$('#scope').innerHTML=d.scope.map(x=>`<div class="scope-item"><span class="check">✓</span><div><strong>${x[0]}</strong><p>${x[1]}</p></div></div>`).join('');$('#history').innerHTML='<div class="history">'+d.history.map(x=>`<div class="event"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('')+'</div>';$('#terms').innerHTML='<div class="terms">'+d.terms.map(x=>`<div class="term"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')+'</div>';show('detail')}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelector('.tabs button.active').classList.remove('active');b.classList.add('active');activeFilter=b.dataset.filter;renderProposals()});document.querySelectorAll('.subtabs button').forEach(b=>b.onclick=()=>{document.querySelector('.subtabs .active').classList.remove('active');document.querySelector('.section.active').classList.remove('active');b.classList.add('active');$('#'+b.dataset.section).classList.add('active')});
-$('#open-selected').onclick=showDetail;$('#back').onclick=()=>show('proposals');$('#new-proposal').onclick=()=>{const n={id:'0'+(83+deals.length),name:'Nova proposta em estruturação',client:'Novo cliente',value:0,status:'draft',label:'Em construção',next:'Definir objetivo e escopo inicial.',scope:[['Descoberta','Registrar objetivo, restrições e prioridade.']],history:[['Agora','Rascunho criado na operação comercial.']],terms:[['Investimento','A definir'],['Prazo','A definir'],['Pagamento','A combinar'],['Validade','A definir']]};deals.unshift(n);selected=n;activeFilter='all';document.querySelector('.tabs button.active').classList.remove('active');document.querySelector('[data-filter="all"]').classList.add('active');renderProposals();showDetail();toast('Rascunho criado. Preencha o escopo para avançar.')};
-$('#approve').onclick=()=>{if(selected.status==='ok'){toast('Esta proposta já está aprovada.');return}selected.status='ok';selected.label='Aprovada';selected.history.unshift(['Agora','Aprovação registrada na operação comercial.']);renderProposals();showDetail();toast('Aprovação registrada com sucesso.')};$('#share').onclick=()=>{navigator.clipboard?.writeText(`${selected.name} — ${selected.client} — ${money(selected.value)}`);toast('Resumo copiado para compartilhar.')};$('#version').onclick=()=>{selected.history.unshift(['Agora','Nova versão criada para revisão.']);showDetail();toast('Versão 3 criada e registrada no histórico.')};
-$('#client-table').innerHTML=clients.map((c,i)=>`<tr data-client="${i}"><td><span class="client-name">${c[0]}</span></td><td>${c[1]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('');document.querySelectorAll('[data-client]').forEach((r,i)=>r.onclick=()=>{selected=deals[Math.min(i,deals.length-1)];showDetail()});$('#add-client').onclick=()=>toast('Novo cliente adicionado à lista de relacionamento.');
-$('#template-grid').innerHTML=templates.map((t,i)=>`<article class="template"><em>0${i+1}</em><h3>${t[0]}</h3><p>${t[1]}</p><span class="tag draft">${t[2]}</span><button class="outline" style="margin-top:16px;width:100%" data-template="${i}">Usar modelo</button></article>`).join('');document.querySelectorAll('[data-template]').forEach(b=>b.onclick=()=>{toast('Modelo selecionado para uma nova proposta.');show('proposals')});$('#new-template').onclick=()=>toast('Novo modelo criado na biblioteca.');$('#export-report').onclick=()=>toast('Resumo do período preparado para exportação.');renderProposals();
-</script></body></html>
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const copia = o => JSON.parse(JSON.stringify(o));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FOTOS = ['../../assets/casa-origem-hero-v1.png','../../assets/casa-origem-interno-publico-v1.jpg','../../assets/vale-apartamento-publico-v1.jpg'];
+
+const BLOCOS = {
+  foto:'<figure><img src="../../assets/casa-origem-interno-publico-v1.jpg" alt="Sala com sofá de couro, quadros em grade e plantas"><figcaption>Referência para a sala: madeira clara, couro e plantas altas.</figcaption></figure>',
+  metodo:'<h2>Como trabalhamos</h2><ol><li>Conversa na casa de vocês e medição.</li><li>Duas plantas para escolher.</li><li>Imagens dos ambientes antes de qualquer compra.</li><li>Visitas semanais enquanto a obra durar.</li></ol>',
+  fora:'<h2>O que não entra</h2><ul><li>Móveis, materiais e mão de obra.</li><li>Projeto estrutural e laudos.</li><li>Taxas do condomínio e da prefeitura.</li></ul>'
+};
+
+let doc = {
+  titulo:'Apartamento Alameda, do desenho à chave', para:'Para Marina e Rafael Teles', foto:0,
+  abre:'Vocês querem uma sala que receba dez pessoas sem parecer cheia e um escritório que feche a porta. Esta proposta mostra como chegamos lá, em que prazo e por quanto.',
+  itens:[
+    {t:'Levantamento e estudo de layout',d:'Medição no local e duas opções de planta para escolher.',v:3800,on:true},
+    {t:'Projeto de interiores',d:'Imagens dos ambientes, marcenaria detalhada e paginação de pisos.',v:11600,on:true},
+    {t:'Compras e orçamentos',d:'Lista fechada de móveis e acabamentos, com três cotações.',v:2900,on:true},
+    {t:'Acompanhamento da obra',d:'Uma visita por semana e relatório com fotos.',v:5400,on:true}
+  ],
+  semanas:12, parcelas:3, desconto:0, blocos:[]
+};
+const v1 = copia(doc); v1.semanas = 10; v1.itens = v1.itens.slice(0,3); v1.itens[1].v = 12400; v1.parcelas = 2;
+const versoes = [{n:1,quando:'12 nov',dados:v1},{n:2,quando:'24 nov',dados:copia(doc)}];
+const comentarios = [{quem:'Marina Teles',quando:'ontem, 21:14',t:'Dá para parcelar em mais vezes? E o escritório precisa de isolamento.',ok:false}];
+let vendo = null, cliente = false, status = 'Rascunho da versão 3', assinatura = null;
+
+const total = d => d.itens.filter(i => i.on).reduce((s,i) => s+i.v, 0);
+const final = d => Math.round(total(d) * (1 - d.desconto/100));
+
+/** Divide o valor final em parcelas e ajusta o centavo na primeira. */
+function parcelas(d){
+  const n = d.parcelas, f = final(d), base = Math.floor(f/n);
+  const rotulos = {1:['Na assinatura'],2:['Na assinatura','Na entrega do projeto'],3:['Na assinatura','Na entrega do projeto','No fim da obra'],6:['Na assinatura','30 dias','60 dias','90 dias','120 dias','150 dias']}[n];
+  return rotulos.map((r,i) => [r, base + (i === 0 ? f - base*n : 0)]);
+}
+
+function desenha(){
+  const d = vendo === null ? doc : versoes[vendo].dados;
+  const trava = vendo !== null || cliente || !!assinatura;
+  const ed = campo => trava ? '' : ` contenteditable="plaintext-only" role="textbox" spellcheck="false" data-campo="${campo}"`;
+  /* destaca o que difere da versão atual */
+  const m = (a,b) => vendo !== null && JSON.stringify(a) !== JSON.stringify(b) ? ' class="mudou"' : '';
+  $('folha').innerHTML = `
+  <div class="capa" style="background-image:url('${FOTOS[d.foto]}')">
+    <span class="de">Estúdio Maré · Arquitetura de interiores</span>
+    ${trava?'':'<button class="troca" id="troca">Trocar foto</button>'}
+    <h1${ed('titulo')} aria-label="Título">${esc(d.titulo)}</h1>
+    <p class="para"${ed('para')} aria-label="Destinatário">${esc(d.para)}</p>
+  </div>
+  <div class="corpo">
+    <p class="abre"${ed('abre')} aria-label="Texto de abertura">${esc(d.abre)}</p>
+    ${d.blocos.map(k => `<section class="extra" id="bloco-${k}">${BLOCOS[k]}</section>`).join('')}
+    <h2>O que está incluído</h2>
+    <div>${d.itens.map((it,i) => `
+      <div class="item${it.on?'':' fora'}">
+        <div class="ordem">${trava?'':`<button data-sobe="${i}" aria-label="Subir ${esc(it.t)}">&#9650;</button>`}<span>${i+1}</span>${trava?'':`<button data-desce="${i}" aria-label="Descer ${esc(it.t)}">&#9660;</button>`}</div>
+        <div><h3${ed('t.'+i)} aria-label="Nome do item">${esc(it.t)}</h3><p${ed('d.'+i)} aria-label="Descrição do item">${esc(it.d)}</p></div>
+        <div class="preco"><span${m(it.v, doc.itens.find(x => x.t === it.t)?.v)}>R$ <span${ed('v.'+i)} aria-label="Valor em reais">${it.v.toLocaleString('pt-BR')}</span></span>
+          ${trava?'':`<div class="opcoes"><button data-liga="${i}" aria-pressed="${it.on}">${it.on?'Deixar de fora':'Incluir'}</button><button data-tira="${i}">Excluir</button></div>`}</div>
+      </div>`).join('')}</div>
+    ${trava?'':'<button class="mais" id="mais">+ Adicionar item</button>'}
+    <h2>Prazo <span class="prazo-n"><span${m(d.semanas,doc.semanas)} id="nSemanas">${d.semanas} semanas</span></span></h2>
+    ${trava?'':`<label class="so-leitor" for="semanas">Prazo em semanas</label><input type="range" id="semanas" min="6" max="24" value="${d.semanas}">`}
+    <div class="fases" id="fases"></div>
+    <div class="total"><span class="rotulo">Investimento</span><span id="valor"></span></div>
+    <div class="condicoes">
+      <span>Pagamento <span class="seg">${[1,2,3,6].map(n => `<button data-par="${n}" aria-pressed="${n===d.parcelas}"${vendo!==null||assinatura?' disabled':''}>${n}x</button>`).join('')}</span></span>
+      ${trava?'':`<label>Desconto<input id="desconto" type="number" min="0" max="30" value="${d.desconto}" inputmode="numeric">%</label>`}
+    </div>
+    <ul class="parcelas" id="parc"></ul>
+    <p class="validade">Proposta válida até 15 de dezembro. O prazo conta a partir da assinatura.</p>
+    ${assinatura?`<div class="assinado"><img src="${assinatura}" alt="Assinatura do cliente"><span class="carimbo">Aprovada</span></div>`:''}
+    <p class="nota-ficticia">Demonstração com nomes e valores fictícios.</p>
+  </div>`;
+  contas();
+  desenhaVersoes();
+  $('blocos').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', d.blocos.includes(b.dataset.bloco)); b.disabled = vendo !== null || !!assinatura; });
+  $('aviso').hidden = vendo === null;
+  if(vendo !== null) $('avisoTexto').textContent = `Você está lendo a versão ${versoes[vendo].n}, de ${versoes[vendo].quando}. O que mudou está grifado.`;
+  margem();
+}
+
+/** Atualiza valores sem redesenhar a folha, para não perder o cursor. */
+function contas(){
+  const d = vendo === null ? doc : versoes[vendo].dados;
+  const dif = vendo !== null && final(d) !== final(doc) ? ' class="valor mudou"' : ' class="valor"';
+  $('valor').innerHTML = `${d.desconto?`<s class="riscado">${brl(total(d))}</s>`:''}<span${dif}>${brl(final(d))}</span>`;
+  $('parc').innerHTML = parcelas(d).map(([r,v]) => `<li><span>${r}</span><span>${brl(v)}</span></li>`).join('');
+  const a = Math.max(1,Math.round(d.semanas*.2)), b = Math.max(2,Math.round(d.semanas*.35));
+  $('fases').innerHTML = [['Estudo',a],['Projeto',b],['Obra',d.semanas-a-b]].map(([n,s]) => `<div style="flex:${s} 1 0"><b>${n}</b>${s} sem.</div>`).join('');
+  $('nSemanas').textContent = d.semanas + ' semanas';
+  $('barraTotal').textContent = brl(final(d));
+  $('situacao').textContent = status;
+}
+
+function desenhaVersoes(){
+  $('versoes').innerHTML = versoes.map((v,i) => `<button role="tab" data-v="${i}" aria-selected="${vendo===i}"><b>v${v.n}</b>${v.quando}</button>`).join('')
+    + `<button role="tab" data-v="" aria-selected="${vendo===null}"><b>v${versoes.length+1}</b>${assinatura?'aprovada':'em edição'}</button>`;
+}
+
+/** Lista em português o que separa uma versão antiga da atual. */
+function diferencas(a){
+  const l = [];
+  if(final(a) !== final(doc)) l.push(`Total: ${brl(final(a))} virou ${brl(final(doc))}`);
+  if(a.semanas !== doc.semanas) l.push(`Prazo: ${a.semanas} virou ${doc.semanas} semanas`);
+  if(a.parcelas !== doc.parcelas) l.push(`Pagamento: ${a.parcelas}x virou ${doc.parcelas}x`);
+  doc.itens.filter(i => i.on && !a.itens.some(x => x.t === i.t)).forEach(i => l.push(`Entrou: ${i.t}`));
+  a.itens.filter(i => !doc.itens.some(x => x.t === i.t && x.on)).forEach(i => l.push(`Saiu: ${i.t}`));
+  if(a.titulo !== doc.titulo) l.push('Título reescrito');
+  if(a.abre !== doc.abre) l.push('Abertura reescrita');
+  if(JSON.stringify(a.blocos) !== JSON.stringify(doc.blocos)) l.push('Blocos da proposta mudaram');
+  return l.length ? l : ['Nada mudou desde então'];
+}
+
+function margem(){
+  const m = $('margem');
+  m.innerHTML = vendo === null ? '' : `<div class="diferencas"><b>Da v${versoes[vendo].n} para a atual</b><ul>${diferencas(versoes[vendo].dados).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  comentarios.forEach((c,i) => m.insertAdjacentHTML('beforeend', `<div class="comentario${c.ok?' ok':''}"><b>${esc(c.quem)}</b><small>${c.quando}</small><p>${esc(c.t)}</p><button data-ok="${i}">${c.ok?'Reabrir':'Marcar como resolvido'}</button></div>`));
+}
+
+let tempoAviso;
+function avisa(t){ $('toast').textContent = t; clearTimeout(tempoAviso); tempoAviso = setTimeout(() => $('toast').textContent = '', 2800); }
+function mexeu(){ if(!assinatura) { status = `Rascunho da versão ${versoes.length+1}`; $('situacao').textContent = status; } }
+
+const folha = $('folha');
+folha.addEventListener('input', e => {
+  const t = e.target;
+  if(t.id === 'semanas'){ doc.semanas = +t.value; contas(); mexeu(); return; }
+  if(t.id === 'desconto'){ doc.desconto = Math.max(0,Math.min(30,+t.value||0)); contas(); mexeu(); return; }
+  const c = t.dataset.campo; if(!c) return;
+  const [k,i] = c.split('.'), txt = t.textContent;
+  if(i === undefined) doc[k] = txt;
+  else if(k === 'v') doc.itens[i].v = Math.min(9999999, +txt.replace(/\D/g,'') || 0);
+  else doc.itens[i][k] = txt;
+  contas(); mexeu();
+});
+folha.addEventListener('focusout', e => {
+  const c = e.target.dataset.campo;
+  if(c?.startsWith('v.')) e.target.textContent = doc.itens[c.slice(2)].v.toLocaleString('pt-BR');
+});
+folha.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.dataset.campo){ e.preventDefault(); e.target.blur(); } });
+folha.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const d = b.dataset, it = doc.itens;
+  let foco = null;
+  if(b.id === 'troca'){ doc.foto = (doc.foto+1) % FOTOS.length; foco = '#troca'; }
+  else if(b.id === 'mais'){ it.push({t:'Novo item',d:'Descreva o que o cliente recebe.',v:1000,on:true}); }
+  else if(d.sobe !== undefined){ const i = +d.sobe; if(i > 0){ [it[i-1],it[i]] = [it[i],it[i-1]]; foco = `[data-sobe="${i-1}"]`; } else return; }
+  else if(d.desce !== undefined){ const i = +d.desce; if(i < it.length-1){ [it[i+1],it[i]] = [it[i],it[i+1]]; foco = `[data-desce="${i+1}"]`; } else return; }
+  else if(d.liga !== undefined){ it[d.liga].on = !it[d.liga].on; foco = `[data-liga="${d.liga}"]`; }
+  else if(d.tira !== undefined){ it.splice(+d.tira,1); avisa('Item excluído. A versão salva ainda tem ele.'); }
+  else if(d.par){ doc.parcelas = +d.par; foco = `[data-par="${d.par}"]`; }
+  else return;
+  mexeu(); desenha();
+  if(foco) folha.querySelector(foco)?.focus({preventScroll:true});
+  if(b.id === 'mais'){ const n = folha.querySelector(`[data-campo="t.${it.length-1}"]`); n.focus(); getSelection().selectAllChildren(n); }
+});
+
+$('blocos').onclick = e => {
+  const b = e.target.closest('[data-bloco]'); if(!b) return;
+  const k = b.dataset.bloco, tem = doc.blocos.includes(k);
+  doc.blocos = tem ? doc.blocos.filter(x => x !== k) : [...doc.blocos, k];
+  mexeu(); desenha();
+  if(!tem) $('bloco-'+k).scrollIntoView({block:'center'});
+};
+$('versoes').onclick = e => {
+  const b = e.target.closest('[data-v]'); if(!b) return;
+  vendo = b.dataset.v === '' ? null : +b.dataset.v; desenha();
+  $('versoes').querySelector(`[data-v="${b.dataset.v}"]`).focus({preventScroll:true});
+};
+$('restaurar').onclick = () => {
+  if(assinatura) return avisa('A proposta já foi aprovada.');
+  const n = versoes[vendo].n; doc = copia(versoes[vendo].dados); vendo = null; mexeu(); desenha(); avisa(`Versão ${n} copiada para a edição atual.`);
+};
+$('margem').onclick = e => { const b = e.target.closest('[data-ok]'); if(!b) return; comentarios[b.dataset.ok].ok = !comentarios[b.dataset.ok].ok; margem(); };
+$('salvar').onclick = () => {
+  if(assinatura) return avisa('A proposta já foi aprovada.');
+  if(JSON.stringify(versoes.at(-1).dados) === JSON.stringify(doc)) return avisa('Nada mudou desde a última versão.');
+  versoes.push({n:versoes.length+1,quando:'agora',dados:copia(doc)}); vendo = null; mexeu(); desenha(); avisa(`Versão ${versoes.length} salva.`);
+};
+$('enviar').onclick = () => {
+  if(assinatura) return avisa('A proposta já foi aprovada.');
+  if(JSON.stringify(versoes.at(-1).dados) !== JSON.stringify(doc)) versoes.push({n:versoes.length+1,quando:'agora',dados:copia(doc)});
+  status = `Versão ${versoes.length} enviada, esperando resposta`; modo(true); avisa('Enviada. Esta é a tela que o cliente abre.');
+};
+function modo(c){
+  cliente = c; vendo = null; document.body.classList.toggle('cliente', c);
+  $('modo').textContent = c ? 'Voltar a editar' : 'Ver como cliente'; $('modo').setAttribute('aria-pressed', c);
+  document.querySelectorAll('.so-cliente').forEach(b => b.hidden = !c || !!assinatura);
+  $('enviar').hidden = c;
+  $('salvar').hidden = c;
+  desenha(); scrollTo(0,0);
+}
+$('modo').onclick = () => modo(!cliente);
+document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('ajuste').onclick = () => { $('textoAjuste').value = ''; $('dAjuste').showModal(); };
+$('mandaAjuste').onclick = () => {
+  const t = $('textoAjuste').value.trim(); if(!t) return $('textoAjuste').focus();
+  comentarios.unshift({quem:'Cliente',quando:'agora',t,ok:false}); status = 'Cliente pediu um ajuste';
+  $('dAjuste').close(); modo(false); avisa('Pedido recebido. Ele está na margem da proposta.');
+  $('margem').scrollIntoView({block:'nearest'});
+};
+
+const tela = $('tela'), ctx = tela.getContext('2d');
+let riscou = false, riscando = false;
+const ponto = e => { const r = tela.getBoundingClientRect(); return [(e.clientX-r.left)*tela.width/r.width, (e.clientY-r.top)*tela.height/r.height]; };
+const limpa = () => { ctx.clearRect(0,0,tela.width,tela.height); riscou = false; $('nomeAssina').value = ''; $('erroAssina').textContent = ''; };
+tela.addEventListener('pointerdown', e => { tela.setPointerCapture(e.pointerId); riscando = true; ctx.beginPath(); ctx.moveTo(...ponto(e)); });
+tela.addEventListener('pointermove', e => { if(!riscando) return; Object.assign(ctx,{lineWidth:4,lineCap:'round',lineJoin:'round',strokeStyle:'#1d1a16'}); ctx.lineTo(...ponto(e)); ctx.stroke(); riscou = true; });
+tela.addEventListener('pointerup', () => riscando = false);
+tela.addEventListener('pointercancel', () => riscando = false);
+$('limpar').onclick = limpa;
+$('aprovar').onclick = () => { limpa(); $('resumoAssina').textContent = `${brl(final(doc))} em ${doc.parcelas}x, com prazo de ${doc.semanas} semanas.`; $('dAssina').showModal(); };
+$('confirmar').onclick = () => {
+  const nome = $('nomeAssina').value.trim();
+  if(!riscou && nome.length < 3){ $('erroAssina').textContent = 'Desenhe a assinatura ou escreva seu nome.'; return; }
+  if(!riscou){ ctx.fillStyle = '#1d1a16'; ctx.font = 'italic 72px Newsreader, Georgia, serif'; ctx.fillText(nome, 30, 200, tela.width-60); }
+  assinatura = tela.toDataURL(); status = 'Aprovada pelo cliente'; versoes.push({n:versoes.length+1,quando:'assinada',dados:copia(doc)});
+  $('dAssina').close(); document.querySelectorAll('.so-cliente').forEach(b => b.hidden = true); desenha();
+  folha.querySelector('.assinado').scrollIntoView({block:'center'});
+};
+desenha();
+</script>
+</body>
+</html>

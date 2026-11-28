@@ -1,34 +1,334 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Entrelinhas — Central de atendimento</title>
-  <style>
-    :root{--ink:#172025;--muted:#6f7a80;--line:#e6e9e6;--paper:#f7f8f5;--white:#fff;--green:#125b4b;--mint:#dff5ea;--orange:#f7b65b;--red:#e36b63;--blue:#5e86df}*{box-sizing:border-box}body{margin:0;background:var(--paper);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:248px 342px minmax(420px,1fr) 286px}.side{background:#123d36;color:#e9f4ef;padding:26px 16px;display:flex;flex-direction:column;gap:26px}.brand{font-size:24px;font-weight:800;letter-spacing:-1px}.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#a8e6c8;margin-left:3px}.workspace{padding:0 10px;color:#9fc4b7;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}.workspace strong{display:block;color:#fff;font-size:14px;text-transform:none;letter-spacing:0;margin-top:6px}.nav{display:grid;gap:4px}.nav button{background:transparent;color:#c8dcd4;text-align:left;border-radius:8px;padding:11px 12px;display:flex;justify-content:space-between}.nav button.active,.nav button:hover{background:#24564e;color:#fff}.pill{background:#e6b34d;color:#27352f;border-radius:12px;padding:1px 7px;font-size:11px;font-weight:800}.side-foot{margin-top:auto;border-top:1px solid #315f57;padding:18px 10px 4px;color:#bdd2cb;font-size:12px}.avatar{display:inline-grid;place-items:center;background:#f3c6a5;color:#6b3c2c;font-weight:800;width:30px;height:30px;border-radius:50%;margin-right:8px}.queue{border-right:1px solid var(--line);background:#fff;min-width:0}.queue-head{padding:24px 18px 12px;border-bottom:1px solid var(--line)}.queue-head h1{font-size:19px;letter-spacing:-.5px;margin:0 0 4px}.queue-head p{margin:0;color:var(--muted);font-size:12px}.search{margin-top:16px;display:flex;align-items:center;gap:8px;background:#f3f5f2;border-radius:8px;padding:9px 10px;color:#82908a}.search input{border:0;outline:0;background:transparent;width:100%;font-size:12px}.filters{display:flex;gap:7px;margin-top:12px;overflow:auto;padding-bottom:2px}.filter{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 10px;color:#57635d;font-size:11px}.filter.on{background:#e8f5ef;border-color:#b9dfce;color:#0e5b49;font-weight:700}.thread-list{overflow:auto;height:calc(100vh - 177px)}.thread{width:100%;text-align:left;background:#fff;padding:15px 17px;border-bottom:1px solid #edf0ed;position:relative}.thread:hover,.thread.selected{background:#f2f8f4}.thread.selected:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}.thread-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.customer{font-weight:750;font-size:13px}.when{font-size:11px;color:var(--muted)}.subject{font-size:12px;margin:4px 0;color:#3b4842;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preview{color:#88918d;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badges{display:flex;gap:5px;margin-top:8px}.tag{font-size:10px;padding:3px 7px;border-radius:10px;background:#edf1ef;color:#52625a}.tag.hot{background:#fff0ef;color:#bf4d46}.tag.blue{background:#eaf0ff;color:#4165af}.chat{background:#fff;display:flex;flex-direction:column;min-width:0}.chat-head{height:82px;padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chat-head h2{font-size:16px;margin:0}.chat-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:7px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;color:#56635e}.chat-body{flex:1;padding:25px clamp(20px,4vw,58px);overflow:auto;background:linear-gradient(#fff,#fbfcfa)}.context-card{min-height:146px;margin:0 0 23px;padding:20px 24px;display:flex;align-items:flex-end;border-radius:14px;overflow:hidden;position:relative;color:#fff;background:#183d34 url('../../assets/entrelinhas-hero-v1.png') center 52%/cover no-repeat;isolation:isolate}.context-card:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,35,30,.88),rgba(9,35,30,.54) 52%,rgba(9,35,30,.12));z-index:-1}.context-card span{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#d6f4e5}.context-card h3{font-size:18px;line-height:1.2;letter-spacing:-.4px;margin:5px 0 0;max-width:390px}.date{text-align:center;color:#84908a;font-size:11px;margin:4px 0 22px}.message{max-width:78%;margin:0 0 17px}.message.you{margin-left:auto}.bubble{border-radius:14px 14px 14px 3px;background:#f0f3f0;padding:11px 13px;color:#2f3b35;font-size:13px}.you .bubble{background:#dff5ea;border-radius:14px 14px 3px 14px}.meta{font-size:10px;color:#8a948f;margin:5px 3px}.you .meta{text-align:right}.event{display:flex;align-items:center;gap:8px;margin:20px 0;color:#6b7770;font-size:11px}.event:before,.event:after{content:"";height:1px;background:#edf0ed;flex:1}.composer{padding:14px 24px 18px;border-top:1px solid var(--line)}.note{font-size:10px;color:#8c9691;margin:0 0 7px}.compose-row{display:flex;gap:9px;border:1px solid #d8dfda;border-radius:10px;padding:6px;background:#fff}.compose-row input{border:0;outline:0;flex:1;padding:7px;font-size:13px}.send{background:var(--green);border-radius:7px;color:#fff;padding:0 14px;font-size:12px;font-weight:700}.details{border-left:1px solid var(--line);background:#fff;padding:22px 18px;overflow:auto}.details h3{font-size:14px;margin:0 0 18px}.contact{text-align:center;border-bottom:1px solid var(--line);padding:4px 0 20px}.contact .big{width:54px;height:54px;font-size:18px;margin:0 auto 8px}.contact strong{display:block}.contact span{color:var(--muted);font-size:12px}.detail-section{padding:18px 0;border-bottom:1px solid var(--line)}.detail-section h4{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#77817b;margin:0 0 12px}.assign{width:100%;background:#f3f6f4;border:1px solid var(--line);padding:8px;border-radius:7px;text-align:left;color:#34433c;font-size:12px}.select-like{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.priority{background:#fff0ef;color:#c34f46;border-radius:11px;padding:3px 8px;font-size:10px;font-weight:700}.tag-list{display:flex;flex-wrap:wrap;gap:6px}.tag-list button{font-size:11px;border:1px dashed #bdc8c1;background:#fff;color:#536159;border-radius:12px;padding:5px 8px}.timeline{font-size:12px;color:#5d6962;display:grid;gap:11px}.timeline b{color:#28342e}.toast{position:fixed;right:22px;bottom:20px;background:#173f37;color:#fff;padding:12px 16px;border-radius:9px;box-shadow:0 12px 30px #092a2340;opacity:0;transform:translateY(14px);transition:.25s;font-size:12px}.toast.show{opacity:1;transform:none}@media(max-width:1050px){.app{grid-template-columns:210px 320px minmax(400px,1fr)}.details{display:none}}@media(max-width:760px){.app{grid-template-columns:1fr}.side,.details{display:none}.queue{display:none}.chat{min-height:100vh}.chat-head{padding:14px}.chat-body{padding:20px}.context-card{min-height:122px;padding:17px 18px;margin-bottom:18px}.context-card h3{font-size:16px}.composer{padding:12px}.message{max-width:90%}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrelinhas · O atendimento lido por dentro</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f6f1e6;--tinta:#16140f;--cinza:#6a6455;--fio:#ddd5c2;--assunto:#ffd84d;--dado:#a9d6ff;--humor:#ffb3c4;--prazo:#bdeb9b;--azul:#2433c9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-bottom:260px}
+body{background:var(--papel);color:var(--tinta);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-wrap:break-word}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:stretch;padding:0 40px;border-bottom:2px solid var(--tinta);position:sticky;top:0;background:var(--papel);z-index:5}
+.marca{font-weight:800;font-size:27px;letter-spacing:-.055em;align-self:center;line-height:1}
+.marca em{font-style:normal;background:linear-gradient(transparent 58%,var(--assunto) 58% 90%,transparent 90%)}
+.casos{display:flex;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
+.casos button{text-align:left;padding:14px 22px 12px;border-left:1px solid var(--fio);min-width:218px;line-height:1.3;position:relative}
+.casos button b{display:block;font-size:16px}.casos button span{color:var(--cinza);font-size:13px}
+.casos button i{position:absolute;right:14px;top:18px;width:9px;height:9px;border-radius:50%;background:#e8556f}
+.casos button i.ok{background:#3c9a4a}
+.casos button[aria-selected=true]{background:var(--tinta);color:var(--papel)}
+.casos button[aria-selected=true] span{color:#bfb9a8}
+
+.leitura{display:flex;align-items:center;gap:34px;flex-wrap:wrap;padding:12px 40px;border-bottom:1px solid var(--fio)}
+.leitura div{line-height:1.25}.leitura span{display:block;color:var(--cinza);font-size:12px}.leitura b{font-size:17px;font-variant-numeric:tabular-nums}
+.leitura b.alta{background:var(--humor);padding:0 6px}
+.humor{display:flex;align-items:center;gap:14px;margin-left:auto}
+.humor svg{width:230px;height:42px;display:block;overflow:visible}
+.pausa{border:1.5px solid var(--tinta);border-radius:99px;padding:5px 16px;font-weight:600;font-size:13px}
+.pausa:hover{background:var(--tinta);color:var(--papel)}
+
+main{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:26px 40px 30px}
+.reserva{display:grid;grid-template-columns:130px minmax(0,1fr) 300px;column-gap:28px;margin-bottom:8px;align-items:center}
+.reserva figure{grid-column:2;display:flex;gap:16px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--fio)}
+.reserva img{width:96px;height:64px;object-fit:cover;border-radius:4px}
+.reserva b{display:block;font-size:16px}.reserva span{color:var(--cinza);font-size:13px}
+.fala{display:grid;grid-template-columns:130px minmax(0,1fr) 300px;column-gap:28px;padding:15px 0;animation:entra .45s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+.quem{text-align:right;padding-top:7px;line-height:1.3}.quem b{display:block;font-size:14px}.quem span{font-size:12px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.texto{font-size:clamp(21px,2.2vw,29px);line-height:1.5;letter-spacing:-.018em}
+.fala.nos .texto{color:var(--azul);border-left:3px solid var(--azul);padding-left:20px;margin-left:-23px;font-size:clamp(19px,1.8vw,23px)}
+.texto img{display:block;width:100%;max-width:300px;height:150px;object-fit:cover;border-radius:6px;margin-top:12px}
+mark{background:linear-gradient(transparent 12%,var(--c) 12% 92%,transparent 92%) 0 0/0 100% no-repeat;color:inherit;padding:0 2px;animation:grifa .7s .35s ease forwards;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer}
+mark.aceso{outline:2.5px solid var(--tinta)}
+@keyframes grifa{to{background-size:100% 100%}}
+.assunto{--c:var(--assunto)}.dado{--c:var(--dado)}.sente{--c:var(--humor)}.prazo{--c:var(--prazo)}
+.notas{display:flex;flex-direction:column;gap:7px;padding-top:6px;align-items:flex-start}
+.notas button{text-align:left;font-size:13px;line-height:1.35;border-left:6px solid var(--c);padding:1px 0 1px 10px;animation:entra .5s .7s ease both}
+.notas button b{display:block;font-size:11px;color:var(--cinza);font-weight:600}
+.notas button:hover,.notas button.aceso{background:var(--c)}
+.digitando .texto{display:flex;gap:6px;align-items:center;height:36px}
+.digitando i{width:9px;height:9px;border-radius:50%;background:var(--cinza);animation:pula 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pula{40%{transform:translateY(-7px);opacity:.4}}
+.fecho{display:grid;grid-template-columns:130px minmax(0,1fr) 300px;column-gap:28px;margin-top:20px;animation:entra .6s ease both}
+.fecho section{grid-column:2/4;background:var(--tinta);color:var(--papel);padding:28px 32px;border-radius:6px}
+.fecho h2{font-size:34px;letter-spacing:-.03em;line-height:1.1}
+.fecho dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:20px 0}
+.fecho dt{color:#bfb9a8;font-size:12px}.fecho dd{font-size:16px;font-weight:600}
+.bt{border-radius:99px;padding:10px 20px;font-weight:700;border:1.5px solid currentColor}
+.bt.amarelo{background:var(--assunto);border-color:var(--assunto);color:var(--tinta)}
+.fecho .acoes{display:flex;gap:10px;flex-wrap:wrap}
+
+.mesa{position:sticky;bottom:0;background:var(--tinta);color:var(--papel);padding:14px 40px 18px;z-index:4}
+.mesa>div{max-width:1200px;margin:auto}
+.mesa .rotulo{font-size:12px;color:#bfb9a8;margin-bottom:8px}
+.sugestoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sugestoes button{text-align:left;border:1px solid #4a4638;border-radius:6px;padding:10px 14px;font-size:14px;line-height:1.4}
+.sugestoes button:hover{border-color:var(--assunto);background:#262318}
+.mesa form{display:flex;gap:8px}.mesa form[hidden]{display:none}
+.mesa input{flex:1;min-width:0;background:#262318;border:1px solid #4a4638;border-radius:99px;padding:11px 18px;color:var(--papel)}
+.mesa input::placeholder{color:#a8a290}
+.mesa :focus-visible{outline-color:var(--assunto)}
+.mesa :disabled{opacity:.4;cursor:default}
+
+@media(max-width:900px){
+header{grid-template-columns:minmax(0,1fr);gap:0;padding:0}.marca{padding:12px 16px 8px}
+.casos{justify-content:flex-start;border-top:1px solid var(--fio)}.casos button{min-width:0;flex:none;padding:8px 28px 8px 16px;border-left:0;border-right:1px solid var(--fio)}.casos button span{display:none}.casos button i{top:15px;right:12px}
+.leitura{padding:10px 16px;gap:18px}.leitura .alvo{display:none}.humor{margin-left:0;width:100%;justify-content:space-between}.humor svg{width:150px;height:30px}
+header{position:static}
+main{padding:16px 16px 24px}
+.reserva,.fala,.fecho{display:block}.fala{padding:12px 0}
+.quem{text-align:left;padding:0 0 4px;display:flex;gap:8px;align-items:baseline}
+.fala.nos .texto{margin-left:0;padding-left:14px}
+.texto img{height:150px}
+.notas{flex-direction:row;flex-wrap:wrap;gap:6px;padding-top:10px}
+.notas button{font-size:12px;border-left:0;background:var(--c);padding:3px 9px;border-radius:3px}.notas button b{display:none}
+.fecho section{padding:22px}.fecho h2{font-size:27px}.fecho dl{grid-template-columns:1fr;gap:10px}
+.mesa{padding:10px 12px 12px}.mesa .rotulo{display:none}
+.sugestoes{display:flex;overflow-x:auto;scrollbar-width:none}.sugestoes button{flex:0 0 78%;font-size:13px}
+.mesa .bt{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-delay:0s!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <main class="app">
-    <aside class="side"><div class="brand">entrelinhas<i></i></div><div class="workspace">Espaço de trabalho<strong>Casa &amp; Companhia⌄</strong></div><nav class="nav"><button class="active">▣ Caixa de entrada <span class="pill">8</span></button><button>◷ Em andamento <span>14</span></button><button>✓ Resolvidos</button><button>☆ Favoritos</button></nav><div class="workspace">Canais</div><nav class="nav"><button>▣ Mensagens <span>18</span></button><button>◉ E-mail</button><button>◌ Formulários</button></nav><div class="side-foot"><span class="avatar">AM</span> Ana Martins<br><small>Disponível agora</small></div></aside>
-    <section class="queue"><header class="queue-head"><h1>Caixa de entrada</h1><p>18 conversas aguardando atenção</p><label class="search">⌕ <input id="search" placeholder="Buscar por nome ou assunto" /></label><div class="filters"><button class="filter on" data-filter="all">Todas</button><button class="filter" data-filter="urgent">Prioridade</button><button class="filter" data-filter="open">Não atribuídas</button></div></header><div class="thread-list" id="threadList"></div></section>
-    <section class="chat"><header class="chat-head"><div><h2 id="chatName">Mariana Lopes</h2><p id="chatSubject">Pedido #1048 · Atualização de entrega</p></div><div class="actions"><button class="icon-btn" id="resolve">✓ Resolver</button><button class="icon-btn" id="more">•••</button></div></header><div class="chat-body" id="chatBody"><section class="context-card" aria-label="Contexto da central de atendimento"><div><span>Central de relacionamento</span><h3>Conversas, canais e histórico em uma só visão</h3></div></section></div><footer class="composer"><p class="note">Resposta preparada — o envio depende da integração do canal.</p><div class="compose-row"><input id="messageInput" placeholder="Escreva uma resposta..." /><button class="send" id="send">Enviar ↗</button></div></footer></section>
-    <aside class="details"><h3>Detalhes do contato</h3><div class="contact"><div class="avatar big" id="contactInitials">ML</div><strong id="contactName">Mariana Lopes</strong><span>Cliente desde mai. 2024</span></div><section class="detail-section"><h4>Responsável</h4><button class="assign" id="assign">Ana Martins <span style="float:right">⌄</span></button></section><section class="detail-section"><h4>Status e prioridade</h4><div class="select-like"><span id="statusText">Em atendimento</span><button class="priority" id="priority">Alta</button></div></section><section class="detail-section"><h4>Tags</h4><div class="tag-list" id="tagList"><button>Entrega</button><button>Pedido #1048</button><button id="addTag">+ adicionar</button></div></section><section class="detail-section"><h4>Histórico</h4><div class="timeline"><div><b>Hoje, 10:42</b><br>Conversa atribuída a Ana</div><div><b>Hoje, 10:39</b><br>Mensagem recebida via WhatsApp</div><div><b>Ontem, 16:12</b><br>Pedido atualizado no sistema</div></div></section></aside>
-  </main><div class="toast" id="toast"></div>
-  <script>
-    const threads=[
-      {name:'Mariana Lopes',initials:'ML',subject:'Pedido #1048 · Atualização de entrega',preview:'Oi! Vocês conseguem confirmar se meu pedido sai hoje?',when:'10:39',tags:['Entrega','Pedido #1048'],priority:'Alta',type:'urgent',messages:[['Oi, Mariana! Vi que meu pedido ainda aparece em separação. Ele sai hoje?',false,'10:39'],['Olá, Mariana! Obrigado por chamar. Vou verificar com a expedição agora mesmo.',true,'10:42'],['Perfeito, fico no aguardo. Preciso receber até amanhã.',false,'10:43']]},
-      {name:'Roberto Costa',initials:'RC',subject:'Dúvida sobre garantia',preview:'Comprei o item há duas semanas e preciso de ajuda.',when:'09:58',tags:['Garantia'],priority:'Normal',type:'open',messages:[['Olá! Posso usar a garantia se o produto apresentar defeito?',false,'09:58'],['Oi, Roberto! Sim. Vou te explicar como abrir a solicitação.',true,'10:01']]},
-      {name:'Camila Nunes',initials:'CN',subject:'Troca de endereço',preview:'Consigo alterar o endereço antes do envio?',when:'09:21',tags:['Pedido'],priority:'Normal',type:'open',messages:[['Bom dia, preciso trocar o endereço de entrega do meu pedido.',false,'09:21']]},
-      {name:'Felipe Araujo',initials:'FA',subject:'Cupom não aplicado',preview:'O desconto não aparece no carrinho.',when:'Ontem',tags:['Pagamento'],priority:'Baixa',type:'all',messages:[['Meu cupom de boas-vindas não está funcionando.',false,'Ontem']]}
-    ]; let current=0;
-    const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-    function renderList(filter='all',query=''){const list=document.getElementById('threadList');const items=threads.filter(t=>(filter==='all'||t.type===filter)&&(t.name+t.subject).toLowerCase().includes(query.toLowerCase()));list.innerHTML=items.map(t=>{let i=threads.indexOf(t);return `<button class="thread ${i===current?'selected':''}" data-i="${i}"><div class="thread-top"><span class="customer">${t.name}</span><span class="when">${t.when}</span></div><div class="subject">${t.subject}</div><div class="preview">${t.preview}</div><div class="badges">${t.tags.slice(0,2).map((x,n)=>`<span class="tag ${t.priority==='Alta'&&n===0?'hot':''}">${x}</span>`).join('')}</div></button>`}).join('')||'<p style="padding:24px;color:#7a847f">Nenhuma conversa encontrada.</p>';list.querySelectorAll('.thread').forEach(b=>b.onclick=()=>{current=+b.dataset.i;render();});}
-    function renderChat(){let t=threads[current];document.getElementById('chatName').textContent=t.name;document.getElementById('chatSubject').textContent=t.subject;document.getElementById('contactName').textContent=t.name;document.getElementById('contactInitials').textContent=t.initials;document.getElementById('priority').textContent=t.priority;document.getElementById('tagList').innerHTML=t.tags.map(x=>`<button>${x}</button>`).join('')+'<button id="addTag">+ adicionar</button>';document.getElementById('chatBody').innerHTML='<div class="date">Hoje</div>'+t.messages.map(([text,you,time])=>`<div class="message ${you?'you':''}"><div class="bubble">${esc(text)}</div><div class="meta">${you?'Ana · ':''}${time}</div></div>`).join('')+'<div class="event">Atendimento iniciado por Ana Martins</div>';document.getElementById('chatBody').scrollTop=9999;document.getElementById('addTag').onclick=()=>{let tag=prompt('Nova tag:');if(tag){t.tags.push(tag);renderChat();toast('Tag adicionada à conversa.')}}}
-    function render(){renderList(document.querySelector('.filter.on').dataset.filter,document.getElementById('search').value);renderChat()}
-    function toast(text){let e=document.getElementById('toast');e.textContent=text;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)}
-    document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelector('.filter.on').classList.remove('on');b.classList.add('on');renderList(b.dataset.filter,document.getElementById('search').value)});document.getElementById('search').oninput=e=>renderList(document.querySelector('.filter.on').dataset.filter,e.target.value);document.getElementById('send').onclick=send;document.getElementById('messageInput').onkeydown=e=>{if(e.key==='Enter')send()};function send(){let input=document.getElementById('messageInput'),text=input.value.trim();if(!text)return;threads[current].messages.push([text,true,new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})]);threads[current].preview=text;input.value='';render();toast('Resposta adicionada à simulação.')}document.getElementById('resolve').onclick=()=>{document.getElementById('statusText').textContent='Resolvido';toast('Conversa marcada como resolvida.')}document.getElementById('assign').onclick=e=>{e.currentTarget.innerHTML='Bruno Costa <span style="float:right">⌄</span>';toast('Conversa encaminhada para Bruno Costa.')}document.getElementById('priority').onclick=()=>{let t=threads[current];t.priority=t.priority==='Alta'?'Normal':'Alta';renderChat();toast('Prioridade atualizada.')}document.getElementById('more').onclick=()=>toast('Ações adicionais: mesclar, bloquear ou exportar conversa.');render();
-    threads.forEach((t,i)=>{t.resolved=false;t.favorite=i===0;t.channel=['mensagens','email','formularios','mensagens'][i]});let corporateFilter='inbox';const sideButtons=[...document.querySelectorAll('.side .nav button')];const queueTitle=document.querySelector('.queue-head h1'),queueSubtitle=document.querySelector('.queue-head p');const viewNames=['Caixa de entrada','Em andamento','Resolvidos','Favoritos','Mensagens','E-mail','Formulários'];function visibleThread(t){if(corporateFilter==='inbox')return !t.resolved;if(corporateFilter==='work')return !t.resolved&&t.type!=='open';if(corporateFilter==='resolved')return t.resolved;if(corporateFilter==='favorite')return t.favorite;return t.channel===corporateFilter}renderList=function(filter='all',query=''){const list=document.getElementById('threadList');const items=threads.filter(t=>visibleThread(t)&&(filter==='all'||t.type===filter)&&(t.name+t.subject).toLowerCase().includes(query.toLowerCase()));list.innerHTML=items.map(t=>{let i=threads.indexOf(t);return `<button class="thread ${i===current?'selected':''}" data-i="${i}"><div class="thread-top"><span class="customer">${t.name}</span><span class="when">${t.when}</span></div><div class="subject">${t.subject}</div><div class="preview">${t.preview}</div><div class="badges">${t.tags.slice(0,2).map((x,n)=>`<span class="tag ${t.priority==='Alta'&&n===0?'hot':''}">${x}</span>`).join('')}</div></button>`}).join('')||'<p style="padding:24px;color:#7a847f">Nenhuma conversa nesta visão.</p>';list.querySelectorAll('.thread').forEach(b=>b.onclick=()=>{current=+b.dataset.i;render()})};render=function(){renderList(document.querySelector('.filter.on').dataset.filter,document.getElementById('search').value);renderChat()};sideButtons.forEach((button,index)=>button.addEventListener('click',()=>{corporateFilter=['inbox','work','resolved','favorite','mensagens','email','formularios'][index];sideButtons.forEach(b=>b.classList.remove('active'));button.classList.add('active');queueTitle.textContent=viewNames[index];queueSubtitle.textContent=index===2?'Conversas concluídas pela equipe.':index>3?'Atendimentos filtrados por canal.':'Fila operacional da equipe.';render()}));document.getElementById('resolve').onclick=()=>{threads[current].resolved=!threads[current].resolved;document.getElementById('statusText').textContent=threads[current].resolved?'Resolvido':'Em atendimento';render();toast(threads[current].resolved?'Conversa marcada como resolvida.':'Conversa reaberta.')};
-  </script>
+<header>
+  <a class="marca" href="../../" title="Voltar ao portfólio">entre<em>linhas</em></a>
+  <div class="casos" role="tablist" aria-label="Conversas abertas" id="casos"></div>
+</header>
+<div class="leitura">
+  <div><span>Urgência</span><b id="urgencia"></b></div>
+  <div><span>Vai para</span><b id="destino"></b></div>
+  <div class="alvo"><span id="rotTempo">Responder em</span><b id="relogio"></b></div>
+  <div class="humor">
+    <div><span>Humor de quem escreve</span><b id="humorTxt" aria-live="polite"></b></div>
+    <svg id="curva" viewBox="0 0 230 42" aria-hidden="true"></svg>
+    <button class="pausa" id="pausa" aria-pressed="false">Pausar</button>
+  </div>
+</div>
+<main id="roteiro" aria-live="polite" aria-label="Conversa"></main>
+<div class="mesa">
+  <div>
+    <p class="rotulo" id="rotulo"></p>
+    <div class="sugestoes" id="sugestoes"></div>
+    <form id="form"><label class="so-leitor" for="resposta">Sua resposta</label><input id="resposta" autocomplete="off" maxlength="220" placeholder="Ou escreva com as suas palavras"><button class="bt amarelo" id="enviar">Enviar</button></form>
+  </div>
+</div>
+
+<script>
+/* Marcação das falas: [trecho|tipo|leitura] */
+const CASOS = [
+{ id:'remarca', nome:'Lúcia Ferraz', assunto:'Quer mudar a data', destino:'Reservas', humor:55, foto:'../../assets/vale-casa-publica-v1.jpg', casa:'Casa do Ipê', dados:'Reserva 3318 · 12 a 15 de dezembro · 6 pessoas', prazo:240,
+  abre:['Oi! Fiz uma reserva e vou precisar [mudar a data|assunto|Remarcação]. A minha mãe [operou ontem|sente|Motivo de saúde] e não consigo ir [dia 12|prazo|Faltam 15 dias].','É a [reserva 3318|dado|Reserva localizada], daquela casa com a árvore na frente.'],
+  anexo:true,
+  passos:[
+   {op:[['Lúcia, melhoras para a sua mãe. Achei a reserva 3318. Para quando você quer levar?',1],['Preciso do número da reserva para ajudar.',-1],['Vou verificar e retorno.',0]],
+    vem:{1:['Obrigada. Pensei no [fim de semana de 16 de janeiro|prazo|Nova data pedida]. [Tem como?|assunto|Quer confirmação]'],0:['Tá. Queria [16 de janeiro|prazo|Nova data pedida], [consegue me dizer hoje?|sente|Está com pressa]'],'-1':['[Acabei de mandar o número.|sente|Não foi lida] É 3318.']}},
+   {op:[['A casa está livre de 16 a 19 de janeiro. Troco sem taxa, e o valor continua o mesmo.',1],['Em janeiro é alta temporada, tem diferença de preço.',-1],['Está livre. Quer que eu troque agora?',1]],
+    vem:{1:['[Perfeito, pode trocar!|assunto|Aceitou a nova data] Vocês me mandam a [confirmação por e-mail?|dado|Pede comprovante]'],'-1':['Mas [não fui eu que escolhi ter uma cirurgia na família|sente|Sentiu cobrança]. [Tem como rever?|assunto|Pede exceção]']}},
+   {op:[['Feito. A confirmação com as novas datas já foi para o seu e-mail.',1],['Depois o setor responsável envia.',-1]],
+    vem:{1:['Chegou aqui. [Muito obrigada pelo carinho.|sente|Satisfeita]'],'-1':['[Depois quando?|sente|Quer prazo] Preciso disso por escrito.']}}
+  ]},
+{ id:'cobranca', nome:'Caio Antunes', assunto:'Cobrado duas vezes', destino:'Financeiro', humor:78, foto:'../../assets/vale-apartamento-publico-v1.jpg', casa:'Loft Mirante', dados:'Reserva 3341 · 4 a 6 de dezembro · 2 pessoas', prazo:120,
+  abre:['Boa tarde. Fui [cobrado duas vezes|assunto|Cobrança duplicada] no cartão: [R$ 1.180 e R$ 1.180|dado|Valor igual ao da reserva].','Isso é [um absurdo|sente|Muito irritado]. Preciso resolver [antes da fatura fechar na segunda|prazo|Prazo: segunda-feira].'],
+  passos:[
+   {op:[['Caio, entendo o susto. Estou abrindo os dois lançamentos da reserva 3341 agora.',1],['Isso costuma ser erro do banco.',-1],['Pode me mandar o comprovante?',0]],
+    vem:{1:['Ok. [Aguardo.|sente|Baixou o tom]'],0:['Está aí: duas linhas de [R$ 1.180|dado|Confere com o relato], mesmo dia, [mesmo horário|dado|Indício de duplicidade].'],'-1':['[Não é o banco.|sente|Sentiu descaso] São [duas cobranças de vocês|assunto|Quer responsável].']}},
+   {op:[['Confirmei: uma cobrança foi duplicada. Já pedi o estorno de R$ 1.180 e mando o protocolo.',1],['O estorno leva até 60 dias.',-1]],
+    vem:{1:['Certo. [Aparece nesta fatura?|prazo|Preocupado com o fechamento]'],'-1':['[60 dias?|sente|Voltou a irritar] A fatura fecha [segunda|prazo|Prazo: segunda-feira].']}},
+   {op:[['O cancelamento foi pedido antes do fechamento. Protocolo 90412, e eu confiro com você na segunda.',1],['Aí depende da operadora.',-1]],
+    vem:{1:['Anotado o [90412|dado|Protocolo entregue]. [Valeu por resolver.|sente|Satisfeito]'],'-1':['[Então não resolveu nada.|sente|Risco de contestação]']}}
+  ]},
+{ id:'entrada', nome:'Dani Rocha', assunto:'Na porta sem senha', destino:'Operação local', humor:70, foto:'../../assets/casa-origem-interno-publico-v1.jpg', casa:'Casa Origem do Vale', dados:'Reserva 3296 · entrada hoje · 4 pessoas', prazo:60,
+  abre:['Oi, [estou na porta|prazo|Está no local agora] e [a senha não funciona|assunto|Falha no acesso].','Já tentei [três vezes|dado|Fechadura pode travar] e [está começando a chover|sente|Urgência real].'],
+  passos:[
+   {op:[['Dani, vi aqui. Espere um minuto antes de digitar de novo. A senha nova é 4827#.',1],['Você conferiu o e-mail de confirmação?',-1],['Vou chamar o caseiro.',0]],
+    vem:{1:['[Abriu!|sente|Aliviada] Obrigada. Onde fica o [registro de água?|assunto|Nova dúvida]'],0:['Quanto tempo ele demora? [Estou com criança no carro.|sente|Urgência maior]'],'-1':['[Claro que conferi.|sente|Perdeu a paciência] [Preciso entrar agora.|prazo|Imediato]']}},
+   {op:[['Fica embaixo da pia da área de serviço, porta da esquerda. Qualquer coisa, me chame aqui.',1],['Isso está no manual da casa.',-1]],
+    vem:{1:['Achei. [Vocês são rápidos.|sente|Satisfeita]'],'-1':['[Não vi manual nenhum.|sente|Frustrada] Pode só me dizer?']}}
+  ]}
+];
+
+const $ = id => document.getElementById(id);
+const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ROTULO = {assunto:'Assunto',dado:'Dado',sente:'Sentimento',prazo:'Prazo'};
+let atual = 0, pausado = false, marcaId = 0;
+const estados = CASOS.map(c => ({falas:[], passo:0, fila:c.abre.map((t,i) => ({t, foto:c.anexo && i === c.abre.length-1 ? c.foto : null})), humor:c.humor, curva:[c.humor], fim:false, resta:c.prazo, usadas:[], min:0, digitando:false, iniciado:false}));
+const E = () => estados[atual], C = () => CASOS[atual];
+const hora = e => `14:${String(2+e.min).padStart(2,'0')}`;
+
+function converte(t){
+  const notas = [];
+  const html = esc(t).replace(/\[([^|\]]+)\|(\w+)\|([^\]]+)\]/g, (_,trecho,tipo,nota) => {
+    const id = ++marcaId; notas.push({id,tipo,nota});
+    return `<mark class="${tipo}" data-m="${id}" tabindex="0" role="button" aria-label="${trecho}. Leitura: ${nota}">${trecho}</mark>`;
+  });
+  return {html, notas};
+}
+
+function htmlFala(f){
+  return `<article class="fala${f.nos?' nos':''}">
+    <div class="quem"><b>${f.nos?'Você':esc(f.nome)}</b><span>${f.hora}</span></div>
+    <div class="texto">${f.html}${f.foto?`<img src="${f.foto}" alt="Foto da casa enviada na conversa">`:''}</div>
+    <div class="notas">${f.notas.map(n => `<button class="${n.tipo}" data-n="${n.id}"><b>${ROTULO[n.tipo]}</b>${esc(n.nota)}</button>`).join('')}</div>
+  </article>`;
+}
+
+function mostraFim(){
+  const e = E(), c = C(), bom = e.humor <= 45;
+  return `<div class="fecho"><section>
+    <h2>${bom ? 'Resolvido, e a pessoa saiu bem.' : 'Resolvido, mas vale um retorno amanhã.'}</h2>
+    <dl><div><dt>Resumo para ${c.destino}</dt><dd>${esc(c.assunto)} · ${esc(c.dados.split(' · ')[0])}</dd></div>
+    <div><dt>Humor</dt><dd>começou ${nomeHumor(c.humor).toLowerCase()}, terminou ${nomeHumor(e.humor).toLowerCase()}</dd></div>
+    <div><dt>Respostas enviadas</dt><dd>${e.usadas.length}</dd></div></dl>
+    <div class="acoes"><button class="bt amarelo" id="proxima">Próxima conversa</button><button class="bt" id="refazer">Refazer esta</button></div>
+  </section></div>`;
+}
+
+function desenha(){
+  const c = C(), e = E();
+  $('roteiro').innerHTML = `<div class="reserva"><figure><img src="${c.foto}" alt=""><div><b>${c.casa}</b><span>${c.dados}</span></div></figure></div>`
+    + e.falas.map(htmlFala).join('') + (e.fim ? mostraFim() : '');
+  painel();
+}
+
+const nomeHumor = h => h >= 75 ? 'Irritado' : h >= 55 ? 'Tenso' : h >= 35 ? 'Atento' : 'Tranquilo';
+function painel(){
+  const e = E(), c = C();
+  const u = e.fim ? 'Encerrada' : (e.humor >= 65 || e.resta < 90) ? 'Alta' : 'Média';
+  $('urgencia').textContent = u; $('urgencia').className = u === 'Alta' ? 'alta' : '';
+  $('destino').textContent = c.destino;
+  $('humorTxt').textContent = nomeHumor(e.humor);
+  relogio();
+  const n = Math.max(6, e.curva.length-1), pts = e.curva.map((h,i) => [i/n*220+5, 38-h/100*34]);
+  $('curva').innerHTML = `<line x1="0" x2="230" y1="20" y2="20" stroke="#ddd5c2" stroke-dasharray="3 4"/><polyline fill="none" stroke="#16140f" stroke-width="2.5" stroke-linejoin="round" points="${pts.join(' ')}"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="5" fill="${e.humor>=55?'#e8556f':'#3c9a4a'}"/>`;
+  $('casos').innerHTML = CASOS.map((k,i) => `<button role="tab" aria-selected="${i===atual}" data-caso="${i}"><b>${k.nome}</b><span>${k.assunto}</span><i class="${estados[i].fim?'ok':''}"></i><span class="so-leitor">${estados[i].fim?'resolvida':'aberta'}</span></button>`).join('');
+  const livre = !e.fim && !e.fila.length;
+  const passo = c.passos[e.passo];
+  $('rotulo').textContent = e.fim ? 'Conversa encerrada.' : livre ? 'Escolha a resposta e veja como a pessoa reage' : `${c.nome.split(' ')[0]} está escrevendo`;
+  $('sugestoes').innerHTML = (e.fim || !passo) ? '' : passo.op.map(([t],i) => e.usadas.includes(e.passo+'.'+i) ? '' : `<button data-op="${i}"${livre?'':' disabled'}>${t}</button>`).join('');
+  $('resposta').disabled = $('enviar').disabled = !livre;
+  $('form').hidden = e.fim;
+  $('sugestoes').scrollLeft = 0;
+}
+function relogio(){
+  const e = E(), s = Math.max(0,e.resta);
+  $('rotTempo').textContent = e.fim ? 'Tempo' : 'Responder em';
+  $('relogio').textContent = e.fim ? 'No prazo' : `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+
+const rola = () => scrollTo({top:document.body.scrollHeight, behavior:calmo?'auto':'smooth'});
+
+/** Entrega, uma a uma, as mensagens que a pessoa ainda vai mandar. */
+function toca(i){
+  const e = estados[i];
+  if(pausado || e.digitando || !e.fila.length) return;
+  e.digitando = true;
+  if(i === atual){
+    $('roteiro').insertAdjacentHTML('beforeend', `<article class="fala digitando"><div class="quem"><b>${CASOS[i].nome}</b></div><div class="texto" aria-label="Digitando"><i></i><i></i><i></i></div></article>`);
+    if(e.falas.length) rola();
+    painel();
+  }
+  setTimeout(() => {
+    e.digitando = false;
+    if(pausado){ if(i === atual) desenha(); return; }
+    const m = e.fila.shift(), c = CASOS[i], r = converte(m.t);
+    e.falas.push({nome:c.nome, hora:hora(e), ...r, foto:m.foto});
+    e.min++;
+    const sentiu = r.notas.some(n => n.tipo === 'sente');
+    if(e.falas.length > 1 && sentiu) e.curva.push(e.humor);
+    if(!e.fila.length && e.passo >= c.passos.length) e.fim = true;
+    if(i === atual){
+      const antes = scrollY;
+      $('roteiro').querySelector('.digitando')?.remove();
+      $('roteiro').insertAdjacentHTML('beforeend', htmlFala(e.falas.at(-1)) + (e.fim ? mostraFim() : ''));
+      painel();
+      if(e.falas.length > c.abre.length) rola(); else scrollTo(0,antes);
+    } else painel();
+    setTimeout(() => toca(i), 500);
+  }, calmo ? 80 : 1100);
+}
+
+function responde(texto, tom, indice){
+  const e = E(), c = C(), i = atual;
+  if(e.fim || e.fila.length) return;
+  const passo = c.passos[e.passo];
+  const f = {nos:true, nome:'Você', hora:hora(e), html:esc(texto), notas:[]};
+  e.min++; e.falas.push(f);
+  if(indice !== null) e.usadas.push(e.passo+'.'+indice); else e.usadas.push('livre'+e.min);
+  e.humor = Math.max(8, Math.min(98, e.humor + (tom > 0 ? -18 : tom < 0 ? 17 : -3)));
+  e.curva.push(e.humor);
+  e.resta = c.prazo;
+  const reacao = passo.vem[tom] || passo.vem[1];
+  e.fila = reacao.map(t => ({t}));
+  /* resposta ruim mantém a mesma pergunta em aberto */
+  if(tom >= 0 || !passo.vem['-1']) e.passo++;
+  $('roteiro').insertAdjacentHTML('beforeend', htmlFala(f));
+  painel(); rola();
+  setTimeout(() => toca(i), 400);
+}
+
+/** Lê o tom de um texto livre por palavras simples. */
+function tomDe(t){
+  const s = t.toLowerCase();
+  if(/depende|manual|erro do banco|não é com|não posso|não tem como|aguarde|já foi informado/.test(s)) return -1;
+  if(/desculp|entendo|sinto|melhoras|obrigad|já |agora|resolv|confirm|pronto|feito|troco|estorn|senha/.test(s)) return 1;
+  return 0;
+}
+
+$('sugestoes').onclick = ev => {
+  const b = ev.target.closest('[data-op]'); if(!b) return;
+  const i = +b.dataset.op, [t,tom] = C().passos[E().passo].op[i];
+  responde(t, tom, i);
+};
+$('form').onsubmit = ev => {
+  ev.preventDefault();
+  const t = $('resposta').value.trim(); if(!t) return;
+  $('resposta').value = ''; responde(t, tomDe(t), null);
+};
+function abre(i){
+  atual = i; desenha(); scrollTo(0,0); toca(i);
+}
+$('casos').onclick = ev => {
+  const b = ev.target.closest('[data-caso]'); if(!b) return;
+  abre(+b.dataset.caso); $('casos').querySelector(`[data-caso="${atual}"]`).focus({preventScroll:true});
+};
+$('pausa').onclick = () => {
+  pausado = !pausado; $('pausa').textContent = pausado ? 'Continuar' : 'Pausar'; $('pausa').setAttribute('aria-pressed',pausado);
+  if(!pausado) toca(atual);
+};
+function acende(id, sim){ document.querySelectorAll(`[data-m="${id}"],[data-n="${id}"]`).forEach(el => el.classList.toggle('aceso', sim)); }
+const alvo = ev => ev.target.closest?.('[data-m],[data-n]');
+['mouseover','focusin'].forEach(n => $('roteiro').addEventListener(n, ev => { const a = alvo(ev); if(a) acende(a.dataset.m || a.dataset.n, true); }));
+['mouseout','focusout'].forEach(n => $('roteiro').addEventListener(n, ev => { const a = alvo(ev); if(a) acende(a.dataset.m || a.dataset.n, false); }));
+$('roteiro').onclick = ev => {
+  if(ev.target.id === 'proxima'){ const n = estados.findIndex((e,i) => !e.fim && i !== atual); return abre(n < 0 ? (atual+1)%CASOS.length : n); }
+  if(ev.target.id === 'refazer'){
+    const c = C();
+    estados[atual] = {falas:[], passo:0, fila:c.abre.map((t,i) => ({t, foto:c.anexo && i === c.abre.length-1 ? c.foto : null})), humor:c.humor, curva:[c.humor], fim:false, resta:c.prazo, usadas:[], min:0, digitando:false};
+    return abre(atual);
+  }
+  const a = alvo(ev);
+  if(a){ const id = a.dataset.m || a.dataset.n; const par = document.querySelector(a.dataset.m ? `[data-n="${id}"]` : `[data-m="${id}"]`); acende(id,true); par.focus(); }
+};
+setInterval(() => { if(pausado) return; estados.forEach(e => { if(!e.fim && !e.fila.length && e.resta > 0) e.resta--; }); relogio(); }, 1000);
+
+/* a primeira conversa já abre com a primeira mensagem lida */
+(function(){
+  const e = E(), m = e.fila.shift();
+  e.falas.push({nome:C().nome, hora:hora(e), ...converte(m.t)}); e.min++;
+  desenha(); toca(0);
+})();
+</script>
 </body>
 </html>
