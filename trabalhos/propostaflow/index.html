@@ -3,336 +3,432 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Acordo · Propostas comerciais</title>
+<title>Acordo · A proposta se escreve aqui</title>
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--mata:#0b3b2c;--mata2:#125440;--osso:#f3efe6;--folha:#fff;--tinta:#17211c;--cinza:#4c5750;--risco:#d9d3c5;--caqui:#c43f12;--menta:#bfe8d2;--alerta:#a8241c}
+:root{--mesa:#c9c6bd;--papel:#fffdf8;--tinta:#1d1a16;--cinza:#655f55;--linha:#e4ded1;--vinho:#7c1f3c;--marca:#ffe58a;--serif:Newsreader,Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--osso);color:var(--tinta);font:500 15px/1.55 Figtree,system-ui,sans-serif;padding-bottom:104px;overflow-wrap:anywhere;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid var(--caqui);outline-offset:3px}
-h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.015em}
-header{max-width:1200px;margin:auto;padding:24px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.marca{font:600 32px/1 Fraunces,Georgia,serif;letter-spacing:-.04em;color:var(--mata)}.marca::after{content:'.';color:var(--caqui)}
-.bt{background:var(--caqui);color:#fff;font-weight:700;border-radius:99px;padding:12px 22px;white-space:nowrap}.bt:hover{background:#9f310b}
-.bt.verde{background:var(--mata)}.bt.verde:hover{background:var(--mata2)}
-.bt.linha{background:transparent;color:var(--mata);box-shadow:inset 0 0 0 1.5px var(--mata)}.bt.linha:hover{background:var(--mata);color:#fff}
-.bt:disabled{background:var(--risco);color:var(--cinza);cursor:default;box-shadow:none}
-.link{font-weight:700;color:var(--mata);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--caqui);padding:6px 0}
-nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;background:var(--mata);padding:7px;border-radius:99px;box-shadow:0 18px 40px #0b3b2c55;z-index:5;width:max-content;max-width:calc(100vw - 16px)}
-nav button{color:#e4f1ea;font-weight:700;padding:11px 22px;border-radius:99px}nav button.on{background:var(--osso);color:var(--mata)}
-main{max-width:1200px;margin:auto;padding:0 32px}
-.titulo{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:24px 0 32px}
-.titulo h1{font-size:clamp(36px,5vw,60px)}.titulo p{color:var(--cinza);font-size:17px;margin-top:8px}
+html{scroll-behavior:smooth}
+body{background:var(--mesa);color:var(--tinta);font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--vinho);outline-offset:3px}
+[hidden]{display:none!important}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-.destaque{background:var(--mata);color:#fff;border-radius:28px;padding:clamp(26px,5vw,56px);display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:end}
-.destaque h1{font-size:clamp(26px,3.2vw,38px);font-weight:500;text-wrap:balance}
-.destaque h1 b{display:block;font-size:clamp(52px,9vw,116px);font-weight:600;color:var(--menta);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
-.proxima{border-top:2px solid var(--menta);padding-top:18px}.proxima p{margin:4px 0 16px;color:#e4f1ea}.proxima h2{font-size:25px}
-.abas{display:flex;gap:26px;flex-wrap:wrap;margin:40px 0 0;border-bottom:2px solid var(--tinta)}
-.abas button{padding:0 0 12px;font-weight:700;color:var(--cinza);border-bottom:5px solid transparent;margin-bottom:-3px}.abas button.on{color:var(--tinta);border-color:var(--caqui)}
-.linha-prop{display:grid;grid-template-columns:1.5fr 1.3fr 150px 150px;gap:20px;align-items:center;width:100%;text-align:left;padding:22px 12px;border-bottom:1px solid var(--risco)}
-.linha-prop:hover{background:var(--folha)}
-.linha-prop .serif{font-size:25px}.linha-prop small{display:block;color:var(--cinza);font-size:13px}.linha-prop .valor{text-align:right;font-size:23px}
-.selo{justify-self:start;display:inline-block;font-size:13px;font-weight:800;padding:4px 12px;border-radius:99px;background:#e6e1d4;color:#453f31;white-space:nowrap}
-.selo.enviada{background:#ffe7ad;color:#5f4200}.selo.ajuste{background:#ffd9cc;color:#87270a}.selo.aprovada{background:var(--menta);color:#063b28}
-.vazio{padding:32px 12px;color:var(--cinza)}
+.topo{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px 28px;background:var(--tinta);color:var(--papel)}
+.marca{font:italic 400 30px/1 var(--serif);letter-spacing:-.02em;justify-self:start}
+.doc-id{text-align:center;line-height:1.3;font-size:13px;color:#c9c3b6}
+.doc-id b{display:block;color:var(--papel);font-size:14px}
+.acoes{display:flex;gap:8px;justify-self:end;align-items:center}
+.bt{padding:9px 18px;border-radius:99px;font-weight:600;font-size:14px;border:1px solid transparent;white-space:nowrap}
+.bt.claro{background:var(--papel);color:var(--tinta)}
+.bt.fio{border-color:#ffffff55}.bt.fio:hover{border-color:#fff}
+.bt.vinho{background:var(--vinho);color:#fff}
+.bt.contorno{border-color:var(--tinta)}.bt.contorno:hover{background:var(--tinta);color:var(--papel)}
+.bt:disabled{opacity:.45;cursor:default}
 
-.barra{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
-.barra .acoes{display:flex;gap:10px;flex-wrap:wrap}
-.troca{display:none;background:#e6e1d4;border-radius:99px;padding:5px;margin-bottom:18px}.troca button{flex:1;padding:9px;border-radius:99px;font-weight:700}.troca button.on{background:var(--folha);box-shadow:0 2px 8px #0002}
-.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}
-label{display:block;font-weight:700;font-size:14px;margin-bottom:16px}
-input,select,textarea{display:block;width:100%;min-width:0;margin-top:6px;background:var(--folha);border:1.5px solid #c9c2b1;border-radius:12px;padding:12px 14px;font-size:16px}
-input:focus,textarea:focus,select:focus{border-color:var(--mata);outline:2px solid var(--mata)}
-[aria-invalid=true]{border-color:var(--alerta)!important}
-.dupla{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-fieldset{border:0;margin:8px 0 20px;min-width:0}legend{font:600 22px Fraunces,Georgia,serif;margin-bottom:10px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:8px;margin-bottom:8px}.item input{margin:0}
-.x{font-size:24px;line-height:1;border-radius:12px;color:var(--alerta)}.x:hover{background:#ffd9cc}
-.erro{color:var(--alerta);font-weight:800;min-height:24px}
-.folha{background:var(--folha);box-shadow:0 1px 2px #0001,0 30px 60px -20px #3b2f1a40;padding:clamp(22px,4.5vw,56px);border-top:10px solid var(--mata);position:relative}
-.folha .topo-doc{display:flex;justify-content:space-between;gap:14px;font-size:13px;color:var(--cinza);margin-bottom:36px}
-.folha h2{font-size:clamp(28px,3.4vw,40px);margin:6px 0 14px}.folha h3{font-size:19px;margin:30px 0 4px}
-.folha .li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--risco)}.folha .li span:last-child{white-space:nowrap;font-weight:700}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:3px solid var(--tinta);margin-top:-1px}.total .serif{font-size:40px;color:var(--mata)}
-.carimbo{display:inline-block;margin-top:28px;border:4px double var(--mata);color:var(--mata);padding:12px 20px;transform:rotate(-3deg);font-weight:800}.carimbo b{display:block;font:600 28px Fraunces,Georgia,serif}
-.historico{margin-top:32px}.historico h3{font-size:21px;margin-bottom:8px}.historico p{padding:9px 0;border-bottom:1px solid var(--risco);color:var(--cinza)}
-.cliente-ve{max-width:760px;margin:auto}
-.assinar{margin-top:24px;background:#e3f3ea;border-radius:24px;padding:28px}.assinar h2{font-size:28px;margin-bottom:14px}
-.marcar{display:flex;gap:12px;align-items:flex-start;font-weight:600}.marcar input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--mata)}
-.fila{display:flex;gap:12px;flex-wrap:wrap}
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,800px) minmax(0,1fr);column-gap:28px;padding:22px 24px 150px;align-items:start}
+.versoes{grid-column:2;display:flex;gap:3px;padding-left:20px;overflow-x:auto;scrollbar-width:none}
+.versoes button{padding:8px 16px 7px;border-radius:9px 9px 0 0;background:#e4e1d8;font-size:13px;color:var(--cinza);white-space:nowrap;line-height:1.2}
+.versoes button b{display:block;color:var(--tinta);font-size:14px}
+.versoes button[aria-selected=true]{background:var(--papel)}
+.versoes .nova{background:transparent;color:var(--tinta);font-weight:700;align-self:center;border-radius:99px}
+.versoes .nova:hover{background:#ffffff80}
+.folha{grid-column:2;background:var(--papel);box-shadow:0 1px 2px #0002,0 30px 70px -20px #3a30205e;position:relative;font-family:var(--serif)}
+.aviso{grid-column:2;background:var(--marca);padding:10px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
 
-.agenda{display:grid;grid-template-columns:340px minmax(0,1fr);gap:36px;align-items:start}
-.nomes button{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:16px;margin-bottom:4px}.nomes button.on{background:var(--mata);color:#fff}.nomes button:not(.on):hover{background:var(--folha)}
-.nomes b{display:block;font:600 21px Fraunces,Georgia,serif}.nomes span{font-size:13px;opacity:.9}
-.cartao{background:var(--folha);border-radius:24px;padding:clamp(22px,4vw,44px)}
-.inicial{width:76px;height:76px;border-radius:50%;background:var(--menta);color:var(--mata);display:grid;place-items:center;font:600 34px Fraunces,Georgia,serif;margin-bottom:18px}
-.cartao h2{font-size:34px}.dados{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;padding:20px 0;border-block:1px solid var(--risco)}.dados span{display:block;font-size:13px;color:var(--cinza)}
+[contenteditable]{border-radius:3px;transition:box-shadow .15s,background .15s;outline:0;caret-color:var(--vinho)}
+[contenteditable=plaintext-only]:hover,[contenteditable=true]:hover{box-shadow:0 0 0 5px #f4efe2;background:#f4efe2}
+[contenteditable]:focus{box-shadow:0 0 0 5px #fff4c2;background:#fff4c2}
+.capa{position:relative;height:290px;background:#8a7a66 center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 56px 34px}
+.capa::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17120cd9,#17120c1a 65%)}
+.capa>*{position:relative}
+.capa .de{position:absolute;top:26px;left:56px;font:600 14px "Hanken Grotesk",sans-serif}
+.capa h1{font-weight:300;font-size:clamp(38px,5.4vw,62px);line-height:1.02;letter-spacing:-.025em}
+.capa .para{font-size:20px;font-style:italic;margin-top:12px}
+.capa [contenteditable]:hover,.capa [contenteditable]:focus{background:#00000055;box-shadow:0 0 0 5px #00000055}
+.troca{position:absolute!important;top:20px;right:20px;background:#fffdf8e6;color:var(--tinta);font:600 13px "Hanken Grotesk",sans-serif;padding:7px 14px;border-radius:99px}
+.corpo{padding:48px 56px 56px}
+.abre{font-size:21px;line-height:1.55;font-weight:300}
+h2{font-weight:400;font-style:italic;font-size:28px;margin:46px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;padding:18px 0;border-top:1px solid var(--linha);align-items:start;position:relative}
+.ordem{display:flex;flex-direction:column;align-items:center;font:600 13px "Hanken Grotesk",sans-serif;color:var(--cinza);padding-top:3px}
+.ordem button{width:26px;height:20px;line-height:1;border-radius:5px;opacity:0}
+.ordem button:hover{background:var(--linha)}
+.item:hover .ordem button,.ordem button:focus-visible{opacity:1}
+.item h3{font-size:21px;font-weight:500;line-height:1.3}
+.item p{color:var(--cinza);font-size:16px;margin-top:3px}
+.preco{text-align:right;font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.preco span[contenteditable]{display:inline-block;min-width:3ch}
+.opcoes{display:flex;gap:14px;justify-content:flex-end;font:600 12px "Hanken Grotesk",sans-serif;color:var(--cinza);margin-top:6px}
+.opcoes button:hover{color:var(--vinho);text-decoration:underline}
+.item.fora h3,.item.fora p,.item.fora .preco>span{opacity:.4;text-decoration:line-through}
+.mais{width:100%;text-align:left;padding:14px 44px;border-top:1px dashed #bdb5a3;font:600 14px "Hanken Grotesk",sans-serif;color:var(--vinho)}
+.mais:hover{background:#faf5e8}
+.prazo-n{font-style:normal;font-size:28px}
+input[type=range]{width:100%;accent-color:var(--vinho);height:28px}
+.fases{display:flex;gap:3px;margin-top:6px}
+.fases div{border-top:6px solid var(--vinho);padding-top:8px;font:13px/1.35 "Hanken Grotesk",sans-serif;color:var(--cinza);min-width:0;transition:flex-grow .3s}
+.fases div:nth-child(2){border-color:#b4566f}.fases div:nth-child(3){border-color:#dca3b1}
+.fases b{display:block;color:var(--tinta)}
+.total{margin-top:46px;border-top:2px solid var(--tinta);padding-top:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.total .rotulo{font-style:italic;font-size:24px}
+.total .valor{font-size:clamp(46px,7vw,72px);font-weight:300;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.total .riscado{font-size:18px;color:var(--cinza);display:block;text-align:right}
+.condicoes{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font:14px "Hanken Grotesk",sans-serif;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--tinta);border-radius:99px;padding:2px;margin-left:8px}
+.seg button{padding:4px 12px;border-radius:99px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.condicoes input{width:56px;border:0;border-bottom:1px solid var(--tinta);background:none;text-align:center;margin-left:6px}
+.parcelas{list-style:none;margin-top:16px;font-size:17px}
+.parcelas li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted #bdb5a3;font-variant-numeric:tabular-nums}
+.validade{margin-top:28px;color:var(--cinza);font-size:15px;font-style:italic}
+.assinado{margin-top:34px;display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.assinado img{height:80px;max-width:100%;border-bottom:1px solid var(--tinta)}
+.carimbo{border:3px double var(--vinho);color:var(--vinho);padding:8px 20px;font:700 22px "Hanken Grotesk",sans-serif;transform:rotate(-5deg);animation:carimba .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes carimba{from{transform:scale(2.4) rotate(-14deg);opacity:0}}
+.mudou{background:linear-gradient(transparent 55%,var(--marca) 55%)}
+.nota-ficticia{font:12px "Hanken Grotesk",sans-serif;color:var(--cinza);margin-top:40px}
 
-.modelos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
-.modelo{background:var(--folha);padding:28px 24px;border-radius:4px 48px 4px 4px;box-shadow:0 20px 40px -24px #3b2f1a66;display:flex;flex-direction:column;min-height:360px;border-top:10px solid var(--mata)}
-.modelo:nth-child(3n+2){border-color:var(--caqui)}.modelo:nth-child(3n){border-color:#d8a11e}
-.modelo h2{font-size:28px;margin-bottom:16px}.modelo ul{list-style:none;color:var(--cinza)}.modelo li{padding:7px 0;border-bottom:1px solid var(--risco)}
-.modelo .serif{font-size:30px;margin:auto 0 16px;padding-top:20px}
+.blocos{grid-column:1;grid-row:1/span 3;align-self:start;position:sticky;top:88px;justify-self:end;width:100%;max-width:230px;padding-top:62px}
+.blocos h2{font:italic 400 21px var(--serif);margin:0 0 10px;display:block}
+.blocos button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 0;border-top:1px solid #1d1a1633;font-weight:600;font-size:14px}
+.blocos button i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--tinta);display:grid;place-items:center;font-style:normal;flex:none}
+.blocos button i::before{content:"+"}
+.blocos button[aria-pressed=true] i{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.blocos button[aria-pressed=true] i::before{content:"\2713";font-size:13px}
+.extra{animation:entra .5s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.extra img{width:100%;height:260px;object-fit:cover;display:block}
+.extra figcaption{font-style:italic;color:var(--cinza);margin-top:8px;font-size:15px}
+.extra figure{margin-top:40px}
+.extra ol,.extra ul{padding-left:20px;font-size:17px;line-height:1.8}
+.margem{grid-column:3;grid-row:1/span 3;align-self:stretch;padding-top:430px;display:flex;flex-direction:column;gap:14px;font-size:14px;min-width:0}
+.comentario{background:var(--papel);padding:14px 16px;border-radius:4px 14px 14px 14px;box-shadow:0 8px 20px -10px #3a302066;max-width:280px}
+.comentario b{display:block}.comentario small{color:var(--cinza)}
+.comentario button{margin-top:8px;font-weight:700;color:var(--vinho);font-size:13px}
+.comentario.ok{opacity:.55}.comentario.ok p{text-decoration:line-through}
+.diferencas{background:var(--tinta);color:var(--papel);padding:14px 16px;border-radius:8px;max-width:280px}
+.diferencas li{margin:6px 0 0 16px}
 
-.numerao{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--tinta)}
-.numerao div{padding:28px 24px 28px 0}.numerao b{display:block;white-space:nowrap;font:600 clamp(30px,3.8vw,48px)/1.2 Fraunces,Georgia,serif;color:var(--mata)}.numerao span{color:var(--cinza)}
-.graficos{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:32px}
-.colunas{display:flex;gap:14px;height:260px;align-items:stretch}
-.colunas div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:13px;font-weight:700;min-width:0}
-.colunas i{width:100%;max-width:60px;background:var(--mata);border-radius:99px 99px 4px 4px}.colunas div:last-child i{background:var(--caqui)}
-.funil p{display:flex;justify-content:space-between;font-weight:700;margin:16px 0 6px}.funil i{display:block;height:20px;background:var(--mata);border-radius:99px;margin:auto}
+.barra{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:18px;display:flex;align-items:center;gap:22px;background:var(--tinta);color:var(--papel);padding:10px 10px 10px 24px;border-radius:99px;box-shadow:0 18px 40px -12px #0008;white-space:nowrap;max-width:calc(100% - 20px)}
+.barra div{line-height:1.2;font-size:12px;color:#c9c3b6}.barra div b{display:block;font:400 22px var(--serif);color:var(--papel)}
 
-dialog{border:0;border-radius:24px;padding:30px;width:min(460px,calc(100vw - 24px));margin:auto;background:var(--osso);color:var(--tinta);max-height:92vh}
-dialog::backdrop{background:#06241acc}dialog h2{font-size:28px;margin-bottom:20px}
-footer{max-width:1200px;margin:auto;padding:48px 32px 0;color:var(--cinza);font-size:13px;text-align:center}
-#aviso{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:13px 22px;border-radius:99px;width:max-content;max-width:calc(100vw - 32px);text-align:center;visibility:hidden;z-index:9;font-weight:700}
-#aviso.on{visibility:visible}
-@media(max-width:900px){.destaque,.agenda,.graficos{grid-template-columns:1fr}.linha-prop{grid-template-columns:1fr auto;gap:8px}.linha-prop .titulo-prop{grid-column:1/-1;grid-row:2}.linha-prop .valor{grid-row:1;grid-column:2}
-.troca{display:flex}.editor{grid-template-columns:minmax(0,1fr)}.editor.doc>form,.editor:not(.doc)>.previa{display:none}}
-@media(max-width:600px){header{padding:18px 16px}.marca{font-size:28px}header .bt{padding:10px 16px;font-size:14px}main{padding:0 14px}footer{padding:36px 20px 0}
-nav{bottom:10px;gap:0;padding:5px}nav button{padding:10px 11px;font-size:13px}
-.abas{gap:4px 12px;margin-top:28px}.abas button{font-size:13px;padding-bottom:9px}.destaque{border-radius:22px;padding:26px 22px;gap:24px}.destaque h1 b{font-size:clamp(46px,15vw,64px)}
-.dupla,.dados{grid-template-columns:1fr;gap:0}.dados div{padding:6px 0}.item{grid-template-columns:minmax(0,1fr) 96px 36px}.item input{padding:11px 10px}
-.numerao{grid-template-columns:1fr}.numerao div{padding:16px 0;border-bottom:1px solid var(--risco)}.colunas{gap:6px}.folha .topo-doc{margin-bottom:24px}}
+body.cliente .blocos,body.cliente .editor,body.cliente .ordem button,body.cliente .opcoes,body.cliente .mais,body.cliente .troca,body.cliente .item.fora,body.cliente .margem,body.cliente .versoes{display:none!important}
+body.cliente .condicoes label,body.cliente input[type=range]{display:none}
+
+dialog{border:0;border-radius:18px;padding:28px;width:min(520px,calc(100% - 24px));margin:auto;background:var(--papel);color:var(--tinta)}
+dialog::backdrop{background:#1d1a16b3}
+dialog h3{font:400 30px/1.15 var(--serif)}dialog p{color:var(--cinza);margin-top:6px}
+dialog canvas{width:100%;height:170px;border:1px dashed #a89f8c;border-radius:10px;margin-top:18px;touch-action:none;cursor:crosshair;background:#fff}
+dialog input,dialog textarea{width:100%;border:1px solid #bdb5a3;border-radius:10px;padding:11px 14px;margin-top:12px;background:#fff}
+dialog textarea{min-height:110px;resize:vertical}
+dialog .fim{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.erro{color:var(--vinho)!important;font-weight:600;font-size:14px}
+.toast{position:fixed;z-index:20;left:50%;bottom:96px;transform:translateX(-50%);background:var(--vinho);color:#fff;padding:10px 20px;border-radius:99px;font-weight:600;font-size:14px;width:max-content;max-width:calc(100% - 30px);text-align:center}
+.toast:empty{display:none}
+
+@media(max-width:1180px){
+.mesa{grid-template-columns:minmax(0,800px);justify-content:center}
+.versoes,.folha,.aviso,.margem,.blocos{grid-column:1}
+.blocos{grid-row:auto;position:static;max-width:none;padding:0 0 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.blocos h2{display:none}
+.blocos button{width:auto;flex:none;border:1px solid #1d1a1655;border-radius:99px;padding:6px 7px 6px 14px;font-size:13px}
+.blocos button i{width:20px;height:20px}
+.margem{grid-row:auto;padding-top:22px}.comentario,.diferencas{max-width:none}
+}
+@media(max-width:640px){
+.topo{grid-template-columns:1fr auto;padding:10px 14px;gap:8px}.doc-id{display:none}.marca{font-size:26px}
+.bt{padding:8px 12px;font-size:13px}
+.mesa{padding:14px 0 130px}.blocos{padding:0 10px 12px}.versoes{padding-left:10px}.aviso{margin:0}
+.capa{height:300px;padding:0 22px 24px}.capa .de{left:22px;top:22px;max-width:150px}
+.corpo{padding:28px 22px 36px}.abre{font-size:19px}
+.item{grid-template-columns:26px minmax(0,1fr)}.preco{grid-column:2;text-align:left;margin-top:8px}.opcoes{justify-content:flex-start}
+.ordem button{opacity:1;width:24px}
+.mais{padding:14px 36px}.margem{padding:18px 14px 0}
+.barra{gap:10px;padding-left:18px;bottom:10px}.barra .bt{padding:9px 12px}
+.fases{font-size:12px}
+}
+@media(hover:none){.ordem button{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="marca">Acordo</div><button class="bt" data-acao="nova">Nova proposta</button></header>
-<main id="tela"></main>
-<footer>Demonstração com dados fictícios. Nada é enviado: ao recarregar a página, tudo volta ao início.</footer>
-<nav id="menu" aria-label="Seções"></nav>
-<dialog id="janela"></dialog>
-<div id="aviso" role="status"></div>
+<header class="topo">
+  <a class="marca" href="../../" title="Voltar ao portfólio">Acordo</a>
+  <div class="doc-id"><b>Proposta 082 · Teles</b><span id="situacao" aria-live="polite"></span></div>
+  <div class="acoes">
+    <button class="bt fio" id="modo" aria-pressed="false">Ver como cliente</button>
+    <button class="bt claro editor" id="enviar">Enviar</button>
+  </div>
+</header>
+
+<main class="mesa">
+  <aside class="blocos" id="blocos" aria-label="Blocos da proposta">
+    <h2>Colocar na proposta</h2>
+    <button data-bloco="foto" aria-pressed="false">Foto de referência<i aria-hidden="true"></i></button>
+    <button data-bloco="metodo" aria-pressed="false">Como trabalhamos<i aria-hidden="true"></i></button>
+    <button data-bloco="fora" aria-pressed="false">O que não entra<i aria-hidden="true"></i></button>
+  </aside>
+  <div class="versoes" id="versoes" role="tablist" aria-label="Versões da proposta"></div>
+  <div class="aviso" id="aviso" hidden><span id="avisoTexto"></span><button class="bt contorno" id="restaurar">Usar como base</button></div>
+  <article class="folha" id="folha"></article>
+  <aside class="margem" id="margem" aria-label="Comentários"></aside>
+</main>
+
+<div class="barra">
+  <div>Total da proposta<b id="barraTotal"></b></div>
+  <button class="bt claro editor" id="salvar">Salvar versão</button>
+  <button class="bt fio so-cliente" id="ajuste" hidden>Pedir ajuste</button>
+  <button class="bt vinho so-cliente" id="aprovar" hidden>Aprovar</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dAssina" aria-labelledby="tAssina">
+  <h3 id="tAssina">Assine para aprovar</h3>
+  <p id="resumoAssina"></p>
+  <canvas id="tela" width="920" height="340" aria-label="Área para desenhar a assinatura"></canvas>
+  <label class="so-leitor" for="nomeAssina">Ou escreva seu nome</label>
+  <input id="nomeAssina" placeholder="Ou escreva seu nome completo" autocomplete="off">
+  <p class="erro" id="erroAssina" role="alert"></p>
+  <div class="fim"><button class="bt" id="limpar">Limpar</button><button class="bt contorno" data-fecha>Cancelar</button><button class="bt vinho" id="confirmar">Aprovar proposta</button></div>
+</dialog>
+<dialog id="dAjuste" aria-labelledby="tAjuste">
+  <h3 id="tAjuste">O que precisa mudar?</h3>
+  <p>O pedido aparece na margem da proposta, para o estúdio responder.</p>
+  <label class="so-leitor" for="textoAjuste">Pedido de ajuste</label>
+  <textarea id="textoAjuste" placeholder="Ex.: dá para tirar o acompanhamento de obra?"></textarea>
+  <div class="fim"><button class="bt contorno" data-fecha>Cancelar</button><button class="bt vinho" id="mandaAjuste">Mandar pedido</button></div>
+</dialog>
+
 <script>
-(() => {
-  const $ = s => document.querySelector(s);
-  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const dinheiro = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2});
-  const MENU = [['propostas','Propostas'],['clientes','Clientes'],['modelos','Modelos'],['resultados','Resultados']];
-  const STATUS = {rascunho:'Rascunho', enviada:'Esperando resposta', ajuste:'Pediu ajuste', aprovada:'Aprovada'};
-  const clientes = [
-    {nome:'Casa Nativa Arquitetura', pessoa:'Marina Prado', email:'marina@casanativa.exemplo', cidade:'Porto Alegre, RS'},
-    {nome:'Linha Clara Atacado', pessoa:'Otávio Reis', email:'otavio@linhaclara.exemplo', cidade:'Caxias do Sul, RS'},
-    {nome:'Instituto Norte', pessoa:'Paula Nunes', email:'paula@institutonorte.exemplo', cidade:'Florianópolis, SC'},
-    {nome:'Estúdio Horizonte', pessoa:'Caio Lima', email:'caio@horizonte.exemplo', cidade:'Curitiba, PR'}
-  ];
-  const modelos = [
-    {nome:'Site institucional', prazo:30, itens:[['Planejamento das páginas',1800],['Identidade visual das telas',2600],['Site para computador e celular',4500]]},
-    {nome:'Loja para revendedores', prazo:45, itens:[['Catálogo com tabela de preços',5200],['Área do revendedor',6400],['Fluxo de pedidos',4800]]},
-    {nome:'Automação de atendimento', prazo:20, itens:[['Mapa do atendimento atual',900],['Respostas automáticas',2700],['Painel de acompanhamento',1600]]}
-  ];
-  const nova = (num, cliente, titulo, itens, status, data, extra={}) => ({num, cliente, titulo, itens:itens.map(i => [...i]), status, data, prazo:30, pagamento:'50% no aceite, 50% na entrega', desconto:0, versao:1, assinatura:'', historico:[[data,'Proposta criada']], ...extra});
-  const propostas = [
-    nova(82,'Casa Nativa Arquitetura','Novo site e captação de contatos',modelos[0].itens,'enviada','24/11',{versao:2, historico:[['26/11','Cliente abriu a versão 2'],['24/11','Versão 2 enviada'],['20/11','Proposta criada']]}),
-    nova(81,'Instituto Norte','Área do aluno com trilhas',[['Cursos e módulos',4200],['Área do aluno',5600],['Certificados',3000]],'ajuste','21/11',{prazo:40, historico:[['25/11','Pediu ajuste: dividir o pagamento em três vezes'],['21/11','Proposta enviada']]}),
-    nova(80,'Estúdio Horizonte','Automação de agenda',modelos[2].itens,'rascunho','19/11',{prazo:20}),
-    nova(79,'Linha Clara Atacado','Portal para revendedores',modelos[1].itens,'aprovada','12/11',{prazo:45, assinatura:'Otávio Reis', historico:[['15/11','Aprovada por Otávio Reis'],['12/11','Proposta enviada']]})
-  ];
-  let tela = 'propostas', filtro = 'todas', atual = propostas[0], rascunho = null, aba = 'editar', cli = 0, meses = 6, relogio;
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const copia = o => JSON.parse(JSON.stringify(o));
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FOTOS = ['../../assets/casa-origem-hero-v1.png','../../assets/casa-origem-interno-publico-v1.jpg','../../assets/vale-apartamento-publico-v1.jpg'];
 
-  const subtotal = p => p.itens.reduce((t,i) => t + (Number(i[1]) || 0), 0);
-  const total = p => Math.round(subtotal(p) * (1 - Math.min(100, Math.max(0, Number(p.desconto) || 0)) / 100) * 100) / 100;
-  const soma = lista => lista.reduce((t,p) => t + total(p), 0);
-  const selo = p => `<span class="selo ${p.status}">${STATUS[p.status]}</span>`;
-  const copia = p => ({...p, itens:p.itens.map(i => [...i])});
-  const titulo = (t, s, extra='') => `<div class="titulo"><div><h1>${t}</h1><p>${s}</p></div>${extra}</div>`;
-  function avisar(t){
-    const a = $('#aviso'); a.textContent = t; a.classList.add('on');
-    clearTimeout(relogio); relogio = setTimeout(() => a.classList.remove('on'), 2800);
-  }
+const BLOCOS = {
+  foto:'<figure><img src="../../assets/casa-origem-interno-publico-v1.jpg" alt="Sala com sofá de couro, quadros em grade e plantas"><figcaption>Referência para a sala: madeira clara, couro e plantas altas.</figcaption></figure>',
+  metodo:'<h2>Como trabalhamos</h2><ol><li>Conversa na casa de vocês e medição.</li><li>Duas plantas para escolher.</li><li>Imagens dos ambientes antes de qualquer compra.</li><li>Visitas semanais enquanto a obra durar.</li></ol>',
+  fora:'<h2>O que não entra</h2><ul><li>Móveis, materiais e mão de obra.</li><li>Projeto estrutural e laudos.</li><li>Taxas do condomínio e da prefeitura.</li></ul>'
+};
 
-  const linha = p => `<button class="linha-prop" data-abrir="${p.num}"><div><span class="serif">${esc(p.cliente)}</span><small>Nº ${p.num} · ${p.data} · versão ${p.versao}</small></div><span class="titulo-prop">${esc(p.titulo || 'Sem título')}</span>${selo(p)}<span class="serif valor">${dinheiro(total(p))}</span></button>`;
+let doc = {
+  titulo:'Apartamento Alameda, do desenho à chave', para:'Para Marina e Rafael Teles', foto:0,
+  abre:'Vocês querem uma sala que receba dez pessoas sem parecer cheia e um escritório que feche a porta. Esta proposta mostra como chegamos lá, em que prazo e por quanto.',
+  itens:[
+    {t:'Levantamento e estudo de layout',d:'Medição no local e duas opções de planta para escolher.',v:3800,on:true},
+    {t:'Projeto de interiores',d:'Imagens dos ambientes, marcenaria detalhada e paginação de pisos.',v:11600,on:true},
+    {t:'Compras e orçamentos',d:'Lista fechada de móveis e acabamentos, com três cotações.',v:2900,on:true},
+    {t:'Acompanhamento da obra',d:'Uma visita por semana e relatório com fotos.',v:5400,on:true}
+  ],
+  semanas:12, parcelas:3, desconto:0, blocos:[]
+};
+const v1 = copia(doc); v1.semanas = 10; v1.itens = v1.itens.slice(0,3); v1.itens[1].v = 12400; v1.parcelas = 2;
+const versoes = [{n:1,quando:'12 nov',dados:v1},{n:2,quando:'24 nov',dados:copia(doc)}];
+const comentarios = [{quem:'Marina Teles',quando:'ontem, 21:14',t:'Dá para parcelar em mais vezes? E o escritório precisa de isolamento.',ok:false}];
+let vendo = null, cliente = false, status = 'Rascunho da versão 3', assinatura = null;
 
-  function documento(p){
-    return `<article class="folha"><div class="topo-doc"><b>Estúdio Meridiano</b><span>Proposta nº ${p.num} · versão ${p.versao}</span></div>
-      <span>Para ${esc(p.cliente)}</span><h2>${esc(p.titulo || 'Título da proposta')}</h2>
-      <h3>O que será entregue</h3>${p.itens.map(i => `<div class="li"><span>${esc(i[0] || 'Descreva o item')}</span><span>${dinheiro(Number(i[1]) || 0)}</span></div>`).join('')}
-      ${Number(p.desconto) > 0 ? `<div class="li"><span>Desconto de ${esc(p.desconto)}%</span><span>- ${dinheiro(subtotal(p) - total(p))}</span></div>` : ''}
-      <div class="total"><b>Investimento</b><span class="serif">${dinheiro(total(p))}</span></div>
-      <h3>Prazo</h3><p>${esc(p.prazo)} dias corridos após o aceite.</p><h3>Pagamento</h3><p>${esc(p.pagamento)}</p>
-      ${p.status === 'aprovada' ? `<div class="carimbo"><b>Aprovada</b>${esc(p.assinatura)}</div>` : ''}</article>`;
-  }
+const total = d => d.itens.filter(i => i.on).reduce((s,i) => s+i.v, 0);
+const final = d => Math.round(total(d) * (1 - d.desconto/100));
 
-  const telas = {
-    propostas(){
-      const abertas = propostas.filter(p => p.status === 'enviada' || p.status === 'ajuste');
-      const prox = propostas.find(p => p.status === 'ajuste') || abertas[0] || propostas.find(p => p.status === 'rascunho');
-      const lista = propostas.filter(p => filtro === 'todas' || p.status === filtro);
-      return `<section class="destaque"><h1><b>${dinheiro(soma(abertas))}</b>em ${abertas.length} ${abertas.length === 1 ? 'proposta esperando' : 'propostas esperando'} um sim.</h1>
-        <div class="proxima">${prox ? `<h2>${esc(prox.cliente)}</h2><p>${prox.status === 'ajuste' ? 'Pediu um ajuste. Responda hoje.' : prox.status === 'enviada' ? 'Ainda sem resposta. Vale um contato.' : 'Rascunho parado. Termine e envie.'}</p><button class="bt" data-abrir="${prox.num}">Abrir proposta</button>` : '<h2>Tudo respondido</h2><p>Nenhuma proposta pendente.</p>'}</div></section>
-        <div class="abas">${[['todas','Todas'],['rascunho','Rascunhos'],['enviada','Enviadas'],['ajuste','Com ajuste'],['aprovada','Aprovadas']].map(f => `<button data-filtro="${f[0]}" class="${filtro===f[0]?'on':''}">${f[1]}</button>`).join('')}</div>
-        ${lista.map(linha).join('') || '<p class="vazio">Nenhuma proposta nesta lista.</p>'}`;
-    },
-    editor(){
-      const p = rascunho, travada = p.status === 'aprovada';
-      return `<div class="barra"><button class="link" data-tela="propostas">← Todas as propostas</button><div class="acoes">${selo(p)}</div></div>
-        <div class="troca"><button data-lado="editar" class="${aba==='editar'?'on':''}">Editar</button><button data-lado="doc" class="${aba==='doc'?'on':''}">Ver documento</button></div>
-        <div class="editor ${aba==='doc'?'doc':''}">
-        <form id="f-prop" novalidate>
-          <label>Cliente<select name="cliente" ${travada?'disabled':''}>${clientes.map(c => `<option ${c.nome===p.cliente?'selected':''}>${esc(c.nome)}</option>`).join('')}</select></label>
-          <label>Título da proposta<input name="titulo" maxlength="80" value="${esc(p.titulo)}" placeholder="Ex.: Novo site da empresa" ${travada?'disabled':''}></label>
-          <fieldset ${travada?'disabled':''}><legend>Itens e valores (R$)</legend>
-            ${p.itens.map((i,n) => `<div class="item"><input name="d${n}" data-i="${n}" data-c="0" maxlength="80" value="${esc(i[0])}" placeholder="Descrição" aria-label="Descrição do item ${n+1}"><input name="v${n}" data-i="${n}" data-c="1" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(i[1])}" placeholder="Valor" aria-label="Valor do item ${n+1}"><button type="button" class="x" data-tirar="${n}" aria-label="Remover item ${n+1}">×</button></div>`).join('')}
-            <button type="button" class="link" data-acao="item">+ Adicionar item</button></fieldset>
-          <div class="dupla"><label>Prazo (dias)<input name="prazo" type="number" min="1" max="365" value="${esc(p.prazo)}" ${travada?'disabled':''}></label><label>Desconto (%)<input name="desconto" type="number" min="0" max="50" value="${esc(p.desconto)}" ${travada?'disabled':''}></label></div>
-          <label>Forma de pagamento<input name="pagamento" maxlength="120" value="${esc(p.pagamento)}" ${travada?'disabled':''}></label>
-          <p class="erro" role="alert"></p>
-          <div class="fila">${travada
-            ? '<button type="button" class="bt verde" data-acao="ver">Ver documento assinado</button><button type="button" class="bt linha" data-acao="duplicar">Duplicar proposta</button>'
-            : '<button class="bt" data-vai="enviar">Enviar ao cliente</button><button class="bt linha" data-vai="salvar">Salvar</button><button class="link" data-vai="modelo">Salvar como modelo</button>'}</div>
-          <div class="historico"><h3>Histórico</h3>${p.historico.map(h => `<p><b>${h[0]}</b> · ${esc(h[1])}</p>`).join('')}</div>
-        </form>
-        <div class="previa" id="previa">${documento(p)}</div></div>`;
-    },
-    cliente(){
-      const p = atual;
-      return `<div class="cliente-ve"><div class="barra"><button class="link" data-abrir="${p.num}">← Voltar ao editor</button><div class="acoes"><span>Assim o cliente vê</span><button class="bt linha" data-acao="copiar">Copiar resumo</button></div></div>
-        ${documento(p)}
-        ${p.status === 'aprovada' ? `<div class="assinar"><h2>Proposta aprovada</h2><p>Assinada por ${esc(p.assinatura)}. O trabalho já pode começar.</p></div>`
-        : `<form class="assinar" id="f-assinar" novalidate><h2>Gostou? Aprove aqui.</h2><label>Seu nome completo<input name="nome" maxlength="60" autocomplete="off" placeholder="Nome e sobrenome"></label><label class="marcar"><input type="checkbox" name="aceito">Li e concordo com o escopo, o prazo e o valor.</label><p class="erro" role="alert"></p><div class="fila"><button class="bt verde">Aprovar proposta</button><button type="button" class="bt linha" data-acao="ajuste">Pedir ajuste</button></div></form>`}</div>`;
-    },
-    clientes(){
-      const c = clientes[cli], dele = propostas.filter(p => p.cliente === c.nome);
-      return titulo('Clientes','Quem é, como falar e o que já foi proposto.','<button class="bt verde" data-acao="cliente">Adicionar cliente</button>') +
-        `<div class="agenda"><div class="nomes">${clientes.map((x,i) => `<button data-cli="${i}" class="${i===cli?'on':''}"><b>${esc(x.nome)}</b><span>${esc(x.cidade)}</span></button>`).join('')}</div>
-        <section class="cartao" id="ficha"><div class="inicial">${esc(Array.from(c.nome)[0].toUpperCase())}</div><h2>${esc(c.nome)}</h2>
-        <div class="dados"><div><span>Contato</span><b>${esc(c.pessoa)}</b></div><div><span>E-mail</span><b>${esc(c.email)}</b></div><div><span>Cidade</span><b>${esc(c.cidade)}</b></div><div><span>Total aprovado</span><b>${dinheiro(soma(dele.filter(p => p.status==='aprovada')))}</b></div></div>
-        <button class="bt" data-acao="para">Criar proposta para este cliente</button>
-        <div class="historico"><h3>Propostas</h3>${dele.map(p => `<p><button class="link" data-abrir="${p.num}">Nº ${p.num} · ${esc(p.titulo || 'Sem título')}</button><br>${STATUS[p.status]} · ${dinheiro(total(p))}</p>`).join('') || '<p>Nenhuma proposta ainda.</p>'}</div></section></div>`;
-    },
-    modelos(){
-      return titulo('Modelos','Comece pronto e troque só o que muda.') + `<div class="modelos">${modelos.map((m,i) => `<article class="modelo"><h2>${esc(m.nome)}</h2><ul>${m.itens.map(x => `<li>${esc(x[0])}</li>`).join('')}</ul><div class="serif">${dinheiro(m.itens.reduce((t,x) => t + Number(x[1]), 0))}</div><button class="bt linha" data-modelo="${i}">Usar este modelo</button></article>`).join('')}</div>`;
-    },
-    resultados(){
-      const aprov = propostas.filter(p => p.status === 'aprovada'), enviadas = propostas.filter(p => p.status !== 'rascunho');
-      const dados = serie().slice(-meses), max = Math.max(...dados.map(d => d[1]));
-      const funil = [['Criadas',propostas.length],['Enviadas',enviadas.length],['Aprovadas',aprov.length]];
-      return titulo('Resultados','Quanto virou contrato.','<button class="bt linha" data-acao="baixar">Baixar planilha</button>') +
-        `<div class="numerao"><div><b>${dinheiro(soma(aprov))}</b><span>aprovado em novembro</span></div><div><b>${enviadas.length ? Math.round(aprov.length/enviadas.length*100) : 0}%</b><span>das enviadas viraram contrato</span></div><div><b>${dinheiro(aprov.length ? Math.round(soma(aprov)/aprov.length) : 0)}</b><span>valor médio por contrato</span></div></div>
-        <div class="graficos"><section class="cartao"><div class="barra"><h2 style="font-size:24px">Aprovado por mês (R$ mil)</h2><div class="acoes">${[3,6].map(n => `<button class="bt ${meses===n?'verde':'linha'}" data-meses="${n}" aria-pressed="${meses===n}">${n} meses</button>`).join('')}</div></div>
-        <div class="colunas">${dados.map(d => `<div><span>${(d[1]/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})}</span><i style="height:${d[1]/max*82}%"></i><span>${d[0]}</span></div>`).join('')}</div></section>
-        <section class="cartao funil"><h2 style="font-size:24px">Do rascunho ao sim</h2>${funil.map(f => `<p><span>${f[0]}</span><span>${f[1]}</span></p><i style="width:${f[1]/propostas.length*100}%"></i>`).join('')}</section></div>`;
-    }
-  };
-  const serie = () => [['jun',14200],['jul',19800],['ago',17300],['set',26500],['out',22900],['nov',soma(propostas.filter(p => p.status==='aprovada'))]];
+/** Divide o valor final em parcelas e ajusta o centavo na primeira. */
+function parcelas(d){
+  const n = d.parcelas, f = final(d), base = Math.floor(f/n);
+  const rotulos = {1:['Na assinatura'],2:['Na assinatura','Na entrega do projeto'],3:['Na assinatura','Na entrega do projeto','No fim da obra'],6:['Na assinatura','30 dias','60 dias','90 dias','120 dias','150 dias']}[n];
+  return rotulos.map((r,i) => [r, base + (i === 0 ? f - base*n : 0)]);
+}
 
-  function desenhar(topo){
-    const marcado = tela === 'editor' || tela === 'cliente' ? 'propostas' : tela;
-    $('#menu').innerHTML = MENU.map(m => `<button data-tela="${m[0]}" class="${m[0]===marcado?'on':''}" ${m[0]===marcado?'aria-current="page"':''}>${m[1]}</button>`).join('');
-    const y = scrollY;
-    $('#tela').innerHTML = telas[tela]();
-    scrollTo(0, topo ? 0 : y);
-  }
-  function ir(t){ tela = t; desenhar(true); }
-  function abrir(p){ atual = p; rascunho = copia(p); aba = 'editar'; ir('editor'); }
-  function criar(cliente, titulo='', itens=[['','']], prazo=30){
-    const p = nova(Math.max(...propostas.map(x => x.num)) + 1, cliente, titulo, itens, 'rascunho', '27/11', {prazo});
-    propostas.unshift(p); abrir(p); avisar(`Rascunho nº ${p.num} criado`);
-  }
-  function janela(t, corpo){ const j = $('#janela'); j.innerHTML = `<h2>${t}</h2>${corpo}`; j.showModal(); }
-  const fim = acao => `<p class="erro" role="alert"></p><div class="fila"><button class="bt verde">${acao}</button><button type="button" class="bt linha" data-acao="fechar">Cancelar</button></div>`;
+function desenha(){
+  const d = vendo === null ? doc : versoes[vendo].dados;
+  const trava = vendo !== null || cliente || !!assinatura;
+  const ed = campo => trava ? '' : ` contenteditable="plaintext-only" role="textbox" spellcheck="false" data-campo="${campo}"`;
+  /* destaca o que difere da versão atual */
+  const m = (a,b) => vendo !== null && JSON.stringify(a) !== JSON.stringify(b) ? ' class="mudou"' : '';
+  $('folha').innerHTML = `
+  <div class="capa" style="background-image:url('${FOTOS[d.foto]}')">
+    <span class="de">Estúdio Maré · Arquitetura de interiores</span>
+    ${trava?'':'<button class="troca" id="troca">Trocar foto</button>'}
+    <h1${ed('titulo')} aria-label="Título">${esc(d.titulo)}</h1>
+    <p class="para"${ed('para')} aria-label="Destinatário">${esc(d.para)}</p>
+  </div>
+  <div class="corpo">
+    <p class="abre"${ed('abre')} aria-label="Texto de abertura">${esc(d.abre)}</p>
+    ${d.blocos.map(k => `<section class="extra" id="bloco-${k}">${BLOCOS[k]}</section>`).join('')}
+    <h2>O que está incluído</h2>
+    <div>${d.itens.map((it,i) => `
+      <div class="item${it.on?'':' fora'}">
+        <div class="ordem">${trava?'':`<button data-sobe="${i}" aria-label="Subir ${esc(it.t)}">&#9650;</button>`}<span>${i+1}</span>${trava?'':`<button data-desce="${i}" aria-label="Descer ${esc(it.t)}">&#9660;</button>`}</div>
+        <div><h3${ed('t.'+i)} aria-label="Nome do item">${esc(it.t)}</h3><p${ed('d.'+i)} aria-label="Descrição do item">${esc(it.d)}</p></div>
+        <div class="preco"><span${m(it.v, doc.itens.find(x => x.t === it.t)?.v)}>R$ <span${ed('v.'+i)} aria-label="Valor em reais">${it.v.toLocaleString('pt-BR')}</span></span>
+          ${trava?'':`<div class="opcoes"><button data-liga="${i}" aria-pressed="${it.on}">${it.on?'Deixar de fora':'Incluir'}</button><button data-tira="${i}">Excluir</button></div>`}</div>
+      </div>`).join('')}</div>
+    ${trava?'':'<button class="mais" id="mais">+ Adicionar item</button>'}
+    <h2>Prazo <span class="prazo-n"><span${m(d.semanas,doc.semanas)} id="nSemanas">${d.semanas} semanas</span></span></h2>
+    ${trava?'':`<label class="so-leitor" for="semanas">Prazo em semanas</label><input type="range" id="semanas" min="6" max="24" value="${d.semanas}">`}
+    <div class="fases" id="fases"></div>
+    <div class="total"><span class="rotulo">Investimento</span><span id="valor"></span></div>
+    <div class="condicoes">
+      <span>Pagamento <span class="seg">${[1,2,3,6].map(n => `<button data-par="${n}" aria-pressed="${n===d.parcelas}"${vendo!==null||assinatura?' disabled':''}>${n}x</button>`).join('')}</span></span>
+      ${trava?'':`<label>Desconto<input id="desconto" type="number" min="0" max="30" value="${d.desconto}" inputmode="numeric">%</label>`}
+    </div>
+    <ul class="parcelas" id="parc"></ul>
+    <p class="validade">Proposta válida até 15 de dezembro. O prazo conta a partir da assinatura.</p>
+    ${assinatura?`<div class="assinado"><img src="${assinatura}" alt="Assinatura do cliente"><span class="carimbo">Aprovada</span></div>`:''}
+    <p class="nota-ficticia">Demonstração com nomes e valores fictícios.</p>
+  </div>`;
+  contas();
+  desenhaVersoes();
+  $('blocos').querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', d.blocos.includes(b.dataset.bloco)); b.disabled = vendo !== null || !!assinatura; });
+  $('aviso').hidden = vendo === null;
+  if(vendo !== null) $('avisoTexto').textContent = `Você está lendo a versão ${versoes[vendo].n}, de ${versoes[vendo].quando}. O que mudou está grifado.`;
+  margem();
+}
 
-  document.addEventListener('click', e => {
-    const b = e.target.closest('button'); if(!b) return;
-    const d = b.dataset;
-    if(d.tela){ ir(d.tela); return; }
-    if(d.abrir) return abrir(propostas.find(p => p.num === Number(d.abrir)));
-    if(d.filtro){ filtro = d.filtro; return desenhar(); }
-    if(d.cli !== undefined){ cli = Number(d.cli); desenhar(); if(innerWidth <= 900) $('#ficha').scrollIntoView(); return; }
-    if(d.meses){ meses = Number(d.meses); return desenhar(); }
-    if(d.lado){ aba = d.lado; return desenhar(); }
-    if(d.modelo !== undefined){ const m = modelos[Number(d.modelo)]; return criar(clientes[cli].nome, m.nome, m.itens, m.prazo); }
-    if(d.tirar !== undefined){
-      if(rascunho.itens.length === 1){ avisar('A proposta precisa de pelo menos um item'); return; }
-      rascunho.itens.splice(Number(d.tirar), 1); return desenhar();
-    }
-    switch(d.acao){
-      case 'nova': return criar(clientes[0].nome);
-      case 'para': return criar(clientes[cli].nome);
-      case 'item': rascunho.itens.push(['','']); desenhar(); return $(`[name=d${rascunho.itens.length-1}]`).focus();
-      case 'ver': return ir('cliente');
-      case 'duplicar': return criar(atual.cliente, atual.titulo, atual.itens, atual.prazo);
-      case 'fechar': return $('#janela').close();
-      case 'cliente': return janela('Novo cliente', `<form id="f-cliente" novalidate><label>Empresa<input name="nome" maxlength="50"></label><label>Pessoa de contato<input name="pessoa" maxlength="50"></label><label>E-mail<input name="email" type="email" maxlength="80"></label><label>Cidade e estado<input name="cidade" maxlength="50" placeholder="Ex.: Canoas, RS"></label>${fim('Salvar cliente')}</form>`);
-      case 'ajuste': return janela('Pedir ajuste', `<form id="f-ajuste" novalidate><label>O que precisa mudar?<textarea name="pedido" rows="4" maxlength="240"></textarea></label>${fim('Enviar pedido')}</form>`);
-      case 'copiar': {
-        const texto = `Proposta nº ${atual.num} para ${atual.cliente}: ${atual.titulo}. ${dinheiro(total(atual))}, prazo de ${atual.prazo} dias. ${atual.pagamento}`;
-        const manual = () => janela('Resumo da proposta', `<label>Selecione e copie<textarea rows="5" readonly>${esc(texto)}</textarea></label><button class="bt verde" data-acao="fechar">Fechar</button>`);
-        return navigator.clipboard ? navigator.clipboard.writeText(texto).then(() => avisar('Resumo copiado'), manual) : manual();
-      }
-      case 'baixar': {
-        // o apóstrofo impede que a planilha execute fórmula digitada pelo usuário
-        const cel = v => `"${String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g,'""')}"`;
-        const csv = [['Número','Cliente','Título','Situação','Valor'], ...propostas.map(p => [p.num, p.cliente, p.titulo, STATUS[p.status], total(p).toFixed(2).replace('.',',')])].map(l => l.map(cel).join(';')).join('\n');
-        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type:'text/csv'})); a.download = 'propostas-demonstracao.csv'; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-        return avisar('Planilha baixada: propostas-demonstracao.csv');
-      }
-    }
-  });
+/** Atualiza valores sem redesenhar a folha, para não perder o cursor. */
+function contas(){
+  const d = vendo === null ? doc : versoes[vendo].dados;
+  const dif = vendo !== null && final(d) !== final(doc) ? ' class="valor mudou"' : ' class="valor"';
+  $('valor').innerHTML = `${d.desconto?`<s class="riscado">${brl(total(d))}</s>`:''}<span${dif}>${brl(final(d))}</span>`;
+  $('parc').innerHTML = parcelas(d).map(([r,v]) => `<li><span>${r}</span><span>${brl(v)}</span></li>`).join('');
+  const a = Math.max(1,Math.round(d.semanas*.2)), b = Math.max(2,Math.round(d.semanas*.35));
+  $('fases').innerHTML = [['Estudo',a],['Projeto',b],['Obra',d.semanas-a-b]].map(([n,s]) => `<div style="flex:${s} 1 0"><b>${n}</b>${s} sem.</div>`).join('');
+  $('nSemanas').textContent = d.semanas + ' semanas';
+  $('barraTotal').textContent = brl(final(d));
+  $('situacao').textContent = status;
+}
 
-  // mantém o documento ao lado sempre igual ao que está sendo digitado
-  document.addEventListener('input', e => {
-    const c = e.target; if(!c.closest('#f-prop')) return;
-    if(c.dataset.i !== undefined) rascunho.itens[Number(c.dataset.i)][Number(c.dataset.c)] = c.value;
-    else rascunho[c.name] = c.value;
-    $('#previa').innerHTML = documento(rascunho);
-  });
+function desenhaVersoes(){
+  $('versoes').innerHTML = versoes.map((v,i) => `<button role="tab" data-v="${i}" aria-selected="${vendo===i}"><b>v${v.n}</b>${v.quando}</button>`).join('')
+    + `<button role="tab" data-v="" aria-selected="${vendo===null}"><b>v${versoes.length+1}</b>${assinatura?'aprovada':'em edição'}</button>`;
+}
 
-  document.addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, v = n => f.elements[n].value.trim(), erro = f.querySelector('.erro');
-    const falha = (campo, msg) => { f.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); const c = f.elements[campo]; c.setAttribute('aria-invalid','true'); c.focus(); erro.textContent = msg; };
-    if(f.id === 'f-prop'){
-      const vai = e.submitter?.dataset.vai || 'salvar', p = rascunho;
-      if(v('titulo').length < 4) return falha('titulo','Dê um título com 4 letras ou mais.');
-      for(let i = 0; i < p.itens.length; i++){
-        if(String(p.itens[i][0]).trim().length < 3) return falha('d'+i, `Descreva o item ${i+1}.`);
-        if(!(Number(p.itens[i][1]) > 0)) return falha('v'+i, `Informe o valor do item ${i+1}.`);
-      }
-      const prazo = Number(v('prazo')), desconto = Number(v('desconto') || 0);
-      if(!Number.isInteger(prazo) || prazo < 1 || prazo > 365) return falha('prazo','O prazo vai de 1 a 365 dias.');
-      if(!(desconto >= 0 && desconto <= 50)) return falha('desconto','O desconto vai de 0 a 50%.');
-      if(v('pagamento').length < 4) return falha('pagamento','Explique a forma de pagamento.');
-      p.prazo = prazo; p.desconto = desconto;
-      if(vai === 'modelo'){
-        modelos.push({nome:p.titulo.trim(), prazo, itens:p.itens.map(i => [...i])});
-        return avisar('Modelo salvo. Veja em Modelos.');
-      }
-      const conteudo = x => JSON.stringify([x.cliente, x.titulo, x.itens.map(i => [i[0], Number(i[1])]), Number(x.prazo), Number(x.desconto), x.pagamento]);
-      const mudou = conteudo(p) !== conteudo(atual);
-      if(mudou && (atual.status === 'enviada' || atual.status === 'ajuste')){ p.versao++; p.historico = [['27/11', `Versão ${p.versao} salva`], ...p.historico]; p.status = 'rascunho'; }
-      if(vai === 'enviar' && p.status !== 'enviada'){ p.status = 'enviada'; p.historico = [['27/11', `Versão ${p.versao} enviada (simulação)`], ...p.historico]; }
-      Object.assign(atual, copia(p)); rascunho = copia(atual);
-      if(vai === 'enviar'){ ir('cliente'); return avisar('Envio simulado. Veja como o cliente recebe.'); }
-      desenhar(); return avisar(mudou ? 'Proposta salva' : 'Nada mudou, proposta já está salva');
-    }
-    if(f.id === 'f-assinar'){
-      if(v('nome').split(/\s+/).length < 2) return falha('nome','Escreva nome e sobrenome.');
-      if(!f.elements.aceito.checked) return falha('aceito','Marque que você concorda.');
-      atual.status = 'aprovada'; atual.assinatura = v('nome'); atual.historico.unshift(['27/11', `Aprovada por ${atual.assinatura}`]);
-      desenhar(); return avisar('Proposta aprovada');
-    }
-    if(f.id === 'f-ajuste'){
-      if(v('pedido').length < 8) return falha('pedido','Conte o que precisa mudar.');
-      atual.status = 'ajuste'; atual.historico.unshift(['27/11', 'Pediu ajuste: ' + v('pedido')]);
-      $('#janela').close(); abrir(atual); return avisar('Pedido de ajuste registrado');
-    }
-    if(f.id === 'f-cliente'){
-      if(v('nome').length < 3) return falha('nome','Informe o nome da empresa.');
-      if(clientes.some(c => c.nome.toLowerCase() === v('nome').toLowerCase())) return falha('nome','Essa empresa já está cadastrada.');
-      if(v('pessoa').length < 2) return falha('pessoa','Informe a pessoa de contato.');
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) return falha('email','Informe um e-mail válido.');
-      if(v('cidade').length < 3) return falha('cidade','Informe a cidade.');
-      cli = clientes.push({nome:v('nome'), pessoa:v('pessoa'), email:v('email'), cidade:v('cidade')}) - 1;
-      $('#janela').close(); desenhar(); return avisar('Cliente salvo');
-    }
-  });
-  desenhar(true);
-})();
+/** Lista em português o que separa uma versão antiga da atual. */
+function diferencas(a){
+  const l = [];
+  if(final(a) !== final(doc)) l.push(`Total: ${brl(final(a))} virou ${brl(final(doc))}`);
+  if(a.semanas !== doc.semanas) l.push(`Prazo: ${a.semanas} virou ${doc.semanas} semanas`);
+  if(a.parcelas !== doc.parcelas) l.push(`Pagamento: ${a.parcelas}x virou ${doc.parcelas}x`);
+  doc.itens.filter(i => i.on && !a.itens.some(x => x.t === i.t)).forEach(i => l.push(`Entrou: ${i.t}`));
+  a.itens.filter(i => !doc.itens.some(x => x.t === i.t && x.on)).forEach(i => l.push(`Saiu: ${i.t}`));
+  if(a.titulo !== doc.titulo) l.push('Título reescrito');
+  if(a.abre !== doc.abre) l.push('Abertura reescrita');
+  if(JSON.stringify(a.blocos) !== JSON.stringify(doc.blocos)) l.push('Blocos da proposta mudaram');
+  return l.length ? l : ['Nada mudou desde então'];
+}
+
+function margem(){
+  const m = $('margem');
+  m.innerHTML = vendo === null ? '' : `<div class="diferencas"><b>Da v${versoes[vendo].n} para a atual</b><ul>${diferencas(versoes[vendo].dados).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  comentarios.forEach((c,i) => m.insertAdjacentHTML('beforeend', `<div class="comentario${c.ok?' ok':''}"><b>${esc(c.quem)}</b><small>${c.quando}</small><p>${esc(c.t)}</p><button data-ok="${i}">${c.ok?'Reabrir':'Marcar como resolvido'}</button></div>`));
+}
+
+let tempoAviso;
+function avisa(t){ $('toast').textContent = t; clearTimeout(tempoAviso); tempoAviso = setTimeout(() => $('toast').textContent = '', 2800); }
+function mexeu(){ if(!assinatura) { status = `Rascunho da versão ${versoes.length+1}`; $('situacao').textContent = status; } }
+
+const folha = $('folha');
+folha.addEventListener('input', e => {
+  const t = e.target;
+  if(t.id === 'semanas'){ doc.semanas = +t.value; contas(); mexeu(); return; }
+  if(t.id === 'desconto'){ doc.desconto = Math.max(0,Math.min(30,+t.value||0)); contas(); mexeu(); return; }
+  const c = t.dataset.campo; if(!c) return;
+  const [k,i] = c.split('.'), txt = t.textContent;
+  if(i === undefined) doc[k] = txt;
+  else if(k === 'v') doc.itens[i].v = Math.min(9999999, +txt.replace(/\D/g,'') || 0);
+  else doc.itens[i][k] = txt;
+  contas(); mexeu();
+});
+folha.addEventListener('focusout', e => {
+  const c = e.target.dataset.campo;
+  if(c?.startsWith('v.')) e.target.textContent = doc.itens[c.slice(2)].v.toLocaleString('pt-BR');
+});
+folha.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.dataset.campo){ e.preventDefault(); e.target.blur(); } });
+folha.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const d = b.dataset, it = doc.itens;
+  let foco = null;
+  if(b.id === 'troca'){ doc.foto = (doc.foto+1) % FOTOS.length; foco = '#troca'; }
+  else if(b.id === 'mais'){ it.push({t:'Novo item',d:'Descreva o que o cliente recebe.',v:1000,on:true}); }
+  else if(d.sobe !== undefined){ const i = +d.sobe; if(i > 0){ [it[i-1],it[i]] = [it[i],it[i-1]]; foco = `[data-sobe="${i-1}"]`; } else return; }
+  else if(d.desce !== undefined){ const i = +d.desce; if(i < it.length-1){ [it[i+1],it[i]] = [it[i],it[i+1]]; foco = `[data-desce="${i+1}"]`; } else return; }
+  else if(d.liga !== undefined){ it[d.liga].on = !it[d.liga].on; foco = `[data-liga="${d.liga}"]`; }
+  else if(d.tira !== undefined){ it.splice(+d.tira,1); avisa('Item excluído. A versão salva ainda tem ele.'); }
+  else if(d.par){ doc.parcelas = +d.par; foco = `[data-par="${d.par}"]`; }
+  else return;
+  mexeu(); desenha();
+  if(foco) folha.querySelector(foco)?.focus({preventScroll:true});
+  if(b.id === 'mais'){ const n = folha.querySelector(`[data-campo="t.${it.length-1}"]`); n.focus(); getSelection().selectAllChildren(n); }
+});
+
+$('blocos').onclick = e => {
+  const b = e.target.closest('[data-bloco]'); if(!b) return;
+  const k = b.dataset.bloco, tem = doc.blocos.includes(k);
+  doc.blocos = tem ? doc.blocos.filter(x => x !== k) : [...doc.blocos, k];
+  mexeu(); desenha();
+  if(!tem) $('bloco-'+k).scrollIntoView({block:'center'});
+};
+$('versoes').onclick = e => {
+  const b = e.target.closest('[data-v]'); if(!b) return;
+  vendo = b.dataset.v === '' ? null : +b.dataset.v; desenha();
+  $('versoes').querySelector(`[data-v="${b.dataset.v}"]`).focus({preventScroll:true});
+};
+$('restaurar').onclick = () => {
+  if(assinatura) return avisa('A proposta já foi aprovada.');
+  const n = versoes[vendo].n; doc = copia(versoes[vendo].dados); vendo = null; mexeu(); desenha(); avisa(`Versão ${n} copiada para a edição atual.`);
+};
+$('margem').onclick = e => { const b = e.target.closest('[data-ok]'); if(!b) return; comentarios[b.dataset.ok].ok = !comentarios[b.dataset.ok].ok; margem(); };
+$('salvar').onclick = () => {
+  if(assinatura) return avisa('A proposta já foi aprovada.');
+  if(JSON.stringify(versoes.at(-1).dados) === JSON.stringify(doc)) return avisa('Nada mudou desde a última versão.');
+  versoes.push({n:versoes.length+1,quando:'agora',dados:copia(doc)}); vendo = null; mexeu(); desenha(); avisa(`Versão ${versoes.length} salva.`);
+};
+$('enviar').onclick = () => {
+  if(assinatura) return avisa('A proposta já foi aprovada.');
+  if(JSON.stringify(versoes.at(-1).dados) !== JSON.stringify(doc)) versoes.push({n:versoes.length+1,quando:'agora',dados:copia(doc)});
+  status = `Versão ${versoes.length} enviada, esperando resposta`; modo(true); avisa('Enviada. Esta é a tela que o cliente abre.');
+};
+function modo(c){
+  cliente = c; vendo = null; document.body.classList.toggle('cliente', c);
+  $('modo').textContent = c ? 'Voltar a editar' : 'Ver como cliente'; $('modo').setAttribute('aria-pressed', c);
+  document.querySelectorAll('.so-cliente').forEach(b => b.hidden = !c || !!assinatura);
+  $('enviar').hidden = c;
+  $('salvar').hidden = c;
+  desenha(); scrollTo(0,0);
+}
+$('modo').onclick = () => modo(!cliente);
+document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => b.closest('dialog').close());
+$('ajuste').onclick = () => { $('textoAjuste').value = ''; $('dAjuste').showModal(); };
+$('mandaAjuste').onclick = () => {
+  const t = $('textoAjuste').value.trim(); if(!t) return $('textoAjuste').focus();
+  comentarios.unshift({quem:'Cliente',quando:'agora',t,ok:false}); status = 'Cliente pediu um ajuste';
+  $('dAjuste').close(); modo(false); avisa('Pedido recebido. Ele está na margem da proposta.');
+  $('margem').scrollIntoView({block:'nearest'});
+};
+
+const tela = $('tela'), ctx = tela.getContext('2d');
+let riscou = false, riscando = false;
+const ponto = e => { const r = tela.getBoundingClientRect(); return [(e.clientX-r.left)*tela.width/r.width, (e.clientY-r.top)*tela.height/r.height]; };
+const limpa = () => { ctx.clearRect(0,0,tela.width,tela.height); riscou = false; $('nomeAssina').value = ''; $('erroAssina').textContent = ''; };
+tela.addEventListener('pointerdown', e => { tela.setPointerCapture(e.pointerId); riscando = true; ctx.beginPath(); ctx.moveTo(...ponto(e)); });
+tela.addEventListener('pointermove', e => { if(!riscando) return; Object.assign(ctx,{lineWidth:4,lineCap:'round',lineJoin:'round',strokeStyle:'#1d1a16'}); ctx.lineTo(...ponto(e)); ctx.stroke(); riscou = true; });
+tela.addEventListener('pointerup', () => riscando = false);
+tela.addEventListener('pointercancel', () => riscando = false);
+$('limpar').onclick = limpa;
+$('aprovar').onclick = () => { limpa(); $('resumoAssina').textContent = `${brl(final(doc))} em ${doc.parcelas}x, com prazo de ${doc.semanas} semanas.`; $('dAssina').showModal(); };
+$('confirmar').onclick = () => {
+  const nome = $('nomeAssina').value.trim();
+  if(!riscou && nome.length < 3){ $('erroAssina').textContent = 'Desenhe a assinatura ou escreva seu nome.'; return; }
+  if(!riscou){ ctx.fillStyle = '#1d1a16'; ctx.font = 'italic 72px Newsreader, Georgia, serif'; ctx.fillText(nome, 30, 200, tela.width-60); }
+  assinatura = tela.toDataURL(); status = 'Aprovada pelo cliente'; versoes.push({n:versoes.length+1,quando:'assinada',dados:copia(doc)});
+  $('dAssina').close(); document.querySelectorAll('.so-cliente').forEach(b => b.hidden = true); desenha();
+  folha.querySelector('.assinado').scrollIntoView({block:'center'});
+};
+desenha();
 </script>
 </body>
 </html>
