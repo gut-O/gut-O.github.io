@@ -19,14 +19,53 @@ nav{display:flex;gap:24px;align-items:center}nav a{text-decoration:none;font-wei
 .btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:99px;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}.btn.vazio{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}
 a:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-.topo{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:88px}
-.topo h1{font-size:clamp(42px,5.6vw,74px);font-weight:800}
-.topo h1 mark{background:linear-gradient(transparent 62%,var(--lima) 62%);color:inherit}
-.topo p{color:var(--cinza);font-size:19px;margin:22px 0 30px;max-width:520px}
-.acoes{display:flex;gap:12px;flex-wrap:wrap}
-.pilha{position:relative;aspect-ratio:1/.86}
-.pilha img{position:absolute;width:76%;border-radius:12px;border:1px solid var(--linha);box-shadow:0 24px 60px #0f143026}
-.pilha img:nth-child(1){left:0;top:0;transform:rotate(-4deg)}.pilha img:nth-child(2){right:0;top:24%;transform:rotate(3deg)}.pilha img:nth-child(3){left:8%;bottom:0;transform:rotate(-1deg)}
+.hero{position:relative;overflow:hidden;background:#080b1d;color:#fff;margin-top:-70px;min-height:max(640px,100svh);display:flex;align-items:center}
+.hero::before{content:'';position:absolute;inset:-30%;background:radial-gradient(40% 40% at 28% 38%,#2740ff59,transparent 70%),radial-gradient(30% 30% at 72% 68%,#7b5cff33,transparent 70%);animation:luz 16s ease-in-out infinite alternate}
+.topo{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:70px}
+.topo>div{max-width:560px}
+.topo h1{font-size:clamp(42px,5.4vw,76px);font-weight:800}
+.linha{display:block;overflow:hidden;padding-bottom:.08em}
+.linha>span{display:block;animation:sobe .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.linha:nth-child(2)>span{animation-delay:calc(var(--d,0s) + .1s)}.linha:nth-child(3)>span{animation-delay:calc(var(--d,0s) + .2s)}.linha:nth-child(4)>span{animation-delay:calc(var(--d,0s) + .3s)}
+.com-intro{--d:2.95s}
+.topo h1 mark{position:relative;background:none;color:var(--lima)}
+.topo h1 mark::after{content:'';position:absolute;left:0;right:0;bottom:-.02em;height:3px;background:var(--lima);transform-origin:left;animation:risca .8s calc(var(--d,0s) + .9s) cubic-bezier(.6,0,.2,1) both}
+.topo p{color:#b9c0e6;font-size:19px;margin:26px 0 34px;max-width:480px;animation:aparece .8s calc(var(--d,0s) + .5s) both}
+.acoes{display:flex;gap:12px;flex-wrap:wrap;animation:aparece .8s calc(var(--d,0s) + .65s) both}
+.hero .btn{background:var(--lima);color:var(--noite)}.hero .btn.vazio{background:#ffffff0a;color:#fff;border-color:#ffffff55}
+.parede{position:absolute;z-index:1;top:-18%;bottom:-18%;right:-5%;width:52%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transform:perspective(1600px) rotateY(-16deg) rotateX(6deg) rotate(3deg);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);animation:aparece 1.2s var(--d,0s) both}
+.entrada{animation:entra 1.5s cubic-bezier(.16,.9,.2,1) both;animation-delay:var(--d,0s);height:max-content}.entrada:nth-child(2){animation-delay:calc(var(--d,0s) + .14s)}.entrada:nth-child(3){animation-delay:calc(var(--d,0s) + .28s)}
+.coluna{display:flex;flex-direction:column;animation:corre 46s linear infinite;will-change:transform;height:max-content}
+.entrada:nth-child(2) .coluna{animation-duration:60s;animation-direction:reverse}.entrada:nth-child(3) .coluna{animation-duration:52s}
+.coluna img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:18px;box-shadow:0 30px 60px #0007;border:1px solid #ffffff1f}
+.hero::after{content:'';position:absolute;z-index:1;left:0;right:0;bottom:0;height:140px;background:linear-gradient(transparent,#080b1d)}
+header::before{content:'';position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(#05071ae6,transparent);transition:opacity .3s}header.rolou::before{opacity:0}
+header{background:transparent;border-color:transparent;color:#fff;backdrop-filter:none;transition:background .3s,color .3s,border-color .3s}
+header.rolou{background:#f4f5faee;color:var(--tinta);border-color:var(--linha);backdrop-filter:blur(10px)}
+.intro{display:none}
+.com-intro .intro{display:block;position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer}
+.cortina{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.cortina i{background:#05071a;margin-right:-1px;animation:abre .75s cubic-bezier(.76,0,.18,1) forwards;animation-delay:calc(2.75s + var(--n)*.07s)}
+.palco{position:absolute;inset:0;perspective:900px;display:grid;place-items:center;color:#fff;font:800 clamp(52px,12vw,170px)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.04em;text-align:center;animation:some .35s 2.65s forwards}
+.palco img{position:absolute;width:clamp(240px,34vw,500px);aspect-ratio:3/2;object-fit:cover;object-position:top;border-radius:12px;left:50%;top:50%;opacity:0;box-shadow:0 30px 80px #000a;animation:voa 1.7s cubic-bezier(.35,0,.65,1) forwards;animation-delay:calc(var(--n)*.14s)}
+.palco b,.palco strong{grid-area:1/1;position:relative;z-index:2;opacity:0;text-shadow:0 10px 50px #05071a}
+.palco b{animation:palavra .52s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.15s + var(--n)*.5s)}
+.palco strong{font-size:clamp(46px,8.5vw,120px);letter-spacing:-.015em;animation:nome .8s 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+.palco strong::after{content:'';display:block;height:5px;margin-top:18px;background:var(--lima);animation:risca .7s 2s both cubic-bezier(.6,0,.2,1)}
+.palco small{position:absolute;bottom:34px;font:600 13px 'Instrument Sans',sans-serif;letter-spacing:0;color:#8e95bb}
+.inclina{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:inherit;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.luz{position:absolute;z-index:1;width:640px;height:640px;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#5b73ff33,transparent 65%);transform:translate(var(--lx,-999px),var(--ly,-999px));transition:transform .35s ease-out}
+@keyframes voa{0%{opacity:0;transform:translate(-50%,-50%) translate3d(0,0,-1100px)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) translate3d(var(--x),var(--y),720px) rotate(var(--g))}}
+@keyframes palavra{0%{opacity:0;transform:translateY(40%) scale(.92)}30%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-35%) scale(1.04)}}
+@keyframes nome{from{opacity:0;transform:scale(1.35);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes some{to{opacity:0;transform:translateY(-60px)}}
+@keyframes abre{to{transform:translateY(-101%)}}
+@keyframes entra{from{opacity:0;transform:translateY(60vh) scale(1.2)}}
+@keyframes sobe{from{transform:translateY(110%)}}
+@keyframes aparece{from{opacity:0}}
+@keyframes risca{from{transform:scaleX(0)}}
+@keyframes corre{to{transform:translateY(-50%)}}
+@keyframes luz{to{transform:translate(8%,-6%) scale(1.12)}}
 .faixa{border-block:1px solid var(--linha);padding:0 24px}
 .servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);padding:0 1px}
 .servicos a{background:var(--branco);padding:28px 24px;text-decoration:none}.servicos a:hover{background:#eef0ff}
@@ -55,17 +94,20 @@ figcaption{color:var(--cinza);font-size:14px;margin-top:10px}
 .fim h2{font-size:clamp(34px,5vw,60px);max-width:760px;margin:0 auto 18px}.fim p{color:#b9bfe0;margin-bottom:30px}
 .fim .btn{background:var(--lima);color:var(--noite)}
 footer{background:var(--noite);color:#8e95bb;font-size:14px;padding-bottom:34px;text-align:center}
-@media(max-width:860px){nav a:not(.btn){display:none}.topo{grid-template-columns:1fr;padding-top:44px;padding-bottom:56px}
+@media(max-width:860px){nav a:not(.btn){display:none}.hero{flex-direction:column;min-height:0}.topo{padding-top:112px;padding-bottom:30px}
+.luz{display:none}.parede{position:relative;top:auto;bottom:auto;right:auto;width:118%;height:360px;overflow:hidden;gap:10px;transform:rotate(-3deg);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 72%,transparent)}.coluna img{margin-bottom:10px}
 .servicos{grid-template-columns:1fr 1fr}.duas,.midia,.como{grid-template-columns:1fr}.quatro{grid-template-columns:1fr 1fr}.grade{grid-template-columns:1fr}section{padding-top:64px}}
 @media(max-width:480px){.servicos{grid-template-columns:1fr}header strong{font-size:17px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
-</style></head><body>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto}.intro{display:none!important}}
+</style>
+<script>try{if(!sessionStorage.getItem('abriu')&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('com-intro');sessionStorage.setItem('abriu','1')}}catch(e){}</script></head><body>
+<div class="intro" aria-hidden="true"><div class="cortina"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></div><div class="palco"><img src="img/casa-origem.webp" alt="" style="--n:0;--x:-62vw;--y:-34vh;--g:-9deg"><img src="img/fluxo-caixa.webp" alt="" style="--n:1;--x:58vw;--y:-30vh;--g:7deg"><img src="img/lex-advocacia.webp" alt="" style="--n:2;--x:-54vw;--y:36vh;--g:6deg"><img src="img/pulso-eventos.webp" alt="" style="--n:3;--x:66vw;--y:32vh;--g:-8deg"><img src="img/vendasimples.webp" alt="" style="--n:4;--x:-8vw;--y:-52vh;--g:4deg"><img src="img/vale-imoveis.webp" alt="" style="--n:5;--x:12vw;--y:54vh;--g:-5deg"><img src="img/aurora-studio.webp" alt="" style="--n:6;--x:-72vw;--y:4vh;--g:8deg"><img src="img/obraflow.webp" alt="" style="--n:7;--x:74vw;--y:-2vh;--g:-6deg"><img src="img/atlas-performance.webp" alt="" style="--n:8;--x:34vw;--y:-48vh;--g:9deg"><b style="--n:0">Sites.</b><b style="--n:1">Sistemas.</b><b style="--n:2">Automação.</b><strong>Augusto Meinen</strong><small>Clique para pular</small></div></div>
 <header><div class="w"><strong>Augusto Meinen</strong><nav><a href="#sistemas">Sistemas</a><a href="#sites">Sites</a><a href="#artes">Artes e vídeo</a><a href="#marcas">Marcas</a><a href="#planilhas">Planilhas</a><a class="btn" href="https://www.99freelas.com.br/user/gutomarchezan">Falar comigo</a></nav></div></header>
 <main>
-<div class="w topo"><div><h1>Você explica o problema. Eu entrego <mark>funcionando</mark>.</h1>
+<div class="hero"><div class="w topo"><div><h1><span class="linha"><span>Você explica</span></span><span class="linha"><span>o problema. Eu</span></span><span class="linha"><span>entrego</span></span><span class="linha"><span><mark>funcionando</mark>.</span></span></h1>
 <p>Sou engenheiro de software. Faço sites, sistemas, automações e também as peças que o seu negócio publica.</p>
-<div class="acoes"><a class="btn" href="https://www.99freelas.com.br/user/gutomarchezan">Pedir orçamento no 99Freelas</a><a class="btn vazio" href="#sistemas">Ver trabalhos</a></div></div>
-<div class="pilha"><img src="img/vendasimples.webp" alt="Sistema de compras"><img src="img/casa-origem.webp" alt="Site de arquitetura"><img src="img/fluxo-caixa.webp" alt="Painel financeiro"></div></div>
+<div class="acoes"><a class="btn" href="https://www.99freelas.com.br/user/gutomarchezan">Pedir orçamento no 99Freelas</a><a class="btn vazio" href="#sistemas">Ver trabalhos</a></div></div></div>
+<div class="parede" aria-hidden="true"><div class="inclina"><div class="entrada"><div class="coluna"><img src="img/vendasimples.webp" alt=""><img src="img/lex-advocacia.webp" alt=""><img src="img/pulso-eventos.webp" alt=""><img src="img/obraflow.webp" alt=""><img src="img/vendasimples.webp" alt=""><img src="img/lex-advocacia.webp" alt=""><img src="img/pulso-eventos.webp" alt=""><img src="img/obraflow.webp" alt=""></div></div><div class="entrada"><div class="coluna"><img src="img/casa-origem.webp" alt=""><img src="img/fluxo-caixa.webp" alt=""><img src="img/aurora-studio.webp" alt=""><img src="img/trilha-estudos.webp" alt=""><img src="img/casa-origem.webp" alt=""><img src="img/fluxo-caixa.webp" alt=""><img src="img/aurora-studio.webp" alt=""><img src="img/trilha-estudos.webp" alt=""></div></div><div class="entrada"><div class="coluna"><img src="img/atlas-performance.webp" alt=""><img src="img/propostaflow.webp" alt=""><img src="img/vale-imoveis.webp" alt=""><img src="img/agendaflow.webp" alt=""><img src="img/atlas-performance.webp" alt=""><img src="img/propostaflow.webp" alt=""><img src="img/vale-imoveis.webp" alt=""><img src="img/agendaflow.webp" alt=""></div></div></div></div><div class="luz" aria-hidden="true"></div></div>
 <div class="faixa"><div class="w servicos"><a href="#sites"><h3>Sites e páginas de venda</h3><p>No ar, rápidos e prontos para o celular.</p></a><a href="#sistemas"><h3>Sistemas web</h3><p>Para tirar o controle das planilhas soltas.</p></a><a href="#sistemas"><h3>Automação e IA</h3><p>Atendimento, triagem e integração entre ferramentas.</p></a><a href="#artes"><h3>Artes e identidade</h3><p>Posts, carrosséis, anúncios e logotipo.</p></a><a href="#artes"><h3>Vídeos curtos</h3><p>Peças animadas para Reels e Stories.</p></a><a href="#planilhas"><h3>Planilhas e relatórios</h3><p>Contas automáticas e painel fácil de ler.</p></a></div></div>
 <section id="sistemas" class="w"><div class="cab"><h2>Sistemas que você pode testar</h2><p>Projetos demonstrativos feitos por mim. Abra e navegue.</p></div><div class="grade"><a class="item" href="trabalhos/vendasimples/"><div class="janela"><img loading="lazy" src="img/vendasimples.webp" alt="Tela do projeto Vértice"></div><h3>Vértice</h3><p>Fábrica de drinks: produção, estoque, pedidos e clientes.</p></a><a class="item" href="trabalhos/fluxo-caixa/"><div class="janela"><img loading="lazy" src="img/fluxo-caixa.webp" alt="Tela do projeto Orbe"></div><h3>Orbe</h3><p>Fluxo de caixa com entradas, saídas e contas a receber.</p></a><a class="item" href="trabalhos/obraflow/"><div class="janela"><img loading="lazy" src="img/obraflow.webp" alt="Tela do projeto Traço"></div><h3>Traço</h3><p>Gestão de obra: cronograma, medições e pendências.</p></a><a class="item" href="trabalhos/propostaflow/"><div class="janela"><img loading="lazy" src="img/propostaflow.webp" alt="Tela do projeto Acordo"></div><h3>Acordo</h3><p>Propostas comerciais com versões e aprovação.</p></a><a class="item" href="trabalhos/trilha-estudos/"><div class="janela"><img loading="lazy" src="img/trilha-estudos.webp" alt="Tela do projeto Plural"></div><h3>Plural</h3><p>Curso online com progresso e certificado.</p></a></div></section>
 <section id="sites" class="w"><div class="cab"><h2>Sites e páginas de venda</h2><p>Cada um com a cara do seu ramo.</p></div><div class="grade"><a class="item" href="landings/casa-origem/"><div class="janela"><img loading="lazy" src="img/casa-origem.webp" alt="Tela do projeto Casa Origem"></div><h3>Casa Origem</h3><p>Arquitetura e interiores.</p></a><a class="item" href="landings/lex-advocacia/"><div class="janela"><img loading="lazy" src="img/lex-advocacia.webp" alt="Tela do projeto Léx"></div><h3>Léx</h3><p>Escritório de advocacia.</p></a><a class="item" href="landings/atlas-performance/"><div class="janela"><img loading="lazy" src="img/atlas-performance.webp" alt="Tela do projeto Atlas"></div><h3>Atlas</h3><p>Treino personalizado.</p></a><a class="item" href="trabalhos/vale-imoveis/"><div class="janela"><img loading="lazy" src="img/vale-imoveis.webp" alt="Tela do projeto Vale"></div><h3>Vale</h3><p>Imobiliária com busca de imóveis.</p></a><a class="item" href="trabalhos/aurora-studio/"><div class="janela"><img loading="lazy" src="img/aurora-studio.webp" alt="Tela do projeto Aurora"></div><h3>Aurora</h3><p>Estética com reserva de horário.</p></a><a class="item" href="trabalhos/agendaflow/"><div class="janela"><img loading="lazy" src="img/agendaflow.webp" alt="Tela do projeto Ritmo"></div><h3>Ritmo</h3><p>Agenda online para serviços.</p></a><a class="item" href="trabalhos/pulso-eventos/"><div class="janela"><img loading="lazy" src="img/pulso-eventos.webp" alt="Tela do projeto Pulso"></div><h3>Pulso</h3><p>Evento com programação e inscrição.</p></a></div></section>
@@ -85,4 +127,9 @@ footer{background:var(--noite);color:#8e95bb;font-size:14px;padding-bottom:34px;
 <li><h3>Você recebe e confere</h3><p>Entrego os arquivos ou o sistema no ar, com explicação simples de uso.</p></li></ol></section>
 <div class="fim"><div class="w"><h2>Tem um projeto parado?</h2><p>Me conte em duas linhas. Respondo com o que dá para fazer.</p><a class="btn" href="https://www.99freelas.com.br/user/gutomarchezan">Falar comigo no 99Freelas</a></div></div>
 </main><footer><div class="w">Augusto Meinen · <a href="https://github.com/gut-O">GitHub</a></div></footer>
+<script>const t=document.querySelector('header'),m=()=>t.classList.toggle('rolou',scrollY>40);addEventListener('scroll',m,{passive:true});m()
+const r=document.documentElement,i=document.querySelector('.intro'),h=document.querySelector('.hero'),w=document.querySelector('.inclina'),l=document.querySelector('.luz')
+const pula=()=>{if(!i.isConnected)return;r.style.setProperty('--d','0s');i.remove()}
+if(r.classList.contains('com-intro')){i.addEventListener('click',pula);addEventListener('keydown',pula,{once:true});addEventListener('wheel',pula,{once:true,passive:true});addEventListener('touchmove',pula,{once:true,passive:true});setTimeout(()=>i.remove(),3900)}else i.remove()
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)h.addEventListener('pointermove',e=>{const b=h.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;w.style.setProperty('--rx',(x/b.width-.5)*10+'deg');w.style.setProperty('--ry',(.5-y/b.height)*7+'deg');l.style.setProperty('--lx',x-320+'px');l.style.setProperty('--ly',y-320+'px')})</script>
 </body></html>
