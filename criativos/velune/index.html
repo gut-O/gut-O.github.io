@@ -3,14 +3,14 @@
 <title>VELÚNE · Marca demonstrativa · Augusto Meinen</title>
 <meta name="description" content="Peças da marca demonstrativa VELÚNE: campanha, feed, carrossel, stories, identidade e vídeo.">
 <link rel="icon" href="data:,">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Noto+Sans+Display:wdth,wght@62.5..100,800&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+Display:wdth,wght@62.5..100,800&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{--f:#382522;--t:#f7f1e8;--d:#d9a077}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:var(--f);color:var(--t);font:17px/1.55 'Instrument Sans',system-ui,sans-serif}
 a{color:inherit}img,video{display:block;max-width:100%}
 a:focus-visible,button:focus-visible,.trilho:focus-visible{outline:3px solid var(--d);outline-offset:3px}
 .w{max-width:1180px;margin:auto;padding:0 24px}
-.volta{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;font-size:15px;font-weight:600}.volta a{text-decoration:none}
+.voltar{display:inline-block;margin-top:22px;font-weight:600;font-size:15px;text-decoration:none}.voltar:hover{text-decoration:underline}
 .capa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:48px;align-items:center;padding-top:24px;padding-bottom:40px}
 h1,h2{font-family:var(--fonte);line-height:1}
 h1{font-size:clamp(70px,12vw,170px)}h2{font-size:clamp(32px,4vw,48px)}
@@ -39,13 +39,26 @@ section{padding-top:72px}section>.w>p{opacity:.8;margin:8px 0 24px}
 .visor div{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){.capa{grid-template-columns:minmax(0,1fr);gap:30px}.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grade.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.grade.identidade{grid-template-columns:minmax(0,1fr)}section{padding-top:52px}.w{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+@media(max-width:1000px){.menu .longo{display:none}.menu .w{gap:20px}.menu nav{gap:18px}}
+.menu{position:sticky;top:0;z-index:20;background:#f4f5faf5;color:#0f1430;border-bottom:1px solid #e1e4f0;backdrop-filter:blur(10px);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.4}
+.menu .w{display:flex;align-items:center;gap:32px;height:70px;max-width:1180px;margin:auto;padding:0 24px}
+.menu .nome{font:800 20px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.menu nav{display:flex;gap:26px}
+.menu nav a{text-decoration:none;font-weight:600;font-size:15px;padding:6px 0 4px;border-bottom:3px solid transparent;white-space:nowrap}
+.menu nav a:hover{border-color:currentColor}.menu nav a[aria-current=page]{border-color:#2740ff}
+.menu .pedir{background:#2740ff;color:#fff;border-radius:99px;padding:11px 20px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.menu a:focus-visible{outline:3px solid #2740ff;outline-offset:3px}
+@media(max-width:760px){.menu .w{flex-wrap:wrap;height:auto;padding:10px 16px 0;gap:6px 12px}.menu .nome{font-size:17px}.menu .pedir{padding:8px 14px;font-size:14px}
+.menu .longo{display:none}.menu nav{order:3;width:100%;justify-content:space-between;gap:6px}.menu nav a{font-size:14px;padding:8px 0 7px}}
 </style></head><body class="velune">
-<nav class="w volta"><a href="../../#criativos">&#8592; Portfólio de Augusto Meinen</a><a href="https://www.99freelas.com.br/user/gutomarchezan">Falar comigo</a></nav>
+<header class="menu"><div class="w"><a class="nome" href="../../">Augusto Meinen</a><nav aria-label="Áreas"><a href="../../sites/">Sites</a><a href="../../sistemas/">Sistemas</a><a href="../../marcas/">Marcas<span class="longo"> e identidade</span></a><a href="../../artes/" aria-current="page">Artes e vídeo</a><a href="../../planilhas/">Planilhas</a></nav><a class="pedir" href="https://www.99freelas.com.br/user/gutomarchezan">Pedir orçamento</a></div></header>
 <main>
+<div class="w"><a class="voltar" href="../../artes/">&#8592; Voltar para Artes e vídeo</a></div>
 <div class="w capa"><div><span class="selo">Marca demonstrativa</span><h1>VELÚNE</h1><p class="chamada">O silêncio deixa rastro.</p><p>Perfumaria. Luz quente, serifa e muito respiro. Marca inventada para este portfólio: não há produto à venda, e as imagens de produto foram criadas digitalmente.</p></div><div class="filme"><video muted loop playsinline preload="none" poster="poster.webp" src="motion.mp4" aria-label="Vídeo animado da marca demonstrativa VELÚNE"></video><button type="button" aria-label="Tocar ou pausar o vídeo de VELÚNE">Tocar</button></div></div>
 <section id="hero"><div class="w"><h2>Campanha</h2><p>A peça principal.</p><div class="hero-peca"><button type="button" class="peca" aria-label="Ampliar: Campanha principal: O silêncio deixa rastro, com o frasco âmbar"><img loading="lazy" width="1080" height="1350" src="hero-1.webp" alt="VELÚNE: Campanha principal: O silêncio deixa rastro, com o frasco âmbar"></button></div></div></section><section id="feed"><div class="w"><h2>Feed</h2><p>Três posts.</p><div class="grade feed"><button type="button" class="peca" aria-label="Ampliar: Presença, com o frasco sobre pedra"><img loading="lazy" width="1080" height="1350" src="feed-1.webp" alt="VELÚNE: Presença, com o frasco sobre pedra"></button><button type="button" class="peca" aria-label="Ampliar: O toque do âmbar"><img loading="lazy" width="1080" height="1350" src="feed-2.webp" alt="VELÚNE: O toque do âmbar"></button><button type="button" class="peca" aria-label="Ampliar: O ritual é seu"><img loading="lazy" width="1080" height="1350" src="feed-3.webp" alt="VELÚNE: O ritual é seu"></button></div></div></section><section id="carrossel"><div class="w"><h2>Carrossel</h2><p>Cinco telas, na ordem de leitura.</p><div class="trilho" tabindex="0" aria-label="Telas do carrossel"><button type="button" class="peca" aria-label="Ampliar: O que fica quando você sai?"><img loading="lazy" width="1080" height="1350" src="carrossel-1.webp" alt="VELÚNE: O que fica quando você sai?"></button><button type="button" class="peca" aria-label="Ampliar: Primeiro, o calor"><img loading="lazy" width="1080" height="1350" src="carrossel-2.webp" alt="VELÚNE: Primeiro, o calor"></button><button type="button" class="peca" aria-label="Ampliar: Depois, a pele"><img loading="lazy" width="1080" height="1350" src="carrossel-3.webp" alt="VELÚNE: Depois, a pele"></button><button type="button" class="peca" aria-label="Ampliar: Um gesto, um rastro"><img loading="lazy" width="1080" height="1350" src="carrossel-4.webp" alt="VELÚNE: Um gesto, um rastro"></button><button type="button" class="peca" aria-label="Ampliar: O silêncio deixa rastro"><img loading="lazy" width="1080" height="1350" src="carrossel-5.webp" alt="VELÚNE: O silêncio deixa rastro"></button></div><div class="setas"><button type="button" data-rola="-1">Anterior</button><button type="button" data-rola="1">Próxima</button></div></div></section><section id="stories"><div class="w"><h2>Stories</h2><p>Duas artes verticais.</p><div class="grade stories"><button type="button" class="peca" aria-label="Ampliar: O silêncio deixa rastro"><img loading="lazy" width="720" height="1280" src="stories-1.webp" alt="VELÚNE: O silêncio deixa rastro"></button><button type="button" class="peca" aria-label="Ampliar: Descubra a fragrância"><img loading="lazy" width="720" height="1280" src="stories-2.webp" alt="VELÚNE: Descubra a fragrância"></button></div></div></section><section id="identidade"><div class="w"><h2>Identidade</h2><p>Logotipo, cores, tipografia e aplicações.</p><div class="grade identidade"><button type="button" class="peca" aria-label="Ampliar: Prancha de identidade: logotipo, cores, tipografia e embalagem"><img loading="lazy" width="1600" height="1200" src="identidade-1.webp" alt="VELÚNE: Prancha de identidade: logotipo, cores, tipografia e embalagem"></button></div></div></section>
 </main>
-<div class="w outras"><small>Outras marcas demonstrativas</small><a href="../zurva/">Ver ZURVÁ</a><a href="../kirvex/">Ver KIRVEX</a><a href="../../#criativos">Voltar ao portfólio</a></div>
+<div class="w outras"><small>Outras marcas demonstrativas</small><a href="../zurva/">Ver ZURVÁ</a><a href="../kirvex/">Ver KIRVEX</a><a href="../../artes/">Voltar para Artes e vídeo</a></div>
 <dialog class="visor" aria-label="Peça ampliada"><img alt="" src="data:,"><div><button type="button" data-a>Anterior</button><button type="button" data-p>Próxima</button><button type="button" data-f>Fechar</button></div></dialog>
 <script>{const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches
 document.querySelectorAll('.filme').forEach(f=>{const v=f.querySelector('video'),b=f.querySelector('button');let parado=calmo,visivel=false
