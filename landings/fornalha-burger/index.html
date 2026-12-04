@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fornalha Burger · landing demonstrativa</title>
+<meta name="description" content="Landing page demonstrativa de hamburgueria com troca de sabores e animação na rolagem. Marca fictícia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@property --cor{syntax:'<color>';inherits:true;initial-value:#b3231a}
+@property --luz{syntax:'<color>';inherits:true;initial-value:#ee5a32}
+:root{--cor:#b3231a;--luz:#ee5a32;--ouro:#ffc02e;--creme:#fff4e2;--noite:#140b08;transition:--cor .7s,--luz .7s}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--noite);color:var(--creme);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.marca,.gigante,.fita,.valor{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.09;mix-blend-mode:overlay;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{position:fixed;inset:14px 3vw auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 12px 12px 26px;border-radius:99px;background:rgba(20,11,8,.74);backdrop-filter:blur(14px);border:1px solid rgba(255,244,226,.14)}
+.marca{font-size:24px;letter-spacing:.04em}.marca b{color:var(--ouro);font-weight:400}
+nav ul{display:flex;gap:32px;list-style:none;font-weight:600;font-size:14px}
+nav ul a{opacity:.8;transition:opacity .2s}nav ul a:hover{opacity:1}
+.botao{display:inline-block;background:var(--ouro);color:var(--noite);font:800 14px Manrope,sans-serif;padding:13px 26px;border-radius:99px;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.botao:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,192,46,.4)}
+
+/* Topo com troca de sabor */
+#topo{height:100svh;min-height:620px;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 62% at 50% 56%,var(--luz),var(--cor) 58%,color-mix(in srgb,var(--cor),#000 52%))}
+.gigante{position:absolute;left:50%;top:15%;translate:-50% 0;font-size:var(--tam,22vw);line-height:1;white-space:nowrap;color:var(--creme);letter-spacing:.005em;transition:opacity .35s,transform .5s;text-shadow:0 30px 60px rgba(0,0,0,.18)}
+.gigante.sai{opacity:0;transform:translateY(60px)}
+.vitrine{position:absolute;left:50%;top:62%;translate:-50% -50%;width:min(44vw,76vh,640px);aspect-ratio:1.25;z-index:3}
+.vitrine::after{content:"";position:absolute;left:14%;right:14%;bottom:1%;height:9%;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(24px);z-index:-1}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateX(38%) rotate(18deg) scale(.7);transition:opacity .45s,transform .75s cubic-bezier(.2,.9,.25,1.15)}
+.vitrine img.ativo{opacity:1;transform:none;animation:flutua 5s ease-in-out .8s infinite}
+.vitrine img.foi{transform:translateX(-38%) rotate(-18deg) scale(.7)}
+@keyframes flutua{50%{translate:0 -16px;rotate:-1.6deg}}
+.brasa{position:absolute;bottom:-12px;width:7px;height:7px;border-radius:50%;background:var(--ouro);box-shadow:0 0 14px 3px #ff7a1a;z-index:2;animation:sobe linear infinite;opacity:0}
+@keyframes sobe{10%{opacity:.9}100%{transform:translate(var(--x),-95vh) scale(.2);opacity:0}}
+.info{position:absolute;z-index:4;left:5vw;bottom:5vh;max-width:300px}
+.info h1{font-size:clamp(30px,3.4vw,50px);line-height:1;margin-bottom:10px}
+.info p{font-size:14px;line-height:1.6;opacity:.9;margin-bottom:18px;min-height:45px}
+.compra{display:flex;align-items:center;gap:18px}.valor{font-size:44px}
+.sabores{position:absolute;z-index:5;right:4vw;bottom:5vh;display:grid;grid-template-columns:repeat(3,86px);gap:10px}
+.sabores button{height:72px;border-radius:20px;border:2px solid transparent;background:rgba(255,244,226,.12);backdrop-filter:blur(8px);cursor:pointer;padding:7px;transition:.25s}
+.sabores button img{width:100%;height:100%;object-fit:contain;transition:transform .25s}
+.sabores button:hover img{transform:scale(1.16) rotate(-5deg)}
+.sabores button[aria-pressed=true]{background:var(--creme);border-color:var(--ouro)}
+.sabores button:focus-visible,.botao:focus-visible{outline:3px solid var(--creme);outline-offset:3px}
+
+.dentes{height:30px;background:conic-gradient(from 150deg at 50% 100%,transparent 0,transparent 0) ,conic-gradient(from -30deg at 50% 100%,var(--creme) 60deg,transparent 0) 0 0/36px 30px;background-color:var(--noite)}
+.fita{background:var(--ouro);color:var(--noite);overflow:hidden;white-space:nowrap;padding:14px 0;font-size:28px;letter-spacing:.03em;transform:rotate(-1.6deg) scale(1.03);position:relative;z-index:6}
+.fita span{display:inline-block;animation:corre 26s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* Anatomia presa na tela */
+#anatomia{height:300vh;position:relative;background:var(--noite)}
+.preso{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.preso::before{content:"";position:absolute;width:90vmin;height:90vmin;border-radius:50%;background:radial-gradient(closest-side,rgba(238,90,50,.55),transparent)}
+.contorno{position:absolute;top:50%;left:0;translate:0 -50%;font-size:30vw;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,244,226,.13);will-change:transform}
+#foco{position:relative;width:min(46vw,80vh,660px);z-index:2;will-change:transform;filter:drop-shadow(0 50px 40px rgba(0,0,0,.6))}
+.nota{position:absolute;z-index:3;width:min(270px,24vw);opacity:0;transform:translateY(34px);transition:.55s}
+.nota.visivel{opacity:1;transform:none}
+.nota i{font:400 15px Anton,sans-serif;font-style:normal;color:var(--noite);background:var(--ouro);border-radius:99px;padding:4px 13px;display:inline-block;margin-bottom:12px}
+.nota h3{font-size:34px;line-height:1.05;margin-bottom:8px}.nota p{font-size:14px;line-height:1.65;opacity:.75}
+.nota::after{content:"";position:absolute;top:52px;width:9vw;height:1px;background:linear-gradient(90deg,var(--ouro),transparent)}
+#n1{left:5vw;top:20%}#n2{right:5vw;top:42%}#n3{left:5vw;top:66%}
+#n1::after,#n3::after{left:calc(100% + 8px)}#n2::after{right:calc(100% + 8px);rotate:180deg}
+
+section.bloco{padding:130px 5vw}
+h2{font-size:clamp(46px,8vw,118px);line-height:.95}
+.cabeca{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:120px}
+.cabeca p{max-width:330px;line-height:1.65;font-size:15px}
+#cardapio{background:var(--creme);color:var(--noite)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:110px 26px}
+.card{position:relative;border-radius:34px;padding:0 28px 28px;color:var(--creme);background:radial-gradient(circle at 50% 0,var(--l),var(--c) 70%);opacity:0;transform:translateY(80px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.card.visivel{opacity:1;transform:none}.card.visivel:hover{transform:translateY(-10px);box-shadow:0 34px 50px -20px var(--c)}
+.card .foto{height:230px;margin-top:-80px;margin-bottom:18px}
+.card .foto img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 26px 18px rgba(0,0,0,.45));transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.card:hover .foto img{transform:scale(1.12) rotate(-4deg)}
+.card h3{font-size:34px;line-height:1.05;margin-bottom:8px}.card p{font-size:14px;line-height:1.6;opacity:.88;min-height:45px}
+.card footer{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.card .valor{font-size:34px}
+
+#acompanha{background:var(--noite)}
+#acompanha .cabeca{margin-bottom:56px}
+.mosaico{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:20px}
+.lado{position:relative;height:520px;border-radius:34px;overflow:hidden}
+.lado img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.lado:hover img{transform:scale(1.08)}
+.lado div{position:absolute;inset:auto 0 0;padding:80px 28px 26px;background:linear-gradient(transparent,rgba(10,5,3,.94));display:flex;justify-content:space-between;align-items:end;gap:10px}
+.lado h3{font-size:32px;line-height:1.05}.lado .valor{color:var(--ouro);font-size:28px;white-space:nowrap}
+
+#pedir{position:relative;text-align:center;padding:140px 5vw;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#ee5a32,#a81f17 60%,#5c100b)}
+#pedir h2{position:relative;z-index:2}
+#pedir p{position:relative;z-index:2;max-width:430px;margin:20px auto 30px;line-height:1.65}
+#pedir .botao{position:relative;z-index:2;font-size:16px;padding:18px 38px}
+#pedir img{position:absolute;width:min(26vw,360px);bottom:-3%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.5))}
+#pedir .e{left:-3%;rotate:14deg}#pedir .d{right:-3%;rotate:-14deg}
+footer.fim{padding:34px 5vw;font-size:12px;text-align:center;line-height:1.8;opacity:.7}
+
+@media(max-width:1200px) and (min-width:761px){.vitrine{width:min(40vw,70vh);top:60%}.info{max-width:270px}}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaico{grid-template-columns:1fr}.lado{height:360px}}
+@media(max-width:760px){
+ nav ul{display:none}.gigante{top:14%}
+ .vitrine{width:92vw;top:43%}
+ .info{left:20px;right:20px;bottom:106px;max-width:none;text-align:center}.info p{min-height:0;margin-bottom:12px}.compra{justify-content:center}
+ .sabores{left:12px;right:12px;bottom:16px;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.sabores button{height:58px;border-radius:14px;padding:4px}
+ #foco{width:94vw;margin-bottom:16vh}
+ .nota{left:20px!important;right:20px!important;top:auto!important;bottom:26px;width:auto;background:rgba(40,20,14,.92);padding:20px;border-radius:22px}.nota::after{display:none}
+ .cards{grid-template-columns:1fr}section.bloco{padding:90px 20px}
+ #pedir{padding-bottom:300px}#pedir img{width:62vw}#pedir .d{display:none}#pedir .e{left:19vw}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="marca" href="#topo">Forna<b>lha</b></a>
+  <ul><li><a href="#anatomia">Por dentro</a></li><li><a href="#cardapio">Cardápio</a></li><li><a href="#acompanha">Acompanhamentos</a></li></ul>
+  <a class="botao" href="#pedir">Fazer pedido</a>
+</nav>
+
+<main>
+<header id="topo">
+  <div class="gigante" aria-hidden="true"></div>
+  <div class="vitrine"></div>
+  <div class="info" aria-live="polite"><h1></h1><p></p><div class="compra"><span class="valor"></span><a class="botao" href="#pedir">Quero esse</a></div></div>
+  <div class="sabores" role="group" aria-label="Escolha o sabor"></div>
+</header>
+
+<div class="fita" aria-hidden="true"><span>Fogo alto ✦ carne moída na casa ✦ pão do dia ✦ entrega quente ✦ Fogo alto ✦ carne moída na casa ✦ pão do dia ✦ entrega quente ✦ </span></div>
+
+<section id="anatomia">
+  <div class="preso">
+    <div class="contorno" aria-hidden="true">NA BRASA · NA BRASA</div>
+    <img id="foco" src="img/38660122.webp" alt="Cheeseburger com pão de gergelim, cheddar derretido e carne grelhada">
+    <div class="nota" id="n1"><i>01</i><h3>Pão com gergelim</h3><p>Assado no dia e selado na manteiga para aguentar o molho até a última mordida.</p></div>
+    <div class="nota" id="n2"><i>02</i><h3>Cheddar derretido</h3><p>Vai sobre a carne ainda na chapa e escorre pelas bordas.</p></div>
+    <div class="nota" id="n3"><i>03</i><h3>Blend na brasa</h3><p>160 g moídos na casa, com crosta por fora e centro suculento.</p></div>
+  </div>
+</section>
+
+<section class="bloco" id="cardapio">
+  <div class="cabeca"><h2>Escolha<br>o seu fogo</h2><p>Seis receitas, todas montadas na hora. Os preços e o cardápio desta página são demonstrativos.</p></div>
+  <div class="cards"></div>
+</section>
+
+<section class="bloco" id="acompanha">
+  <div class="cabeca"><h2>Pra<br>acompanhar</h2><p>Feche o combo com batata, anéis de cebola ou um milk-shake bem gelado.</p></div>
+  <div class="mosaico">
+    <article class="lado"><img src="img/40646655.jpg" alt="Anéis de cebola empanados em cesto de metal" loading="lazy"><div><h3>Anéis de<br>cebola</h3><span class="valor">R$ 18</span></div></article>
+    <article class="lado"><img src="img/5695624.jpg" alt="Porção de batata frita em prato branco" loading="lazy" style="object-position:78% center"><div><h3>Batata<br>da casa</h3><span class="valor">R$ 16</span></div></article>
+    <article class="lado"><img src="img/16825489.jpg" alt="Milk-shake de chocolate com chantili e biscoito" loading="lazy"><div><h3>Shake de<br>biscoito</h3><span class="valor">R$ 22</span></div></article>
+  </div>
+</section>
+
+<section id="pedir">
+  <img class="e" src="img/30500742.webp" alt="" loading="lazy"><img class="d" src="img/18713424.webp" alt="" loading="lazy">
+  <h2>Bateu a<br>fome?</h2>
+  <p>Peça pelo WhatsApp e receba quente em casa. Nesta demonstração o botão não envia nada.</p>
+  <button class="botao" type="button" onclick="this.textContent='Demonstração: nada foi enviado'">Pedir pelo WhatsApp</button>
+</section>
+</main>
+<footer class="fim">Fornalha Burger é uma marca fictícia. Fotos de uso livre do Pexels, apenas ilustrativas.<br>Projeto demonstrativo de <a href="https://gut-o.github.io/"><u>Augusto Marchezan</u></a>.</footer>
+
+<script>
+const S=[
+ {f:"38660122",t:"Fornalha",n:"Brasa Clássico",d:"Blend na brasa, cheddar e molho barbecue no pão com gergelim.",p:32,c:"#b3231a",l:"#ee5a32"},
+ {f:"18713424",t:"Defumado",n:"Bacon Caramelo",d:"Bacon crocante, cebola caramelizada, queijo e maionese da casa.",p:38,c:"#4b2214",l:"#a5552a"},
+ {f:"30500742",t:"Salada",n:"Chapa Fresca",d:"Carne, queijo prato, alface americana e tomate no pão brioche.",p:34,c:"#2c5a22",l:"#6f9c33"},
+ {f:"4080534",t:"Queijo",n:"Dois Queijos",d:"Carne alta, cheddar, muçarela puxando e ketchup artesanal.",p:36,c:"#c35f08",l:"#f7a51c"},
+ {f:"15007045",t:"Jardim",n:"Verde Vivo",d:"Espinafre, tomate, cebola roxa e creme de queijo no pão de grãos.",p:31,c:"#12493f",l:"#2c8a6f"},
+ {f:"37881956",t:"Crocante",n:"Horta Empanada",d:"Burger vegetal empanado, pepino, queijo e maionese de ervas.",p:33,c:"#55601a",l:"#9aa52c"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],raiz=document.documentElement,
+ calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$(".vitrine").innerHTML=S.map(s=>`<img src="img/${s.f}.webp" alt="${s.n}">`).join("");
+$(".sabores").innerHTML=S.map((s,i)=>`<button type="button" aria-label="${s.n}" aria-pressed="false" data-i="${i}"><img src="img/${s.f}.webp" alt=""></button>`).join("");
+let atual=-1,relogio;
+function ajustaTitulo(){const g=$(".gigante");g.style.setProperty("--tam","100px");
+ const alvo=innerWidth*.92;g.style.setProperty("--tam",Math.min(100*alvo/g.offsetWidth,innerHeight*.5)+"px")}
+function mostra(i){
+  if(i===atual)return;const s=S[i],g=$(".gigante"),primeira=atual<0;
+  $$(".vitrine img").forEach((im,k)=>{im.classList.toggle("ativo",k===i);im.classList.toggle("foi",k===atual)});
+  $$(".sabores button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+  atual=i;raiz.style.setProperty("--cor",s.c);raiz.style.setProperty("--luz",s.l);
+  const troca=()=>{g.textContent=s.t;ajustaTitulo();g.classList.remove("sai");$(".info h1").textContent=s.n;$(".info p").textContent=s.d;$(".info .valor").textContent="R$ "+s.p};
+  if(primeira)troca();else{g.classList.add("sai");setTimeout(troca,300)}
+}
+function gira(){clearInterval(relogio);if(!calmo)relogio=setInterval(()=>{if(scrollY<innerHeight*.5)mostra((atual+1)%S.length)},4800)}
+$$(".sabores button").forEach(b=>b.onclick=()=>{mostra(+b.dataset.i);gira()});
+mostra(0);gira();document.fonts.ready.then(ajustaTitulo);
+if(!calmo)for(let i=0;i<22;i++){const e=document.createElement("span");e.className="brasa";
+ e.style.cssText=`left:${(i*47)%100}%;--x:${(i%5-2)*40}px;animation-duration:${6+i%7}s;animation-delay:${(i*.7)%8}s;scale:${.4+(i%4)*.25}`;$("#topo").append(e)}
+
+$(".cards").innerHTML=S.map(s=>`<article class="card" style="--c:${s.c};--l:${s.l}"><div class="foto"><img src="img/${s.f}.webp" alt="${s.n}" loading="lazy"></div>
+<h3>${s.n}</h3><p>${s.d}</p><footer><span class="valor">R$ ${s.p}</span><a class="botao" href="#pedir">Pedir</a></footer></article>`).join("");
+const olho=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visivel");olho.unobserve(e.target)}}),{threshold:.15});
+$$(".card").forEach((c,i)=>{c.style.transitionDelay=(i%3)*110+"ms";olho.observe(c);c.addEventListener("transitionend",()=>c.style.transitionDelay="0ms",{once:true})});
+
+const an=$("#anatomia"),foco=$("#foco"),contorno=$(".contorno"),vit=$(".vitrine"),tit=$(".gigante");
+function quadro(){
+  const p=Math.min(Math.max(-an.getBoundingClientRect().top/(an.offsetHeight-innerHeight),0),1),movel=innerWidth<=760;
+  [["#n1",.08,.38],["#n2",.38,.68],["#n3",.68,1.01]].forEach(([id,a,b])=>$(id).classList.toggle("visivel",movel?p>=a&&p<b:p>=a));
+  if(calmo)return;
+  const passo=p<.38?0:p<.68?1:2,zoom=movel?[1,1.12,1.12]:[1.04,1.16,1.22],dy=[7,0,-8],giro=[-7,5,-3];
+  foco.style.transition="transform .8s cubic-bezier(.2,.8,.2,1)";
+  foco.style.transform=`translateY(${dy[passo]}vh) scale(${zoom[passo]}) rotate(${giro[passo]+(p-.5)*6}deg)`;
+  contorno.style.transform=`translateX(${-p*55}vw)`;
+  if(scrollY<innerHeight){vit.style.transform=`translateY(${scrollY*.28}px) scale(${1+scrollY/innerHeight*.12})`;tit.style.marginTop=scrollY*.5+"px"}
+}
+addEventListener("scroll",()=>requestAnimationFrame(quadro),{passive:true});addEventListener("resize",()=>{ajustaTitulo();quadro()});quadro();
+</script>
+</body>
+</html>
